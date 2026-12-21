@@ -23,4 +23,13 @@ Every figure in the stories was taken from the site's existing write-ups:
 3. **Collins and Tesla images.** `assets/collins/rat-test-stand.jpg` and the two `assets/tesla/` stand-ins are representative stock-style images. Confirm you have the right to use them, or replace them. The 3D scenes now carry those stories, so removing the images would lose little.
 4. **No crimping-tool photo.** If Collins allows it, one photo of the real tool would outweigh any model.
 5. **No resume.** Adding `assets/resume.pdf` would let the site link to it.
-6. **Untracked brief files.** `claude_code_engineering_portfolio_brief.md` and `claude_scroll_animation_prompt.md` sit in the repo root, uncommitted. They would be public if committed. Move or delete them, or add them to `.gitignore`.
+6. **Untracked brief files.** `claude_scroll_animation_prompt.md` and `claude_portfolio_refinement.md` sit in the repo root, uncommitted. They would be public if committed. Move or delete them, or add them to `.gitignore`.
+
+## From the work-section refinement
+
+7. **Tesla dates.** The brief describes the Tesla page as showing "July – December 2026" marked *Tentative*. The live pages show "July – December 2026" with no "Tentative" label, both on the card and on the detail page. That wording was removed in an earlier revision, so I have not changed the dates or re-added the label. Since it is now late December 2026, please confirm the internship is complete and the dates are final. If not, tell me the wording you want.
+8. **Logo use.** The Tesla and Collins Aerospace logos come from files already in the repo and are shown only to identify your employers. Some companies restrict logo use on personal sites. If either employer's brand guidelines object, the logos can be removed in one place in the generator.
+9. **Outcome wording, reworded for clarity only, no figures changed:**
+   - **Tesla.** The metrics now read 20+ parts and assemblies released to production, 60+ parts and assemblies contributed to overall, and 60+ engineering drawings created or contributed to, each shown once. The sentence below them now only notes that the visuals are illustrative or representative.
+   - **Collins.** The shadowboard panel now says "Half the design time per board" (300+ appears once, in the counts row). The closing paragraph keeps the non-metric details (Paint and Wire layouts, the RTLS heatmap, report books across 300+ units, on-time delivery support) without repeating the figures above it.
+   - **Collins card.** The card now leads with "70% less time for the C-17 crimping step", and "100+ shipped units" moved to the detail page only, to keep both cards the same height.

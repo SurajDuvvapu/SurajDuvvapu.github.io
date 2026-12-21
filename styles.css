@@ -790,3 +790,32 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .story-timing line { stroke: var(--line-strong); stroke-width: 1; }
 .story-timing path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
 .story-timing figcaption { margin-top: 8px; font-size: 12px; line-height: 18px; color: var(--text-3); }
+
+/* ---------- company logos: the brand files keep their own colours on a light plate ---------- */
+.logo-plate {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  height: 28px; padding: 0 8px; border-radius: 6px; background: var(--plate);
+}
+.logo-plate img { display: block; width: auto; height: 16px; }
+.logo-plate.logo-tesla { width: 28px; padding: 0; }
+.logo-plate.logo-tesla img { height: 18px; }
+.meta-row .org { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+#work .meta-row { flex-wrap: wrap; row-gap: 4px; align-items: center; }
+@media (max-width: 760px) { #work .meta-row { align-items: flex-start; } }
+.detail-org { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.detail-org .section-label { margin: 0; }
+.detail-org .logo-plate { height: 36px; padding: 0 10px; border-radius: 8px; }
+.detail-org .logo-plate img { height: 20px; }
+.detail-org .logo-plate.logo-tesla { width: 36px; padding: 0; }
+.detail-org .logo-plate.logo-tesla img { height: 24px; }
+
+/* ---------- card visuals rendered from the procedural models ---------- */
+.card-media.render { padding: 40px 40px 56px; }
+.card-media.render picture { display: contents; }
+.card-media.render img { width: 100%; height: auto; max-height: 340px; object-fit: contain; }
+@media (max-width: 760px) {
+  .card-media.render { padding: 24px 20px 44px; }
+  .card-media.render img { max-height: 220px; }
+  /* the illustrative label stays visible on phones */
+  .card-media.render .media-note { display: block; left: 20px; right: 20px; bottom: 14px; }
+}
