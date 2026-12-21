@@ -18,6 +18,8 @@
 // ============================================================
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// bumped by the page generator so browsers fetch updated scene modules
+const VERSION = "fa61ba68";
 
 function webglOK() {
   try {
@@ -67,9 +69,12 @@ class Story {
   async load() {
     this.cancelled = false;
     if (this.scene || this.loading) return;
+    // the story styles hide the canvas until live; if it shows, the stylesheet
+    // is stale or missing, so stay with the static poster rather than break the layout
+    if (getComputedStyle(this.canvas).display !== "none") return;
     this.loading = true;
     try {
-      const mod = await import(`./scenes/${this.name}.js`);
+      const mod = await import(`./scenes/${this.name}.js?v=${VERSION}`);
       const scene = await mod.create(this.canvas, { mobile: window.innerWidth <= 760 });
       // the story may have scrolled far away while the module was loading
       if (this.cancelled) { scene.dispose(); this.loading = false; this.cancelled = false; return; }
