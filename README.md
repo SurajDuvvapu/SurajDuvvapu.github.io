@@ -1,8 +1,9 @@
 # Engineering Portfolio, Suraj Duvvapu
 
-A static, no-build-step portfolio site (plain HTML/CSS/JS) in the Apple/Tesla
-aesthetic: one accent color, big whitespace, large type, subtle scroll-reveal
-animation.
+A static, no-build-step portfolio site (plain HTML/CSS/JS), dark only, laid out
+like an Apple product page: cut-out CAD models on a warm near-black, a scroll
+scene in the hero, and animated figure graphics built from each project's real
+results (assets/cutouts holds the background-free renders).
 
 ## Structure
 

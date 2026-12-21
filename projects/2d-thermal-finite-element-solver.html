@@ -3,48 +3,48 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#161513" />
 <title>2D Thermal Finite Element Solver, Finite Element Analysis | Suraj Duvvapu</title>
 <meta name="description" content="Built a 2D finite element solver in Python for steady-state and transient heat conduction, verified against Abaqus on both provided test cases and a custom problem built from scratch." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
 
-<nav class="nav">
-  <div class="container">
-    <a href="../index.html" class="nav-logo">Suraj Duvvapu</a>
-    <ul class="nav-links">
-      <li><a href="../index.html#about">About</a></li>
-      <li><a href="../index.html#work">Work</a></li>
-      <li><a href="../index.html#research">Research</a></li>
-      <li><a href="../index.html#leadership">Leadership</a></li>
-      <li><a href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
-    </ul>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="../index.html" class="wordmark">Suraj Duvvapu</a>
+    <ul class="nav-links" id="nav-links"><li><a href="../index.html#about">About</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#leadership">Leadership</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg></button>
   </div>
 </nav>
 
 <header class="detail-hero">
   <div class="container">
-    <div class="breadcrumb reveal">
-      <a href="../index.html">Home</a> &rsaquo; <a href="../index.html#projects">Projects</a> &rsaquo; Finite Element Analysis
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span class="sep">/</span> <a href="../index.html#projects">Projects</a> <span class="sep">/</span> Finite Element Analysis
     </div>
-    <span class="eyebrow reveal">Projects</span>
-    <h1 class="detail-title reveal">2D Thermal Finite Element Solver</h1>
-    <p class="detail-lede reveal">Built a 2D finite element solver in Python for steady-state and transient heat conduction, verified against Abaqus on both provided test cases and a custom problem built from scratch.</p>
+    <p class="section-label">Projects</p>
+    <h1 class="detail-title">2D Thermal Finite Element Solver</h1>
+    <p class="detail-lede">Built a 2D finite element solver in Python for steady-state and transient heat conduction, verified against Abaqus on both provided test cases and a custom problem built from scratch.</p>
     
-    <div class="detail-meta reveal">
+    <div class="detail-meta">
       <span><strong>Organization</strong> &nbsp;Finite Element Analysis</span>
       <span><strong>Dates</strong> &nbsp;Spring 2026</span>
       <span><strong>Location</strong> &nbsp;University of Illinois</span>
     </div>
+    <!--model--><div class="detail-model"><img class="zoom-on-scroll" src="../assets/cutouts/thermal-arch.png" width="826" height="586" alt="Abaqus steady-state temperature field on the custom arch geometry" style="max-height:440px" /></div><!--/model-->
   </div>
 </header>
 
+
+
+
 <div class="container">
-  <div class="media-gallery reveal">
+  <div class="media-gallery">
     <figure>
       <div class="media-thumb">
         <img src="../assets/fea-final-project/custom-arch-python.png" alt="Temperature contour plot of the custom arched-plate problem, solved with the Python FEA solver" loading="lazy" />
@@ -88,7 +88,7 @@
           <marker id="archArrowGray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6e6e73"/></marker>
         </defs>
         <path d="M210,380 L560,380 L560,170 C476,100 294,100 210,170 Z" fill="none" stroke="#1d1d1f" stroke-width="2.5"/>
-        <g stroke="#d1453b" stroke-width="2.2">
+        <g stroke="#d1453b" stroke-width="1.5">
           <line x1="161" y1="338" x2="202" y2="338" marker-end="url(#archArrowRed)"/>
           <line x1="161" y1="296" x2="202" y2="296" marker-end="url(#archArrowRed)"/>
           <line x1="161" y1="254" x2="202" y2="254" marker-end="url(#archArrowRed)"/>
@@ -97,7 +97,7 @@
         <text x="153" y="279" fill="#d1453b" font-size="19" text-anchor="end">q<tspan font-size="13" dy="-6">p</tspan><tspan dy="6"> = 6000 W/m&sup2;</tspan></text>
         <line x1="560" y1="170" x2="560" y2="380" stroke="#0071e3" stroke-width="5"/>
         <text x="572" y="279" fill="#0071e3" font-size="19" text-anchor="start">T = 75&deg;C</text>
-        <g stroke="#8452d5" stroke-width="2.2">
+        <g stroke="#8452d5" stroke-width="1.5">
           <line x1="280" y1="107" x2="280" y2="120" marker-end="url(#archArrowPurple)"/>
           <line x1="350" y1="86" x2="350" y2="99" marker-end="url(#archArrowPurple)"/>
           <line x1="420" y1="86" x2="420" y2="99" marker-end="url(#archArrowPurple)"/>
@@ -118,8 +118,8 @@
       <figcaption>Temperature contours for the custom arched-plate problem: Python (left) versus Abaqus (right). The two solutions agree closely, including the curved contour bands near the convection boundary at the top.</figcaption>
     </figure>
       <p>The last extension was time: I added a row-sum lumped capacitance matrix and implemented two time-integration schemes, explicit Forward Euler and implicit Crank-Nicolson, to solve the transient version of the same system. For Forward Euler I computed the critical time step from the largest eigenvalue of the system matrix and deliberately ran the solver at 0.1, 0.9, and 1.1 times that critical step to show its conditional stability directly: the first two settle smoothly toward steady state, and the 1.1&times; case visibly oscillates and diverges, exactly as the stability theory predicts. Crank-Nicolson, run at time steps well beyond Forward Euler&rsquo;s stability limit, stayed stable in every case, though accuracy visibly degraded into oscillation as the time step grew.</p>
-      <figure class="report-figure figure-triple">
-      <div class="figure-media"><div><img src="../assets/fea-final-project/forward-euler-0p1-dtcr.png" alt="0.1 Δtᴄᵣ — stable" loading="lazy" /><div class="figure-sublabel">0.1 Δtᴄᵣ — stable</div></div><div><img src="../assets/fea-final-project/forward-euler-0p9-dtcr.png" alt="0.9 Δtᴄᵣ — stable" loading="lazy" /><div class="figure-sublabel">0.9 Δtᴄᵣ — stable</div></div><div><img src="../assets/fea-final-project/forward-euler-1p1-dtcr-unstable.png" alt="1.1 Δtᴄᵣ — unstable" loading="lazy" /><div class="figure-sublabel">1.1 Δtᴄᵣ — unstable</div></div></div>
+      <figure class="report-figure scrolly" style="--n:3">
+      <div class="scrolly-track"><div class="scrolly-sticky"><div class="scrolly-stage" style="aspect-ratio:1280/960"><div class="scrolly-frame is-on"><img src="../assets/fea-final-project/forward-euler-0p1-dtcr.png" alt="0.1 Δtᴄᵣ — stable" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/fea-final-project/forward-euler-0p9-dtcr.png" alt="0.9 Δtᴄᵣ — stable" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/fea-final-project/forward-euler-1p1-dtcr-unstable.png" alt="1.1 Δtᴄᵣ — unstable" loading="lazy" /></div></div><div class="scrolly-steps"><span class="is-on"><i></i>0.1 Δtᴄᵣ — stable</span><span class=""><i></i>0.9 Δtᴄᵣ — stable</span><span class=""><i></i>1.1 Δtᴄᵣ — unstable</span></div></div></div>
       <figcaption>Forward Euler temperature histories at increasing fractions of the critical time step, for two nodes in the coarse rectangular mesh. Below the critical step the solution is smooth and converges; above it (1.1 &Delta;t_cr) the response visibly oscillates and diverges, exactly the conditional-stability behavior the theory predicts.</figcaption>
     </figure>
       <p>I ran both schemes across two different mesh cases and tracked nodal temperature histories over time as each domain heated from a uniform initial temperature toward its steady-state distribution, covering the full arc from a static conduction solve to a stable, well-behaved transient one.</p>
@@ -128,10 +128,11 @@
       <p>Wrote the full solver, equation numbering, assembly, boundary conditions, and both time-integration schemes, from scratch in Python with NumPy, building on a structural FEA codebase from earlier in the course. Used Abaqus CAE and Abaqus/Standard, including DC2D4 thermal elements, to build the custom validation geometry and mesh and to independently solve every case for comparison. Used Matplotlib for all temperature contour and transient time-history plots.</p>
 
       <h2>Outcome</h2>
+      <!--results--><div class="results-inline"><div class="results-grid"><div class="panel two-thirds"><div class="fig" data-fig><div class="fig-head"><span class="name">Forward Euler stability</span><span class="mono">time step against the critical step</span></div><svg class="chart" viewBox="0 0 320 160" role="img" aria-label="Forward Euler stable at 0.1 and 0.9 of the critical time step, unstable at 1.1"><rect x="250" y="40" width="55" height="96" fill="rgba(201,146,95,0.08)"/><line class="axis" x1="30" x2="305" y1="110" y2="110"/><line x1="250" x2="250" y1="40" y2="140" stroke="var(--text-2)" stroke-dasharray="3 3"/><text x="244" y="52" text-anchor="end">critical step</text><circle class="pt n" style="--i:0" cx="52" cy="110" r="5"/><text class="fade" x="52" y="92" text-anchor="middle">0.1×</text><text class="fade" x="52" y="134" text-anchor="middle">stable</text><circle class="pt n" style="--i:1" cx="228" cy="110" r="5"/><text class="fade" x="224" y="92" text-anchor="end">0.9×</text><text class="fade" x="224" y="134" text-anchor="end">stable</text><circle class="pt k" style="--i:2" cx="272" cy="110" r="5"/><text class="fade key" x="276" y="92" text-anchor="start">1.1×</text><text class="fade" x="276" y="134" text-anchor="start">unstable</text><text x="30" y="156">0</text><text x="250" y="156" text-anchor="middle">1.0</text></svg><p class="note">Instability induced and confirmed once the critical time step was exceeded; Crank-Nicolson reproduced its textbook behavior.</p></div></div><div class="panel third"><div class="counts" data-fig style="--cols:1"><div class="count"><b><span data-count="5" data-decimals="0">5</span></b><span>Geometries matched against Abaqus, four given and one custom</span></div></div></div></div></div><!--/results-->
       <p>Ended up with a working 2D thermal FEA solver that matched Abaqus temperature fields closely across five independent geometries, four given and one designed from scratch, and that correctly reproduced the textbook stability behavior of Forward Euler and Crank-Nicolson time integration, including inducing and confirming numerical instability once the Forward Euler critical time step was exceeded.</p>
     </article>
 
-    <aside class="sidebar reveal">
+    <aside class="sidebar">
       <h3>Skills &amp; tools</h3>
       <div class="tag-list">
         <span class="tag">Python</span>
@@ -146,33 +147,32 @@
   </div>
 
   <div class="detail-nav">
-    <a href="airfoil-selection-and-3d-wing-design.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Aerodynamics</a>
+    <a href="airfoil-selection-and-3d-wing-design.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Aerodynamics</a>
     <a href="../index.html#projects" class="link-arrow">Back to all projects</a>
-    <a href="stress-concentration-and-plane-stress-validity-study.html" class="link-arrow">Finite Element Analysis&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <a href="stress-concentration-and-plane-stress-validity-study.html" class="link-arrow">Finite Element Analysis&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </div>
 
 <footer class="footer" id="contact">
-  <div class="container">
+  <div class="wrap">
     <div class="footer-top">
       <div>
-        <h3 class="footer-heading">Let&rsquo;s talk engineering.</h3>
-        <p class="text-muted mt-0">Open to new grad and internship opportunities in mechanical and aerospace engineering.</p>
+        <h2>Get in touch</h2>
+        <p>Open to roles in mechanical and aerospace engineering.</p>
       </div>
-      <div class="footer-links">
-        <a href="mailto:duvvapu2@illinois.edu">Email</a>
-        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub</a>
+      <div class="contact-list">
+        <a href="mailto:duvvapu2@illinois.edu">Email <span class="mono">duvvapu2@illinois.edu</span></a>
+        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn <span class="mono">suraj-duvvapu</span></a>
+        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub <span class="mono">SurajDuvvapu</span></a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year"></span> Suraj Duvvapu</span>
-      <span>Built with plain HTML, CSS &amp; JS &middot; Deployed on GitHub Pages</span>
+      <span>Built with plain HTML, CSS and JS, deployed on GitHub Pages</span>
     </div>
   </div>
 </footer>
 
 <script src="../script.js"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

@@ -3,39 +3,35 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#161513" />
 <title>Observer-Based Reaction-Wheel Attitude Control for a Spacecraft with a Star Tracker, Aerospace Control Systems | Suraj Duvvapu</title>
 <meta name="description" content="Designed an LQR attitude controller, a symmetric four-wheel/four-star sensing geometry, and a noisy star-tracker observer to hold a simulated spacecraft's docking attitude for 60 seconds against debris disturbances, clearing the reliability requirement with 30 of 40 randomized trials (75%) succeeding." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
 
-<nav class="nav">
-  <div class="container">
-    <a href="../index.html" class="nav-logo">Suraj Duvvapu</a>
-    <ul class="nav-links">
-      <li><a href="../index.html#about">About</a></li>
-      <li><a href="../index.html#work">Work</a></li>
-      <li><a href="../index.html#research">Research</a></li>
-      <li><a href="../index.html#leadership">Leadership</a></li>
-      <li><a href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
-    </ul>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="../index.html" class="wordmark">Suraj Duvvapu</a>
+    <ul class="nav-links" id="nav-links"><li><a href="../index.html#about">About</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#leadership">Leadership</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg></button>
   </div>
 </nav>
 
 <header class="detail-hero">
   <div class="container">
-    <div class="breadcrumb reveal">
-      <a href="../index.html">Home</a> &rsaquo; <a href="../index.html#projects">Projects</a> &rsaquo; Aerospace Control Systems
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span class="sep">/</span> <a href="../index.html#projects">Projects</a> <span class="sep">/</span> Aerospace Control Systems
     </div>
-    <span class="eyebrow reveal">Projects</span>
-    <h1 class="detail-title reveal">Observer-Based Reaction-Wheel Attitude Control for a Spacecraft with a Star Tracker</h1>
-    <p class="detail-lede reveal">Designed an LQR attitude controller, a symmetric four-wheel/four-star sensing geometry, and a noisy star-tracker observer to hold a simulated spacecraft's docking attitude for 60 seconds against debris disturbances, clearing the reliability requirement with 30 of 40 randomized trials (75%) succeeding.</p>
+    <p class="section-label">Projects</p>
+    <h1 class="detail-title">Observer-Based Reaction-Wheel Attitude Control for a Spacecraft with a Star Tracker</h1>
+    <p class="detail-lede">Designed an LQR attitude controller, a symmetric four-wheel/four-star sensing geometry, and a noisy star-tracker observer to hold a simulated spacecraft's docking attitude for 60 seconds against debris disturbances, clearing the reliability requirement with 30 of 40 randomized trials (75%) succeeding.</p>
     
-    <div class="detail-meta reveal">
+    <div class="detail-meta">
       <span><strong>Organization</strong> &nbsp;Aerospace Control Systems</span>
       <span><strong>Dates</strong> &nbsp;Spring 2026</span>
       <span><strong>Location</strong> &nbsp;University of Illinois</span>
@@ -43,10 +39,13 @@
   </div>
 </header>
 
+
+
+
 <div class="container">
-  <div class="media-gallery reveal">
+  <div class="media-gallery">
     <figure>
-      <div class="media-thumb">
+      <div class="media-thumb dark">
         <img src="../assets/spacecraft-star-tracker/simulator-snapshot.png" alt="Simulator snapshot of the spacecraft showing the symmetric four-reaction-wheel layout" loading="lazy" />
       </div>
       <figcaption>Simulator snapshot of the spacecraft, showing the symmetric four-wheel layout chosen to give nearly isotropic control authority.</figcaption>
@@ -73,7 +72,7 @@
       <h2>What I did</h2>
       <p>I placed the four reaction-wheel axes symmetrically around the body and chose four tracked stars arranged symmetrically about the boresight, near the center of the field of view, to leave margin for attitude excursions before a star could leave the frame. With four wheels controlling three body-torque axes, this geometry also leaves a one-dimensional null space I could use later for momentum management without disturbing the commanded torque. I linearized the nonlinear spacecraft dynamics about the zero-attitude, zero-rate equilibrium to get a six-state model in yaw, pitch, roll, and their body rates, and confirmed the linearized system was fully controllable before designing anything on top of it.</p>
       <figure class="report-figure">
-      <div class="figure-media"><div><img src="../assets/spacecraft-star-tracker/boresight-view.png" alt="Spacecraft view with the star-tracker boresight indicated. The symmetric star placement keeps the tracked stars centered, preserving margin within the field of view during moderate attitude excursions." loading="lazy" /></div></div>
+      <div class="figure-media"><div class="dark"><img src="../assets/spacecraft-star-tracker/boresight-view.png" alt="Spacecraft view with the star-tracker boresight indicated. The symmetric star placement keeps the tracked stars centered, preserving margin within the field of view during moderate attitude excursions." loading="lazy" /></div></div>
       <figcaption>Spacecraft view with the star-tracker boresight indicated. The symmetric star placement keeps the tracked stars centered, preserving margin within the field of view during moderate attitude excursions.</figcaption>
     </figure>
       <p>For stabilization I designed a continuous-time LQR gain in body-torque coordinates, weighting attitude error the most heavily, body-rate damping second, and actuator effort third; that priority order came out of iterating on the design and watching where the closed loop actually struggled. Solving the algebraic Riccati equation gave a body-torque feedback gain that I then had to convert into four wheel-torque commands through the wheel-axis geometry matrix. A plain least-squares allocation of that conversion stabilized the nominal model but, under noisy rollouts, drove unnecessary wheel activity and let one wheel pair drift rapidly toward saturation.</p>
@@ -113,10 +112,11 @@
       <p>Computed the linearization, controllability check, and continuous-time Riccati solve for the LQR gain in Python with NumPy and SciPy, then implemented the wheel-torque allocator, null-space momentum draining, command smoothing, and soft-braking logic on top of the course-provided star-tracker observer and spacecraft simulator. Used Matplotlib for every time history, histogram, scatter plot, and envelope plot, and recorded a full 60-second docking run as a simulation video.</p>
 
       <h2>Outcome</h2>
+      <!--results--><div class="results-inline"><div class="results-grid"><div class="panel two-thirds"><div class="fig" data-fig><div class="fig-head"><span class="name">Randomized rollouts</span><span class="mono">30 of 40 held attitude for 60 s</span></div><div class="trials"><div class="trial-mark" style="--at:70.00%"><span>28 of 40 required</span></div><div class="trial-cells" style="--n:40"><i class="ok" style="--i:0"></i><i class="ok" style="--i:1"></i><i class="ok" style="--i:2"></i><i class="ok" style="--i:3"></i><i class="ok" style="--i:4"></i><i class="ok" style="--i:5"></i><i class="ok" style="--i:6"></i><i class="ok" style="--i:7"></i><i class="ok" style="--i:8"></i><i class="ok" style="--i:9"></i><i class="ok" style="--i:10"></i><i class="ok" style="--i:11"></i><i class="ok" style="--i:12"></i><i class="ok" style="--i:13"></i><i class="ok" style="--i:14"></i><i class="ok" style="--i:15"></i><i class="ok" style="--i:16"></i><i class="ok" style="--i:17"></i><i class="ok" style="--i:18"></i><i class="ok" style="--i:19"></i><i class="ok" style="--i:20"></i><i class="ok" style="--i:21"></i><i class="ok" style="--i:22"></i><i class="ok" style="--i:23"></i><i class="ok" style="--i:24"></i><i class="ok" style="--i:25"></i><i class="ok" style="--i:26"></i><i class="ok" style="--i:27"></i><i class="ok" style="--i:28"></i><i class="ok" style="--i:29"></i><i class="miss" style="--i:30"></i><i class="miss" style="--i:31"></i><i class="miss" style="--i:32"></i><i class="miss" style="--i:33"></i><i class="miss" style="--i:34"></i><i class="miss" style="--i:35"></i><i class="miss" style="--i:36"></i><i class="miss" style="--i:37"></i><i class="miss" style="--i:38"></i><i class="miss" style="--i:39"></i></div></div></div></div><div class="panel third"><div class="counts" data-fig style="--cols:1"><div class="count"><b><span data-count="75" data-decimals="0">75</span><small>%</small></b><span>Success rate, against a 70% threshold</span></div></div></div><div class="panel "><div class="fig" data-fig><div class="fig-head"><span class="name">Mean survival time</span><span class="mono">53.00 of 60 s</span></div><div class="share"><div class="share-fill" style="--w:88.3%"></div></div><div class="share-legend"><span class="on">53.00 s mean survival</span><span>60 s target</span></div></div></div><div class="panel "><div class="counts" data-fig style="--cols:2"><div class="count"><b><span data-count="0.0645" data-decimals="4">0.0645</span><small>rad</small></b><span>Mean RMS attitude</span></div><div class="count"><b><span data-count="26.4" data-decimals="2">26.4</span><small>rad/s</small></b><span>Max wheel speed, representative run</span></div></div></div></div></div><!--/results-->
       <p>Ended up with a controller that satisfied the formal reliability requirement: 30 of 40 randomized rollouts succeeded (75%), against a 28-of-40 (70%) threshold, with a mean survival time of 53.00 s and mean RMS attitude magnitude of 0.0645 rad across the batch. The representative run held RMS attitude error to 0.0587 rad with a maximum wheel speed of 26.40 rad/s, and every one of the ten non-successes in the aggregate batch was a star-loss event rather than a wheel-speed-limit failure, pointing clearly at where the remaining design margin is spent.</p>
     </article>
 
-    <aside class="sidebar reveal">
+    <aside class="sidebar">
       <h3>Skills &amp; tools</h3>
       <div class="tag-list">
         <span class="tag">Python</span>
@@ -132,33 +132,32 @@
   </div>
 
   <div class="detail-nav">
-    <a href="lqr-trajectory-tracking-and-state-estimation-racing-drone.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Aerospace Control Systems</a>
+    <a href="lqr-trajectory-tracking-and-state-estimation-racing-drone.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Aerospace Control Systems</a>
     <a href="../index.html#projects" class="link-arrow">Back to all projects</a>
-    <a href="numerical-simulation-and-analysis-of-uav-pitch-dynamics.html" class="link-arrow">Numerical Methods&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <a href="numerical-simulation-and-analysis-of-uav-pitch-dynamics.html" class="link-arrow">Numerical Methods&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </div>
 
 <footer class="footer" id="contact">
-  <div class="container">
+  <div class="wrap">
     <div class="footer-top">
       <div>
-        <h3 class="footer-heading">Let&rsquo;s talk engineering.</h3>
-        <p class="text-muted mt-0">Open to new grad and internship opportunities in mechanical and aerospace engineering.</p>
+        <h2>Get in touch</h2>
+        <p>Open to roles in mechanical and aerospace engineering.</p>
       </div>
-      <div class="footer-links">
-        <a href="mailto:duvvapu2@illinois.edu">Email</a>
-        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub</a>
+      <div class="contact-list">
+        <a href="mailto:duvvapu2@illinois.edu">Email <span class="mono">duvvapu2@illinois.edu</span></a>
+        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn <span class="mono">suraj-duvvapu</span></a>
+        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub <span class="mono">SurajDuvvapu</span></a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year"></span> Suraj Duvvapu</span>
-      <span>Built with plain HTML, CSS &amp; JS &middot; Deployed on GitHub Pages</span>
+      <span>Built with plain HTML, CSS and JS, deployed on GitHub Pages</span>
     </div>
   </div>
 </footer>
 
 <script src="../script.js"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

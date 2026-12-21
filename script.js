@@ -1,256 +1,167 @@
 // ============================================================
-// Shared interaction layer: nav shrink/blur, mobile menu,
-// scroll-reveal for cards/sections, and the per-card skills
-// carousel on the home page.
+// Motion for the portfolio. Everything here answers the scroll:
+//  - the hero scene steps the model from full car to undertray
+//    to the five-piece split, and zooms it slightly as you go
+//  - figure graphics draw in once, when they reach the viewport
+//  - numbers count up to their real value
+//  - models on detail pages ease from 90% to full size
+// Reduced motion: every element is shown in its final state.
 // ============================================================
-
 (function () {
-  const nav = document.querySelector(".nav");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // footer year
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // nav: hairline once scrolled, mobile menu
+  var nav = document.getElementById("nav");
   if (nav) {
-    const onScroll = () => {
-      if (window.scrollY > 8) nav.classList.add("scrolled");
-      else nav.classList.remove("scrolled");
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  const toggle = document.querySelector(".nav-toggle");
-  const links = document.querySelector(".nav-links");
-  if (toggle && links) {
-    toggle.addEventListener("click", () => {
-      const open = links.classList.toggle("nav-links-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
-
-  const revealTargets = document.querySelectorAll(".reveal, .reveal-stagger");
-  if ("IntersectionObserver" in window && revealTargets.length) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            if (entry.target.classList.contains("reveal-stagger")) {
-              Array.from(entry.target.children).forEach((child) =>
-                child.classList.add("is-visible")
-              );
-            }
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-    );
-    revealTargets.forEach((el) => {
-      if (el.classList.contains("reveal-stagger")) {
-        Array.from(el.children).forEach((child, i) => {
-          child.style.setProperty("--i", i);
-          child.classList.add("reveal");
-        });
-      }
-      io.observe(el);
-    });
-  } else {
-    revealTargets.forEach((el) => el.classList.add("is-visible"));
-  }
-})();
-
-// ============================================================
-// Card skills carousel
-// ------------------------------------------------------------
-// Each [data-skill-carousel] holds a flat list of .skill-chip
-// elements. We measure them, pack them into single-line "pages"
-// that fit the card's width, then cross-fade page to page on a
-// timer -- dwelling on each page, pausing on hover/focus, while
-// the card is off screen, and while the tab is hidden.
-// Falls back to plain wrapped chips if motion is reduced.
-// ============================================================
-
-(function () {
-  const carousels = document.querySelectorAll("[data-skill-carousel]");
-  if (!carousels.length) return;
-
-  const reduceMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion) return; // chips just wrap and all stay visible
-
-  const DWELL = 3200; // ms each page is held on screen
-  const GAP = 6; // px, matches the 0.4rem flex gap (rounded down for safety)
-  const MAX_PER_PAGE = 4; // keeps wide cards rotating too, instead of showing everything at once
-
-  const instances = [];
-
-  function buildPages(inst) {
-    const { track, chips } = inst;
-
-    // Measure with the chips laid out flat and wrapping.
-    track.classList.remove("is-carousel");
-    chips.forEach((chip) => track.appendChild(chip));
-    Array.from(track.querySelectorAll(".skill-page")).forEach((p) => p.remove());
-
-    const available = track.clientWidth;
-    if (!available) return false;
-
-    const widths = chips.map((chip) => chip.getBoundingClientRect().width);
-
-    const pages = [];
-    let current = [];
-    let used = 0;
-    chips.forEach((chip, i) => {
-      const w = widths[i];
-      const needed = current.length ? used + GAP + w : w;
-      if (current.length && (needed > available || current.length >= MAX_PER_PAGE)) {
-        pages.push(current);
-        current = [chip];
-        used = w;
-      } else {
-        current.push(chip);
-        used = needed;
-      }
-    });
-    if (current.length) pages.push(current);
-
-    // Avoid a lonely trailing chip: pull one back from the page before it
-    // when the pair still fits on a line.
-    if (pages.length > 1) {
-      const last = pages[pages.length - 1];
-      const prev = pages[pages.length - 2];
-      if (last.length === 1 && prev.length > 2) {
-        const moved = prev[prev.length - 1];
-        const w = widths[chips.indexOf(moved)] + GAP + widths[chips.indexOf(last[0])];
-        if (w <= available) {
-          prev.pop();
-          last.unshift(moved);
-        }
-      }
-    }
-
-    inst.pageEls = pages.map((group, i) => {
-      const page = document.createElement("div");
-      page.className = "skill-page" + (i === 0 ? " is-current" : "");
-      group.forEach((chip) => page.appendChild(chip));
-      return page;
-    });
-
-    track.classList.add("is-carousel");
-    inst.pageEls.forEach((page) => track.appendChild(page));
-
-    // Dots
-    if (inst.dots) inst.dots.remove();
-    inst.dotEls = [];
-    inst.dots = null;
-    if (inst.pageEls.length > 1) {
-      const dots = document.createElement("div");
-      dots.className = "skill-dots";
-      dots.setAttribute("aria-hidden", "true");
-      inst.pageEls.forEach((_, i) => {
-        const dot = document.createElement("span");
-        dot.className = "skill-dot" + (i === 0 ? " is-current" : "");
-        dots.appendChild(dot);
-        inst.dotEls.push(dot);
+    var onNav = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
+    onNav();
+    window.addEventListener("scroll", onNav, { passive: true });
+    var btn = nav.querySelector(".nav-toggle");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
       });
-      inst.root.appendChild(dots);
-      inst.dots = dots;
+      nav.querySelectorAll(".nav-links a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          nav.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
     }
-
-    inst.index = 0;
-    return true;
   }
 
-  function show(inst, i) {
-    if (!inst.pageEls || !inst.pageEls.length) return;
-    const next = ((i % inst.pageEls.length) + inst.pageEls.length) % inst.pageEls.length;
-    inst.pageEls.forEach((page, n) => page.classList.toggle("is-current", n === next));
-    inst.dotEls.forEach((dot, n) => dot.classList.toggle("is-current", n === next));
-    inst.index = next;
+  // ---------- number tweens ----------
+  function format(n, decimals) {
+    return n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+  function countUp(el) {
+    var to = parseFloat(el.getAttribute("data-count"));
+    var from = parseFloat(el.getAttribute("data-from") || "0");
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    if (reduce) { el.textContent = format(to, decimals); return; }
+    var start = null, dur = 1400;
+    function frame(t) {
+      if (start === null) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = format(from + (to - from) * e, decimals);
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    setTimeout(function () { el.textContent = format(to, decimals); }, dur + 200);
   }
 
-  function tick() {
-    if (document.hidden) return;
-    instances.forEach((inst) => {
-      if (inst.paused || !inst.visible) return;
-      if (inst.card && inst.card.matches(":hover")) return;
-      if (!inst.pageEls || inst.pageEls.length < 2) return;
-      show(inst, inst.index + 1);
+  // ---------- reveal + graphics on entering the viewport ----------
+  var autoReveal = [
+    ".section-head", ".about-grid", ".card", ".proj", ".footer-top",
+    ".results-head", ".panel", ".media-gallery figure", ".prose h2",
+    ".prose figure.report-figure:not(.scrolly)", ".sidebar", ".detail-model", ".results-inline .panel"
+  ];
+  document.querySelectorAll(autoReveal.join(",")).forEach(function (el) { el.classList.add("reveal"); });
+
+  var watch = document.querySelectorAll(".reveal, [data-fig], .uav-wrap");
+  function enter(el) {
+    el.classList.add("is-in");
+    el.querySelectorAll("[data-count]").forEach(countUp);
+    if (el.hasAttribute("data-count")) countUp(el);
+  }
+  if (reduce || !("IntersectionObserver" in window)) {
+    watch.forEach(enter);
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        enter(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -60px 0px" });
+    watch.forEach(function (el) { io.observe(el); });
+  }
+
+  if (reduce) return;
+
+  // ---------- hero scroll scene ----------
+  var scene = document.querySelector(".scene");
+  var frames = scene ? scene.querySelectorAll(".hero-frame") : [];
+  var steps = scene ? scene.querySelectorAll(".hero-step") : [];
+  var readout = scene ? scene.querySelector(".hero-readout") : null;
+  var copy = scene ? scene.querySelector(".hero-copy") : null;
+  var current = -1;
+
+  function setFrame(i) {
+    if (i === current) return;
+    current = i;
+    frames.forEach(function (f, n) { f.classList.toggle("is-on", n === i); });
+    steps.forEach(function (s, n) { s.classList.toggle("is-on", n === i); });
+    if (readout && frames[i]) readout.textContent = frames[i].getAttribute("data-readout") || "";
+  }
+
+  // ---------- zoom models on detail pages ----------
+  var zooms = document.querySelectorAll(".zoom-on-scroll");
+
+  // ---------- scroll scenes inside articles ----------
+  var scrollies = Array.prototype.map.call(document.querySelectorAll(".scrolly"), function (el) {
+    return {
+      track: el.querySelector(".scrolly-track"),
+      sticky: el.querySelector(".scrolly-sticky"),
+      frames: el.querySelectorAll(".scrolly-frame"),
+      steps: el.querySelectorAll(".scrolly-steps span"),
+      current: -1
+    };
+  });
+  function updateScrolly(s, vh) {
+    if (window.innerWidth <= 760) return;
+    var r = s.track.getBoundingClientRect();
+    var top = 56 + 32;
+    var span = Math.max(1, r.height - s.sticky.offsetHeight);
+    var p = Math.min(1, Math.max(0, (top - r.top) / span));
+    var n = s.frames.length;
+    var idx = Math.min(n - 1, Math.floor(p * n * 0.999));
+    if (idx !== s.current) {
+      s.current = idx;
+      s.frames.forEach(function (f, k) { f.classList.toggle("is-on", k === idx); });
+      s.steps.forEach(function (st, k) { st.classList.toggle("is-on", k === idx); });
+    }
+    s.steps.forEach(function (st, k) {
+      var fill = Math.min(1, Math.max(0, p * n - k));
+      st.querySelector("i").style.setProperty("--fill", fill.toFixed(3));
     });
   }
 
-  carousels.forEach((root) => {
-    const track = root.querySelector(".skill-track");
-    if (!track) return;
-    const chips = Array.from(track.querySelectorAll(".skill-chip"));
-    if (!chips.length) return;
-
-    const inst = {
-      root: root,
-      track: track,
-      chips: chips,
-      pageEls: null,
-      dotEls: [],
-      dots: null,
-      card: null,
-      index: 0,
-      paused: false,
-      visible: true,
-    };
-
-    // Pause while the reader is looking at (or tabbing through) this card.
-    // `paused` covers touch/focus; hover is read straight off :hover at tick
-    // time so a stray mouseleave (e.g. mid reveal-animation) can't strand it.
-    inst.card = root.closest(".card") || root;
-    ["focusin", "touchstart"].forEach((evt) =>
-      inst.card.addEventListener(evt, () => (inst.paused = true), { passive: true })
-    );
-    ["focusout", "touchend", "touchcancel"].forEach((evt) =>
-      inst.card.addEventListener(evt, () => (inst.paused = false))
-    );
-
-    instances.push(inst);
-  });
-
-  if (!instances.length) return;
-
-  function rebuildAll() {
-    instances.forEach(buildPages);
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    if (scene && frames.length && getComputedStyle(scene).height !== "auto" && window.innerWidth > 760) {
+      var r = scene.getBoundingClientRect();
+      var span = Math.max(1, r.height - vh);
+      var p = Math.min(1, Math.max(0, -r.top / span));
+      setFrame(Math.min(frames.length - 1, Math.floor(p * frames.length * 0.999)));
+      scene.style.setProperty("--zoom", (1 + p * 0.08).toFixed(4));
+      if (copy) {
+        copy.style.opacity = String(Math.max(0.35, 1 - p * 1.6));
+        copy.style.transform = "translateY(" + (-p * 24).toFixed(1) + "px)";
+      }
+    }
+    scrollies.forEach(function (sc) { updateScrolly(sc, vh); });
+    zooms.forEach(function (el) {
+      var b = el.getBoundingClientRect();
+      var t = Math.min(1, Math.max(0, (vh - b.top) / (vh * 0.9)));
+      el.style.setProperty("--zoom", (0.9 + t * 0.1).toFixed(4));
+    });
   }
-
-  // Only run the timer for carousels currently on screen.
-  if ("IntersectionObserver" in window) {
-    const vio = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const inst = instances.find((x) => x.root === entry.target);
-          if (inst) inst.visible = entry.isIntersecting;
-        });
-      },
-      { rootMargin: "80px 0px" }
-    );
-    instances.forEach((inst) => vio.observe(inst.root));
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }
-
-  let started = false;
-  const start = () => {
-    if (started) return;
-    started = true;
-    rebuildAll();
-    setInterval(tick, DWELL);
-  };
-
-  // Wait for webfonts so the chip widths we measure are the final ones.
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(start, start);
-  } else {
-    start();
+  if (scene || zooms.length || scrollies.length) {
+    if (frames.length) setFrame(0);
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
   }
-  window.addEventListener("load", () => {
-    if (started) rebuildAll();
-    else start();
-  });
-
-  let resizeTimer = null;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(rebuildAll, 200);
-  });
 })();

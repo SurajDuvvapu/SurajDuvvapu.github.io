@@ -3,39 +3,35 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#161513" />
 <title>Undergraduate Researcher — Vascular Composites and X-Ray CT Void Segmentation, University of Illinois, Baur Research Group | Suraj Duvvapu</title>
 <meta name="description" content="Manufactured vascular ceramic-matrix composites and built a streamlined X-ray CT segmentation workflow — deep learning in Dragonfly plus Python image analysis — to characterize voids in both impact-damaged composites and vascular channels." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
 
-<nav class="nav">
-  <div class="container">
-    <a href="../index.html" class="nav-logo">Suraj Duvvapu</a>
-    <ul class="nav-links">
-      <li><a href="../index.html#about">About</a></li>
-      <li><a href="../index.html#work">Work</a></li>
-      <li><a href="../index.html#research">Research</a></li>
-      <li><a href="../index.html#leadership">Leadership</a></li>
-      <li><a href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
-    </ul>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="../index.html" class="wordmark">Suraj Duvvapu</a>
+    <ul class="nav-links" id="nav-links"><li><a href="../index.html#about">About</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#leadership">Leadership</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg></button>
   </div>
 </nav>
 
 <header class="detail-hero">
   <div class="container">
-    <div class="breadcrumb reveal">
-      <a href="../index.html">Home</a> &rsaquo; <a href="../index.html#research">Research</a> &rsaquo; University of Illinois, Baur Research Group
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span class="sep">/</span> <a href="../index.html#research">Research</a> <span class="sep">/</span> University of Illinois, Baur Research Group
     </div>
-    <span class="eyebrow reveal">Research</span>
-    <h1 class="detail-title reveal">Undergraduate Researcher — Vascular Composites and X-Ray CT Void Segmentation</h1>
-    <p class="detail-lede reveal">Manufactured vascular ceramic-matrix composites and built a streamlined X-ray CT segmentation workflow — deep learning in Dragonfly plus Python image analysis — to characterize voids in both impact-damaged composites and vascular channels.</p>
-    <p class="text-muted reveal" style="font-size:0.92rem;font-style:italic;margin-top:0.6rem;max-width:700px;">Much of the work described here is documented in my AE 397 independent-study paper, &ldquo;Characterizing Voids in Composites Through X-Ray CT.&rdquo; Ivan Wu, Hanseung Lee, and Prof. Jeff Baur advised the work; the impact-test figure in the banner is from Ivan Wu's side of the damaged-composite project.</p>
-    <div class="detail-meta reveal">
+    <p class="section-label">Research</p>
+    <h1 class="detail-title">Undergraduate Researcher — Vascular Composites and X-Ray CT Void Segmentation</h1>
+    <p class="detail-lede">Manufactured vascular ceramic-matrix composites and built a streamlined X-ray CT segmentation workflow — deep learning in Dragonfly plus Python image analysis — to characterize voids in both impact-damaged composites and vascular channels.</p>
+    <p class="detail-note">Much of the work described here is documented in my AE 397 independent-study paper, &ldquo;Characterizing Voids in Composites Through X-Ray CT.&rdquo; Ivan Wu, Hanseung Lee, and Prof. Jeff Baur advised the work; the impact-test figure in the banner is from Ivan Wu's side of the damaged-composite project.</p>
+    <div class="detail-meta">
       <span><strong>Organization</strong> &nbsp;University of Illinois, Baur Research Group</span>
       <span><strong>Dates</strong> &nbsp;August 2024 – June 2025</span>
       <span><strong>Location</strong> &nbsp;Champaign, IL</span>
@@ -43,8 +39,11 @@
   </div>
 </header>
 
+
+
+
 <div class="container">
-  <div class="media-gallery reveal">
+  <div class="media-gallery">
     <figure>
       <div class="media-thumb">
         <img src="../assets/baur-research/impact-damage-process.png" alt="Impactor striking a clamped composite laminate, alongside photographs of specimens impacted at 5 J, 10 J, 20 J, and 50 J" loading="lazy" />
@@ -75,7 +74,7 @@
       <p><strong>Manufacturing and testing vascular composites.</strong> On the CMC side I helped develop a method for building vascular channels by pairing CF3D printing with 3D-printed sacrificial filament rods embedded into the material. The rod is burned out and the composite then goes through the standard polymer infiltration and pyrolysis (PIP) process — resin infiltration, curing, and pyrolysis, repeated with curing at progressively higher temperatures. X-ray CT scans after both infiltration and pyrolysis let me confirm the channel survived; the method reached roughly an 80% success rate for producing an intact channel. I also ran uniaxial tensile and double cantilever beam (DCB) tests on the resulting composites to characterize their mechanical properties, so the manufacturing method could be evaluated on strength and interlaminar fracture toughness rather than geometry alone.</p>
       <p><strong>Getting CT data into a usable state.</strong> Each scan produced roughly 800–1,200 TIFF slices, and many of them came out too dark or too flat in contrast to be usable in Dragonfly, the image-processing software the lab uses. I built an ImageJ preprocessing routine that cropped away the unnecessary portions of each frame, converted the stack from 16-bit to 8-bit, and adjusted brightness, contrast, and thresholding just far enough to bring the grain boundaries back while keeping the images continuous-toned rather than binary. That cut file sizes substantially and made the stacks fast enough to work with.</p>
       <figure class="report-figure">
-      <div class="figure-media"><div><img src="../assets/baur-research/ct-slice-raw.png" alt="Figure 1: Slice 451 of the 10&nbsp;J impacted laminate straight from the scanner. Frames like this one are nearly single-toned and unusable for segmentation until the stack is cropped and re-scaled." loading="lazy" /></div></div>
+      <div class="figure-media"><div class="dark"><img src="../assets/baur-research/ct-slice-raw.png" alt="Figure 1: Slice 451 of the 10&nbsp;J impacted laminate straight from the scanner. Frames like this one are nearly single-toned and unusable for segmentation until the stack is cropped and re-scaled." loading="lazy" /></div></div>
       <figcaption>Figure 1: Slice 451 of the 10&nbsp;J impacted laminate straight from the scanner. Frames like this one are nearly single-toned and unusable for segmentation until the stack is cropped and re-scaled.</figcaption>
     </figure>
       <p><strong>Training the deep learning segmentation.</strong> In Dragonfly I manually segmented five to eight slices per sample as training data, coloring each region of interest (ROI). My first pass used three ROIs — void, composite, and air — and it failed in a specific and instructive way: scanning artifacts made patches of intact composite read as void, so the trained model propagated those misclassifications across the whole stack. Adding a fourth ROI, which I labeled &ldquo;composites that look like void,&rdquo; gave the model an explicit class for the artifact signature and sharply improved its accuracy.</p>
@@ -85,22 +84,22 @@
     </figure>
       <p>I trained a U-Net semantic segmentation model on those slices, tuning the parameters by trial until the results held up across the stack: a patch size of 128 pixels, a batch size of 32, and an augmentation factor of 3. Trained this way, the model segmented CMC laminates across varying image quality and deformation levels at roughly 98% accuracy. The residual errors were mostly along ROI edges, and I cleaned those up with morphological operations — dilate, erode, open, and close — before exporting the final void dataset.</p>
       <figure class="report-figure figure-pair">
-      <div class="figure-media"><div><img src="../assets/baur-research/ct-slice-processed.png" alt="Slice 451 after cropping and 8-bit contrast adjustment in ImageJ" loading="lazy" /><div class="figure-sublabel">Slice 451 after cropping and 8-bit contrast adjustment in ImageJ</div></div><div><img src="../assets/baur-research/final-segmentation-slice.png" alt="The same slice after deep-learning inference and morphological cleanup" loading="lazy" /><div class="figure-sublabel">The same slice after deep-learning inference and morphological cleanup</div></div></div>
+      <div class="figure-media"><div class="dark"><img src="../assets/baur-research/ct-slice-processed.png" alt="Slice 451 after cropping and 8-bit contrast adjustment in ImageJ" loading="lazy" /><div class="figure-sublabel">Slice 451 after cropping and 8-bit contrast adjustment in ImageJ</div></div><div class="dark"><img src="../assets/baur-research/final-segmentation-slice.png" alt="The same slice after deep-learning inference and morphological cleanup" loading="lazy" /><div class="figure-sublabel">The same slice after deep-learning inference and morphological cleanup</div></div></div>
       <figcaption>Figure 3: The same slice as Figure 1, once it has been through the full pipeline &mdash; preprocessed in ImageJ, then segmented &mdash; across the 98.46&nbsp;mm width of the scan.</figcaption>
     </figure>
       <p><strong>Segmenting the vascular channels.</strong> The same deep learning approach did not transfer to the channel project. Because the channel occupies only a very small fraction of each slice, the patch-to-batch ratio that worked for delamination could not capture enough context, and the model would classify an entire slice as either void or composite. Rather than force it, I switched to Dragonfly's interpolation tool: manually segmenting about one tenth of the slices and extrapolating across the rest by tracking how the defined ROIs evolve through the stack, then post-processing with manual corrections and an island-removal pass that clears pixel clusters of five or fewer.</p>
       <figure class="report-figure figure-pair">
-      <div class="figure-media"><div><img src="../assets/baur-research/channel-slice-segmentation.png" alt="Segmented channel cross-section in a single CT slice of the A2 Sac sample" loading="lazy" /><div class="figure-sublabel">Segmented channel cross-section in a single CT slice of the A2 Sac sample</div></div><div><img src="../assets/baur-research/askew-channel.png" alt="A channel that drifted off-axis during manufacturing (D2 PLA initial burnout)" loading="lazy" /><div class="figure-sublabel">A channel that drifted off-axis during manufacturing (D2 PLA initial burnout)</div></div></div>
+      <div class="figure-media"><div class="dark"><img src="../assets/baur-research/channel-slice-segmentation.png" alt="Segmented channel cross-section in a single CT slice of the A2 Sac sample" loading="lazy" /><div class="figure-sublabel">Segmented channel cross-section in a single CT slice of the A2 Sac sample</div></div><div><img src="../assets/baur-research/askew-channel.png" alt="A channel that drifted off-axis during manufacturing (D2 PLA initial burnout)" loading="lazy" /><div class="figure-sublabel">A channel that drifted off-axis during manufacturing (D2 PLA initial burnout)</div></div></div>
       <figcaption>Figure 4: A segmented channel cross-section, and an example of a channel running askew through the composite — the reason I referenced my geometry calculations to each slice's center of mass rather than to the channel axis.</figcaption>
     </figure>
       <p><strong>Python image analysis.</strong> With segmentations in hand, I wrote Python tooling to turn them into measurements. For the damaged composites, I exported the void regions from Dragonfly as a series of binary images, loaded them with cv2 into a 3D array (white pixels as 1, black as 0), and summed along the through-thickness axis to produce top-down heat maps of delamination depth with matplotlib, along with the projected area of the damage. These heat maps are what the group's thermographic scans get compared against, since thermography also sees the composite from the top down.</p>
       <p>For the channels, the goal was to quantify how circular and how straight they stayed through the PIP process. The code first screened each binary slice for readability, discarding frames that broke into multiple small islands and would have skewed the statistics. For each surviving slice it found the center of mass and measured the distance to the channel edge at every degree, averaging those radii across all slices to build a radial plot. I deliberately used the center of mass rather than the channel's nominal axis as the reference point: the axis does not pass through the channel in every slice of every sample, which produces negative radii, and measuring a circle's curvature from any point but its center gives non-constant radii by construction. To capture displacement, which the radial plots miss, I defined an axis between the centers of mass of the first and last slices and plotted each slice's distance from it.</p>
       <figure class="report-figure figure-pair">
-      <div class="figure-media"><div><img src="../assets/baur-research/channel-slice-readable.png" alt="Readable slice — one clean, connected channel cross-section" loading="lazy" /><div class="figure-sublabel">Readable slice — one clean, connected channel cross-section</div></div><div><img src="../assets/baur-research/channel-slice-unreadable.png" alt="Unreadable slice — fragmented into islands, excluded from the averages" loading="lazy" /><div class="figure-sublabel">Unreadable slice — fragmented into islands, excluded from the averages</div></div></div>
+      <div class="figure-media"><div class="dark"><img src="../assets/baur-research/channel-slice-readable.png" alt="Readable slice — one clean, connected channel cross-section" loading="lazy" /><div class="figure-sublabel">Readable slice — one clean, connected channel cross-section</div></div><div class="dark"><img src="../assets/baur-research/channel-slice-unreadable.png" alt="Unreadable slice — fragmented into islands, excluded from the averages" loading="lazy" /><div class="figure-sublabel">Unreadable slice — fragmented into islands, excluded from the averages</div></div></div>
       <figcaption>Figure 5: The readability screen. Slices that fragmented into small islands did not represent the channel shape and were filtered out before any geometry was computed.</figcaption>
     </figure>
       <figure class="report-figure figure-pair">
-      <div class="figure-media"><div><img src="../assets/baur-research/radial-method.png" alt="Radius measured from the center of mass at every degree" loading="lazy" /><div class="figure-sublabel">Radius measured from the center of mass at every degree</div></div><div><img src="../assets/baur-research/displacement-method.png" alt="Displacement measured from the center of mass to the fitted channel axis" loading="lazy" /><div class="figure-sublabel">Displacement measured from the center of mass to the fitted channel axis</div></div></div>
+      <div class="figure-media"><div class="dark"><img src="../assets/baur-research/radial-method.png" alt="Radius measured from the center of mass at every degree" loading="lazy" /><div class="figure-sublabel">Radius measured from the center of mass at every degree</div></div><div class="dark"><img src="../assets/baur-research/displacement-method.png" alt="Displacement measured from the center of mass to the fitted channel axis" loading="lazy" /><div class="figure-sublabel">Displacement measured from the center of mass to the fitted channel axis</div></div></div>
       <figcaption>Figure 6: The two geometry measurements. Radii at every degree, averaged across slices, describe how circular the channel is; distance from the center of mass to the axis describes how far it wanders.</figcaption>
     </figure></p>
 
@@ -108,13 +107,14 @@
       <p>Dragonfly for 3D reconstruction, manual ROI segmentation, U-Net deep learning segmentation, interpolation, and morphological post-processing; ImageJ for CT stack preprocessing (cropping, 16-bit to 8-bit conversion, contrast and threshold adjustment); Python with cv2, NumPy, and matplotlib/pyplot for binary-image analysis, delamination heat maps, projected-area calculation, and the radial and displacement plots; CF3D printing with sacrificial 3D-printed filament rods for vascular channel fabrication; the PIP (polymer infiltration and pyrolysis) process for CMC manufacturing; X-ray CT for validation; and uniaxial tensile and double cantilever beam testing for mechanical characterization.</p>
 
       <h2>Outcome</h2>
+      <!--results--><div class="results-inline"><div class="results-grid"><div class="panel two-thirds"><div class="fig" data-fig><div class="fig-head"><span class="name">Impact damage growth</span><span class="mono">normalized to the 20 J value</span></div><div class="share-legend" style="justify-content:flex-start;gap:20px;margin:0 0 12px"><span style="color:var(--text-2)"><i style="display:inline-block;width:12px;height:2px;background:var(--accent);vertical-align:middle;margin-right:6px"></i>Volume, quadratic, ×17.3</span><span style="color:var(--text-2)"><i style="display:inline-block;width:12px;height:2px;background:var(--text-3);vertical-align:middle;margin-right:6px"></i>Projected area, linear, ×4.7</span></div><svg class="chart" viewBox="0 0 320 176" role="img" aria-label="Delamination volume grows quadratically and projected area linearly from 5 to 20 joules"><line class="grid" x1="40" x2="300" y1="30" y2="30"/><line class="grid" x1="40" x2="300" y1="70" y2="70"/><line class="grid" x1="40" x2="300" y1="110" y2="110"/><line class="axis" x1="40" x2="300" y1="150" y2="150"/><text x="36" y="33" text-anchor="end">1.0</text><text x="36" y="153" text-anchor="end">0</text><polyline class="draw n" pathLength="1" points="40.0,124.5 120.0,95.7 280.0,30.0"/><polyline class="draw k" pathLength="1" points="40.0,143.0 120.0,112.1 280.0,30.0"/><circle class="pt k" style="--i:0" cx="40.0" cy="143.0" r="3"/><circle class="pt k" style="--i:1" cx="120.0" cy="112.1" r="3"/><circle class="pt k" style="--i:2" cx="280.0" cy="30.0" r="3"/><circle class="pt n" style="--i:0" cx="40.0" cy="124.5" r="3"/><circle class="pt n" style="--i:1" cx="120.0" cy="95.7" r="3"/><circle class="pt n" style="--i:2" cx="280.0" cy="30.0" r="3"/><text x="40" y="168" text-anchor="middle">5 J</text><text x="120" y="168" text-anchor="middle">10 J</text><text x="280" y="168" text-anchor="middle">20 J</text></svg><p class="note">Volume: 21.53, 117.39, 371.59 mm³ (R² = 1). Projected area: 228.17, 485.43, 1072.45 mm² (R² = 0.999).</p></div></div><div class="panel third"><div class="fig" data-fig><div class="fig-head"><span class="name">Vascular channel radius</span><span class="mono">all filaments and PIP stages</span></div><div class="cmp"><div class="cmp-row"><span class="tag">Printed</span><div class="cmp-track"><div class="cmp-bar" style="--w:100%"><span>0.25 mm</span></div></div></div><div class="cmp-row after"><span class="tag">Measured</span><div class="cmp-track"><div class="cmp-bar" style="--w:90%"><span>0.22–0.23 mm</span></div></div></div></div></div></div><div class="panel wide"><div class="counts" data-fig style="--cols:4"><div class="count"><b><span data-count="371.59" data-decimals="2">371.59</span><small>mm³</small></b><span>Delamination volume at 20 J</span></div><div class="count"><b><span data-count="1072.45" data-decimals="2">1072.45</span><small>mm²</small></b><span>Projected area at 20 J</span></div><div class="count"><b><span data-count="17.3" data-decimals="1">17.3</span><small>×</small></b><span>Volume growth, 5 to 20 J</span></div><div class="count"><b><span data-count="4.7" data-decimals="1">4.7</span><small>×</small></b><span>Area growth, 5 to 20 J</span></div></div></div></div></div><!--/results-->
       <p>The segmentation workflow produced the first consistent void datasets for both projects. On the impacted laminates, delamination volume grew quadratically with impact energy (21.53&nbsp;mm&sup3; at 5&nbsp;J, 117.39&nbsp;mm&sup3; at 10&nbsp;J, 371.59&nbsp;mm&sup3; at 20&nbsp;J, R&sup2;&nbsp;=&nbsp;1) while the projected area grew linearly (228.17, 485.43, and 1072.45&nbsp;mm&sup2;, R&sup2;&nbsp;=&nbsp;0.999). That divergence matters for the group's thermography work: because projected area loses a dimension, it is not sufficient on its own to characterize impact damage, which is exactly the kind of limit the CT ground truth was meant to expose.</p>
       <figure class="report-figure figure-pair">
       <div class="figure-media"><div><img src="../assets/baur-research/volume-vs-impact-energy.png" alt="Delamination volume vs. impact energy — quadratic fit, R&sup2; = 1" loading="lazy" /><div class="figure-sublabel">Delamination volume vs. impact energy — quadratic fit, R&sup2; = 1</div></div><div><img src="../assets/baur-research/area-vs-impact-energy.png" alt="Projected delamination area vs. impact energy — linear fit, R&sup2; = 0.999" loading="lazy" /><div class="figure-sublabel">Projected delamination area vs. impact energy — linear fit, R&sup2; = 0.999</div></div></div>
       <figcaption>Figure 7: Delamination volume grows quadratically with impact energy while projected area grows linearly, which is why top-down thermographic area alone under-describes the damage.</figcaption>
     </figure>
-      <figure class="report-figure figure-triple">
-      <div class="figure-media"><div><img src="../assets/baur-research/heatmap-5j.png" alt="5 J — projected area 228.17 mm&sup2;" loading="lazy" /><div class="figure-sublabel">5 J — projected area 228.17 mm&sup2;</div></div><div><img src="../assets/baur-research/heatmap-10j.png" alt="10 J — projected area 485.43 mm&sup2;" loading="lazy" /><div class="figure-sublabel">10 J — projected area 485.43 mm&sup2;</div></div><div><img src="../assets/baur-research/heatmap-20j.png" alt="20 J — projected area 1072.45 mm&sup2;" loading="lazy" /><div class="figure-sublabel">20 J — projected area 1072.45 mm&sup2;</div></div></div>
+      <figure class="report-figure scrolly" style="--n:3">
+      <div class="scrolly-track"><div class="scrolly-sticky"><div class="scrolly-stage" style="aspect-ratio:624/315"><div class="scrolly-frame is-on"><img src="../assets/baur-research/heatmap-5j.png" alt="5 J — projected area 228.17 mm&sup2;" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/baur-research/heatmap-10j.png" alt="10 J — projected area 485.43 mm&sup2;" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/baur-research/heatmap-20j.png" alt="20 J — projected area 1072.45 mm&sup2;" loading="lazy" /></div></div><div class="scrolly-steps"><span class="is-on"><i></i>5 J — projected area 228.17 mm&sup2;</span><span class=""><i></i>10 J — projected area 485.43 mm&sup2;</span><span class=""><i></i>20 J — projected area 1072.45 mm&sup2;</span></div></div></div>
       <figcaption>Figure 8: Top-down delamination depth heat maps generated in Python from the segmented void data, at each impact energy — the direct comparison point for the group's thermographic scans.</figcaption>
     </figure>
       <p>On the vascular channels, average radius held remarkably steady across every filament type and every stage of the PIP process, at 0.22&ndash;0.23&nbsp;mm. All of those values sat below the 0.25&nbsp;mm the printed rod should have produced, which suggests that using a filament to form the channel slightly shrinks it during printing. Displacement told the more useful story: ABS drifted the most (0.08&nbsp;mm average), while PLA and Sac were essentially equivalent (0.04&ndash;0.05&nbsp;mm), and the radial plots showed PLA producing the most consistent channels — lower standard error at each degree, and closely matching plots between the initial burnout and the standard process.</p>
@@ -124,13 +124,13 @@
     </figure>
       <p>The workflow's clear limit was large holes. When an impact punched most of the way through the laminate — the 50&nbsp;J samples — the model could not reliably tell void from air, which is understandable given that the two are hard to distinguish by eye as well. So the method holds for impact energies of 20&nbsp;J and below, and standardizing the CT scanning procedure is the prerequisite for pushing past that.</p>
       <figure class="report-figure">
-      <div class="figure-media"><div><img src="../assets/baur-research/segmentation-issue-50j.png" alt="Segmentation of a 50 J sample, where void and air blur together at the through-hole" loading="lazy" /><div class="figure-sublabel">Segmentation of a 50 J sample, where void and air blur together at the through-hole</div></div></div>
+      <div class="figure-media"><div class="dark"><img src="../assets/baur-research/segmentation-issue-50j.png" alt="Segmentation of a 50 J sample, where void and air blur together at the through-hole" loading="lazy" /><div class="figure-sublabel">Segmentation of a 50 J sample, where void and air blur together at the through-hole</div></div></div>
       <figcaption>Figure 10: Where the method breaks down. At 50&nbsp;J the laminate is punched through, and the boundary between void and open air stops being well defined.</figcaption>
     </figure>
       <p>I wrote the work up as an independent-study paper, and left the group with a repeatable pipeline rather than a one-off result: preprocessing, a trained segmentation model for damaged laminates, an interpolation-based route for the channels, and Python tooling that turns either into volumes, areas, heat maps, and geometry statistics.</p>
     </article>
 
-    <aside class="sidebar reveal">
+    <aside class="sidebar">
       <h3>Skills &amp; tools</h3>
       <div class="tag-list">
         <span class="tag">X-Ray CT</span>
@@ -148,33 +148,32 @@
   </div>
 
   <div class="detail-nav">
-    <a href="midwest-nice.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;University of Illinois, Midwest NICE Aerospace Engineering Group</a>
+    <a href="midwest-nice.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;University of Illinois, Midwest NICE Aerospace Engineering Group</a>
     <a href="../index.html#research" class="link-arrow">Back to all research</a>
-    <a href="midwest-nice.html" class="link-arrow">University of Illinois, Midwest NICE Aerospace Engineering Group&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <a href="midwest-nice.html" class="link-arrow">University of Illinois, Midwest NICE Aerospace Engineering Group&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </div>
 
 <footer class="footer" id="contact">
-  <div class="container">
+  <div class="wrap">
     <div class="footer-top">
       <div>
-        <h3 class="footer-heading">Let&rsquo;s talk engineering.</h3>
-        <p class="text-muted mt-0">Open to new grad and internship opportunities in mechanical and aerospace engineering.</p>
+        <h2>Get in touch</h2>
+        <p>Open to roles in mechanical and aerospace engineering.</p>
       </div>
-      <div class="footer-links">
-        <a href="mailto:duvvapu2@illinois.edu">Email</a>
-        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub</a>
+      <div class="contact-list">
+        <a href="mailto:duvvapu2@illinois.edu">Email <span class="mono">duvvapu2@illinois.edu</span></a>
+        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn <span class="mono">suraj-duvvapu</span></a>
+        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub <span class="mono">SurajDuvvapu</span></a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year"></span> Suraj Duvvapu</span>
-      <span>Built with plain HTML, CSS &amp; JS &middot; Deployed on GitHub Pages</span>
+      <span>Built with plain HTML, CSS and JS, deployed on GitHub Pages</span>
     </div>
   </div>
 </footer>
 
 <script src="../script.js"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

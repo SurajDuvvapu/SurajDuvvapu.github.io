@@ -3,39 +3,35 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#161513" />
 <title>Manufacturing Engineering and Operations Co-Op, Collins Aerospace | Suraj Duvvapu</title>
 <meta name="description" content="Designed shop-floor tooling and layouts and built a real-time tracking system for repair units in Collins Aerospace's Maintenance, Repair, and Operations (MRO) shop, supporting Ram Air Turbines, generators, and actuators." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
 
-<nav class="nav">
-  <div class="container">
-    <a href="../index.html" class="nav-logo">Suraj Duvvapu</a>
-    <ul class="nav-links">
-      <li><a href="../index.html#about">About</a></li>
-      <li><a href="../index.html#work">Work</a></li>
-      <li><a href="../index.html#research">Research</a></li>
-      <li><a href="../index.html#leadership">Leadership</a></li>
-      <li><a href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
-    </ul>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="../index.html" class="wordmark">Suraj Duvvapu</a>
+    <ul class="nav-links" id="nav-links"><li><a href="../index.html#about">About</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#leadership">Leadership</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg></button>
   </div>
 </nav>
 
 <header class="detail-hero">
   <div class="container">
-    <div class="breadcrumb reveal">
-      <a href="../index.html">Home</a> &rsaquo; <a href="../index.html#work">Work Experience</a> &rsaquo; Collins Aerospace
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span class="sep">/</span> <a href="../index.html#work">Work experience</a> <span class="sep">/</span> Collins Aerospace
     </div>
-    <span class="eyebrow reveal">Work Experience</span>
-    <h1 class="detail-title reveal">Manufacturing Engineering and Operations Co-Op</h1>
-    <p class="detail-lede reveal">Designed shop-floor tooling and layouts and built a real-time tracking system for repair units in Collins Aerospace's Maintenance, Repair, and Operations (MRO) shop, supporting Ram Air Turbines, generators, and actuators.</p>
-    <p class="text-muted reveal" style="font-size:0.92rem;font-style:italic;margin-top:0.6rem;max-width:700px;">Some details below are intentionally generalized or omitted to keep proprietary Collins Aerospace program and process information private.</p>
-    <div class="detail-meta reveal">
+    <p class="section-label">Work experience</p>
+    <h1 class="detail-title">Manufacturing Engineering and Operations Co-Op</h1>
+    <p class="detail-lede">Designed shop-floor tooling and layouts and built a real-time tracking system for repair units in Collins Aerospace's Maintenance, Repair, and Operations (MRO) shop, supporting Ram Air Turbines, generators, and actuators.</p>
+    <p class="detail-note">Some details below are intentionally generalized or omitted to keep proprietary Collins Aerospace program and process information private.</p>
+    <div class="detail-meta">
       <span><strong>Organization</strong> &nbsp;Collins Aerospace</span>
       <span><strong>Dates</strong> &nbsp;June 2025 – December 2025</span>
       <span><strong>Location</strong> &nbsp;Rockford, Illinois</span>
@@ -43,10 +39,13 @@
   </div>
 </header>
 
+
+
+
 <div class="container">
-  <div class="media-gallery reveal">
+  <div class="media-gallery">
     <figure>
-      <div class="media-thumb">
+      <div class="media-thumb dark">
         <img src="../assets/collins/rat-test-stand.jpg" alt="Ram Air Turbine (RAT) with propeller blades mounted on a test stand, representative of the units serviced in the repair shop" loading="lazy" />
       </div>
       <figcaption>Representative Ram Air Turbine (RAT) on a test stand, illustrative of the RAT, generator, and actuator units serviced in the repair shop.</figcaption>
@@ -73,10 +72,11 @@
       <p>Modeled and designed tooling, fixtures, and shop-floor layouts in Siemens NX, applying GD&amp;T and DFA principles, and used NX&rsquo;s expression-driven automation to script parametric shadowboard designs in Python. Installed and configured a Real-Time Location System (RTLS) and built a live tracking heatmap in Python. 3D printed fixtures and shadowboards on BambuLab printers, oversaw CNC milling for custom tools, and used Excel to build and maintain customer report books and unit-tracking records across product lines.</p>
 
       <h2>Outcome</h2>
+      <!--results--><div class="results-inline"><div class="results-grid"><div class="panel "><div class="fig" data-fig><div class="fig-head"><span class="name">C-17 crimping tool</span><span class="mono">assembly time in its step</span></div><div class="cmp"><div class="cmp-row"><span class="tag">Before</span><div class="cmp-track"><div class="cmp-bar" style="--w:100%"><span>100%</span></div></div></div><div class="cmp-row after"><span class="tag">With tool</span><div class="cmp-track"><div class="cmp-bar" style="--w:30%"><span>30%</span></div></div></div></div><p class="fig-value"><span class="key">−70%</span><small>assembly time</small></p></div></div><div class="panel "><div class="fig" data-fig><div class="fig-head"><span class="name">Shadowboard design time</span><span class="mono">per board</span></div><div class="cmp"><div class="cmp-row"><span class="tag">Before</span><div class="cmp-track"><div class="cmp-bar" style="--w:100%"><span>100%</span></div></div></div><div class="cmp-row after"><span class="tag">After</span><div class="cmp-track"><div class="cmp-bar" style="--w:50%"><span>50%</span></div></div></div></div><p class="fig-value"><span class="key">Half</span><small>the design time, 300+ boards</small></p></div></div><div class="panel wide"><div class="counts" data-fig style="--cols:4"><div class="count"><b><span data-count="20" data-decimals="0">20</span><small>+</small></b><span>Tools, fixtures and workbenches released</span></div><div class="count"><b><span data-count="300" data-decimals="0">300</span><small>+</small></b><span>Custom shadowboards delivered</span></div><div class="count"><b><span data-count="5" data-decimals="0">5</span></b><span>Product lines with report books</span></div><div class="count"><b><span data-count="100" data-decimals="0">100</span><small>+</small></b><span>Shipped units supported</span></div></div></div></div></div><!--/results-->
       <p>Released 20+ custom tools, fixtures, and workbenches to the shop floor, one specific example being a C-17 crimping tool that cut assembly time in its step by 70%, and redesigned the Paint and Wire shop-floor layouts. Delivered 300+ custom shadowboards while cutting shadowboard design time in half, and stood up an RTLS-based live heatmap that gave the shop real-time visibility into unit location and status. Kept customer-facing report books current across 5 product lines and 300+ units, tracked every unit through test and shipment, and supported on-time delivery of 100+ shipped units by resolving quality, documentation, and shipping issues as they arose.</p>
     </article>
 
-    <aside class="sidebar reveal">
+    <aside class="sidebar">
       <h3>Skills &amp; tools</h3>
       <div class="tag-list">
         <span class="tag">Siemens NX</span>
@@ -97,33 +97,32 @@
   </div>
 
   <div class="detail-nav">
-    <a href="tesla.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Tesla</a>
+    <a href="tesla.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Tesla</a>
     <a href="../index.html#work" class="link-arrow">Back to all work experience</a>
-    <a href="tesla.html" class="link-arrow">Tesla&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <a href="tesla.html" class="link-arrow">Tesla&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </div>
 
 <footer class="footer" id="contact">
-  <div class="container">
+  <div class="wrap">
     <div class="footer-top">
       <div>
-        <h3 class="footer-heading">Let&rsquo;s talk engineering.</h3>
-        <p class="text-muted mt-0">Open to new grad and internship opportunities in mechanical and aerospace engineering.</p>
+        <h2>Get in touch</h2>
+        <p>Open to roles in mechanical and aerospace engineering.</p>
       </div>
-      <div class="footer-links">
-        <a href="mailto:duvvapu2@illinois.edu">Email</a>
-        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub</a>
+      <div class="contact-list">
+        <a href="mailto:duvvapu2@illinois.edu">Email <span class="mono">duvvapu2@illinois.edu</span></a>
+        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn <span class="mono">suraj-duvvapu</span></a>
+        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub <span class="mono">SurajDuvvapu</span></a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year"></span> Suraj Duvvapu</span>
-      <span>Built with plain HTML, CSS &amp; JS &middot; Deployed on GitHub Pages</span>
+      <span>Built with plain HTML, CSS and JS, deployed on GitHub Pages</span>
     </div>
   </div>
 </footer>
 
 <script src="../script.js"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

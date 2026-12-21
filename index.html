@@ -3,375 +3,277 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#161513" />
 <title>Suraj Duvvapu | Aerospace Engineer</title>
-<meta name="description" content="Portfolio of Suraj Duvvapu: aerospace engineering experience, research, and independent projects." />
+<meta name="description" content="Suraj Duvvapu, aerospace engineer: mechanical design, CFD and FEA carried through to hardware at Tesla, Collins Aerospace and Formula SAE." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-<nav class="nav">
-  <div class="container">
-    <a href="index.html" class="nav-logo">Suraj Duvvapu</a>
-    <ul class="nav-links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="index.html#research">Research</a></li>
-      <li><a href="index.html#leadership">Leadership</a></li>
-      <li><a href="index.html#projects">Projects</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="wordmark">Suraj Duvvapu</a>
+    <ul class="nav-links" id="nav-links"><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#research">Research</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg></button>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-bg-grid"></div>
-  <div class="container hero-inner">
-    <div class="hero-kicker">Aerospace Engineering &middot; University of Illinois Urbana-Champaign</div>
-    <h1>I design and build things that fly, move, and hold up under load.</h1>
-    <div class="hero-actions">
-      <a href="#work" class="btn btn-primary">View my experience</a>
-      <a href="#contact" class="btn btn-secondary">Get in touch</a>
+<header class="hero" id="top">
+  <div class="scene">
+    <div class="scene-sticky">
+      <div class="hero-copy">
+        <p class="hero-name">Suraj Duvvapu, aerospace engineer</p>
+        <h1>From the model to the part</h1>
+        <p class="hero-sub">Design, CFD and FEA carried through to hardware on the race car, the production line and the shop floor.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">See the work</a>
+          <a href="#contact" class="btn btn-secondary">Contact</a>
+        </div>
+      </div>
+      <div class="hero-stage hero-model" aria-label="Formula SAE undertray, from the full-car model to the five-piece carbon split">
+        <figure class="hero-frame is-on" data-readout="Illini Electric Motorsports full-car model, Creo">
+          <img src="assets/cutouts/fsae-fullcar.png" width="790" height="428" fetchpriority="high" alt="Full-car CAD of the Formula SAE car with the undertray highlighted" />
+        </figure>
+        <figure class="hero-frame" data-readout="Parameterized undertray, first venturi sweep optimum at 11.24 in">
+          <img src="assets/cutouts/fsae-undertray.png" width="804" height="624" loading="lazy" alt="Parameterized undertray: inlet, venturis, skirts and diffuser" />
+        </figure>
+        <figure class="hero-frame" data-readout="Five-piece carbon split, 12.36 to 9.70 lbs">
+          <img src="assets/cutouts/fsae-five-piece.png" width="1059" height="586" loading="lazy" alt="Undertray split into five carbon fiber pieces around the monocoque" />
+        </figure>
+      </div>
+      <div class="hero-caption-wrap">
+        <div class="hero-steps" aria-hidden="true">
+          <span class="hero-step is-on"><b>Full car</b></span>
+          <span class="hero-step"><b>Undertray</b></span>
+          <span class="hero-step"><b>Five-piece split</b></span>
+        </div>
+        <p class="hero-readout">Illini Electric Motorsports full-car model, Creo</p>
+      </div>
     </div>
   </div>
 </header>
 
-<section id="about" class="section-border-top">
-  <div class="container reveal-stagger">
-    <span class="eyebrow">About</span>
-    <h2 class="section-heading">Hi, I&rsquo;m Suraj.</h2>
-    <div class="detail-grid">
-      <div class="prose">
-        <p>
-          I&rsquo;m an aerospace engineering undergraduate at the University of Illinois Urbana-Champaign,
-          and I lead critical aerodynamics projects for Illini Electric Motorsports&rsquo; Formula SAE car.
-          Outside of that, I&rsquo;ve designed automated manufacturing hardware at Tesla, built shop-floor
-          tooling and a real-time tracking system at Collins Aerospace, and researched vascular composites
-          and X-ray CT void segmentation in Illinois&rsquo; Baur Research Group. What ties it all together
-          is that I like working where CAD, simulation (CFD, FEA, and controls), and the actual manufacturing
-          of the part all come together.
-        </p>
-      </div>
-      <aside class="sidebar">
-        <h3>Quick facts</h3>
-        <div class="tag-list">
-          <span class="tag">B.S. Aerospace Engineering</span>
-          <span class="tag">U. of Illinois Urbana-Champaign</span>
-          <span class="tag">CAD &middot; CFD &middot; FEA &middot; Controls</span>
-        </div>
-      </aside>
+<section class="band" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="section-label">About</p>
+      <h2 class="h2">Where CAD, simulation and manufacturing meet</h2>
+    </div>
+    <div>
+      <p class="lede">
+        I&rsquo;m an aerospace engineer from the University of Illinois Urbana-Champaign. I lead
+        <strong>aerodynamics projects for Illini Electric Motorsports&rsquo; Formula SAE car</strong>, designed
+        <strong>automated manufacturing hardware at Tesla</strong>, built <strong>shop-floor tooling and a real-time tracking system at Collins Aerospace</strong>,
+        and researched vascular composites and X-ray CT void segmentation in Illinois&rsquo; Baur Research Group.
+        The common thread is work where CAD, simulation (CFD, FEA and controls) and the manufacturing of the part come together.
+      </p>
+      <dl class="facts">
+        <div><dt>Degree</dt><dd>B.S. Aerospace Engineering</dd></div>
+        <div><dt>School</dt><dd>University of Illinois Urbana-Champaign</dd></div>
+        <div><dt>Focus</dt><dd>CAD, CFD, FEA, controls</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section id="work" class="section-border-top">
-  <div class="container">
-    <span class="eyebrow">Work Experience</span>
-    <h2 class="section-heading">Where I&rsquo;ve worked</h2>
-    <p class="section-sub">Internships applying mechanical design and manufacturing skills in industry.</p>
-
-    <div class="card-grid reveal-stagger">
-
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="section-label">Work experience</p><h2>Where I&rsquo;ve worked</h2></div>
+      <p>Mechanical design and manufacturing engineering at Tesla and Collins Aerospace.</p>
+    </div>
+    <div class="cards">
       <a class="card" href="experience/tesla.html">
-        <div class="card-org">Tesla</div>
-        <div class="card-title">Mechanical Design Engineering Intern</div>
-        <div class="card-dates">July 2026 &ndash; December 2026 (Tentative)</div>
-        <p class="card-summary">Designed gantry systems, robotic end-of-arm tooling, and conveyance for specialized, high-volume automated manufacturing lines in SolidWorks.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">SolidWorks</span>
-            <span class="skill-chip">FEA</span>
-            <span class="skill-chip">GD&amp;T</span>
-            <span class="skill-chip">DFM/DFA</span>
-            <span class="skill-chip">FESTO Gantry Systems</span>
-            <span class="skill-chip">FANUC EOAT</span>
-          </div>
+        <div class="card-media model"><img class="media-zoom" src="assets/cutouts/tesla-gantry.png" alt="Dual-axis linear gantry system with cable carriers" loading="lazy" /><span class="media-note">Representative FESTO gantry platform</span></div>
+        <div class="card-body">
+          <div class="meta-row"><span class="org">Tesla</span><span class="mono">July 2026 – December 2026 (Tentative)</span></div>
+          <h3>Mechanical Design Engineering Intern</h3>
+          <p class="summary">Designed gantry systems, robotic end-of-arm tooling, and conveyance for specialized, high-volume automated manufacturing lines in SolidWorks.</p>
+          <p class="skills">SolidWorks · FEA · GD&amp;T · DFM/DFA · FESTO Gantry Systems · FANUC EOAT</p>
+          <div class="figs"><div class="fig" data-fig><div class="fig-head"><span class="name">Parts and assemblies</span><span class="mono">released of contributed</span></div><div class="share"><div class="share-fill" style="--w:33.3%"></div></div><div class="share-legend"><span class="on">20+ released to production</span><span>60+ contributed</span></div></div><div class="counts" data-fig style="--cols:3"><div class="count"><b><span data-count="20" data-decimals="0">20</span><small>+</small></b><span>Released to production</span></div><div class="count"><b><span data-count="60" data-decimals="0">60</span><small>+</small></b><span>Parts and assemblies</span></div><div class="count"><b><span data-count="60" data-decimals="0">60</span><small>+</small></b><span>Engineering drawings</span></div></div></div>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
         </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
       </a>
-
-      <a class="card" href="experience/collins-aerospace.html">
-        <div class="card-org">Collins Aerospace</div>
-        <div class="card-title">Manufacturing Engineering and Operations Co-Op</div>
-        <div class="card-dates">June 2025 &ndash; December 2025</div>
-        <p class="card-summary">Designed shop-floor tooling and layouts and built a real-time tracking system for repair units in Collins Aerospace's MRO shop, supporting RATs, generators, and actuators.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">Siemens NX</span>
-            <span class="skill-chip">GD&amp;T</span>
-            <span class="skill-chip">DFA</span>
-            <span class="skill-chip">CNC Machining</span>
-            <span class="skill-chip">3D Printing</span>
-            <span class="skill-chip">Python</span>
-            <span class="skill-chip">RTLS</span>
-            <span class="skill-chip">Lean Manufacturing</span>
-            <span class="skill-chip">Excel</span>
-          </div>
+      <a class="card flip" href="experience/collins-aerospace.html">
+        <div class="card-media photo"><img class="media-zoom" src="assets/collins/rat-test-stand.jpg" alt="Ram air turbine mounted on a test stand" loading="lazy" style="object-position:40% 50%" /><span class="media-note">Representative ram air turbine on a test stand</span></div>
+        <div class="card-body">
+          <div class="meta-row"><span class="org">Collins Aerospace</span><span class="mono">June 2025 – December 2025</span></div>
+          <h3>Manufacturing Engineering and Operations Co-Op</h3>
+          <p class="summary">Designed shop-floor tooling and layouts and built a real-time tracking system for repair units in Collins Aerospace&rsquo;s MRO shop, supporting RATs, generators, and actuators.</p>
+          <p class="skills">Siemens NX · GD&amp;T · DFA · CNC Machining · 3D Printing · Python · RTLS · Lean Manufacturing · Excel</p>
+          <div class="figs"><div class="fig" data-fig><div class="fig-head"><span class="name">C-17 crimping tool</span><span class="mono">assembly time in its step</span></div><div class="cmp"><div class="cmp-row"><span class="tag">Before</span><div class="cmp-track"><div class="cmp-bar" style="--w:100%"><span>100%</span></div></div></div><div class="cmp-row after"><span class="tag">With tool</span><div class="cmp-track"><div class="cmp-bar" style="--w:30%"><span>30%</span></div></div></div></div></div><div class="counts" data-fig style="--cols:3"><div class="count"><b><span data-count="20" data-decimals="0">20</span><small>+</small></b><span>Tools, fixtures and workbenches</span></div><div class="count"><b><span data-count="300" data-decimals="0">300</span><small>+</small></b><span>Custom shadowboards</span></div><div class="count"><b><span data-count="100" data-decimals="0">100</span><small>+</small></b><span>Shipped units supported</span></div></div></div>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
         </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-    </div>
+      </a></div>
   </div>
 </section>
 
-<section id="research" class="section-border-top">
-  <div class="container">
-    <span class="eyebrow">Research</span>
-    <h2 class="section-heading">Research experience</h2>
-    <p class="section-sub">Undergraduate research spanning aerospace structures, composite materials, and simulation.</p>
-
-    <div class="card-grid reveal-stagger">
-
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="section-label">Research</p><h2>Research experience</h2></div>
+      <p>Aerospace structures, composite materials and simulation at the University of Illinois.</p>
+    </div>
+    <div class="cards">
       <a class="card" href="experience/midwest-nice.html">
-        <div class="card-org">U. of Illinois, Midwest NICE Aerospace Engineering Group</div>
-        <div class="card-title">Undergraduate Research Assistant — Drone-LiDAR-CFD Greenhouse Fertigation Study</div>
-        <div class="card-dates">August 2026 – Present</div>
-        <p class="card-summary">Ongoing research (in progress): supporting a drone-based LiDAR and CFD workflow to diagnose fertigation non-uniformity in a deep winter greenhouse, focused on higher-fidelity CAD modeling and CFD simulation.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">CFD</span>
-            <span class="skill-chip">CAD Modeling</span>
-            <span class="skill-chip">LiDAR</span>
-            <span class="skill-chip">Airflow Simulation</span>
-            <span class="skill-chip">Greenhouse Systems</span>
-          </div>
+        <div class="card-media model"><img class="media-zoom" src="assets/cutouts/nice-greenhouse.png" alt="Render of the deep winter greenhouse studied in the project" loading="lazy" /><span class="media-note">Deep winter greenhouse</span></div>
+        <div class="card-body">
+          <div class="meta-row"><span class="org">U. of Illinois, Midwest NICE Aerospace Engineering Group</span><span class="mono">August 2026 – Present</span></div>
+          <h3>Undergraduate Research Assistant — Drone-LiDAR-CFD Greenhouse Fertigation Study</h3>
+          <p class="summary"><span class="status">In progress.</span> Supporting a drone-based LiDAR and CFD workflow to diagnose fertigation non-uniformity in a deep winter greenhouse, focused on higher-fidelity CAD modeling and CFD simulation.</p>
+          <p class="skills">CFD · CAD Modeling · LiDAR · Airflow Simulation · Greenhouse Systems</p>
+          <div class="figs"><div class="fig" data-fig><div class="fig-head"><span class="name">Planned experimental sequence</span><span class="mono">in progress</span></div><ol class="stages"><li style="--i:0"><span class="mono">Stage 1</span>LiDAR validation</li><li style="--i:1"><span class="mono">Stage 2</span>Baseline CFD validation</li><li style="--i:2"><span class="mono">Stage 3</span>Layout comparison</li><li style="--i:3"><span class="mono">Stage 4</span>Droplet-transport testing</li></ol></div></div>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
         </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
       </a>
-
-      <a class="card" href="experience/baur-research-group.html">
-        <div class="card-org">U. of Illinois, Baur Research Group</div>
-        <div class="card-title">Undergraduate Researcher &mdash; Vascular Composites and X-Ray CT Void Segmentation</div>
-        <div class="card-dates">August 2024 &ndash; June 2025</div>
-        <p class="card-summary">Manufactured vascular ceramic-matrix composites and built an X-ray CT segmentation workflow &mdash; U-Net deep learning in Dragonfly plus Python image analysis &mdash; to characterize impact delamination and vascular channel geometry.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">X-Ray CT</span>
-            <span class="skill-chip">Deep Learning Segmentation</span>
-            <span class="skill-chip">Composites</span>
-            <span class="skill-chip">Python Image Analysis</span>
-            <span class="skill-chip">Dragonfly</span>
-            <span class="skill-chip">Mechanical Testing</span>
-          </div>
+      <a class="card flip" href="experience/baur-research-group.html">
+        <div class="card-media model"><img class="media-zoom framed" src="assets/baur-research/delamination-3d.png" alt="Segmented 3D delamination volume from X-ray CT" loading="lazy" /><span class="media-note">Segmented delamination from X-ray CT</span></div>
+        <div class="card-body">
+          <div class="meta-row"><span class="org">U. of Illinois, Baur Research Group</span><span class="mono">August 2024 – June 2025</span></div>
+          <h3>Undergraduate Researcher — Vascular Composites and X-Ray CT Void Segmentation</h3>
+          <p class="summary">Manufactured vascular ceramic-matrix composites and built an X-ray CT segmentation workflow — U-Net deep learning in Dragonfly plus Python image analysis — to characterize impact delamination and vascular channel geometry.</p>
+          <p class="skills">X-Ray CT · Deep Learning Segmentation · Composites · Python Image Analysis · Dragonfly · Mechanical Testing</p>
+          <div class="figs"><div class="fig" data-fig><div class="fig-head"><span class="name">Impact damage growth</span><span class="mono">5 J to 20 J, normalized</span></div><div class="share-legend" style="justify-content:flex-start;gap:20px;margin:0 0 12px"><span style="color:var(--text-2)"><i style="display:inline-block;width:12px;height:2px;background:var(--accent);vertical-align:middle;margin-right:6px"></i>Volume, quadratic, ×17.3</span><span style="color:var(--text-2)"><i style="display:inline-block;width:12px;height:2px;background:var(--text-3);vertical-align:middle;margin-right:6px"></i>Projected area, linear, ×4.7</span></div><svg class="chart" viewBox="0 0 320 176" role="img" aria-label="Delamination volume grows quadratically and projected area linearly from 5 to 20 joules"><line class="grid" x1="40" x2="300" y1="30" y2="30"/><line class="grid" x1="40" x2="300" y1="70" y2="70"/><line class="grid" x1="40" x2="300" y1="110" y2="110"/><line class="axis" x1="40" x2="300" y1="150" y2="150"/><text x="36" y="33" text-anchor="end">1.0</text><text x="36" y="153" text-anchor="end">0</text><polyline class="draw n" pathLength="1" points="40.0,124.5 120.0,95.7 280.0,30.0"/><polyline class="draw k" pathLength="1" points="40.0,143.0 120.0,112.1 280.0,30.0"/><circle class="pt k" style="--i:0" cx="40.0" cy="143.0" r="3"/><circle class="pt k" style="--i:1" cx="120.0" cy="112.1" r="3"/><circle class="pt k" style="--i:2" cx="280.0" cy="30.0" r="3"/><circle class="pt n" style="--i:0" cx="40.0" cy="124.5" r="3"/><circle class="pt n" style="--i:1" cx="120.0" cy="95.7" r="3"/><circle class="pt n" style="--i:2" cx="280.0" cy="30.0" r="3"/><text x="40" y="168" text-anchor="middle">5 J</text><text x="120" y="168" text-anchor="middle">10 J</text><text x="280" y="168" text-anchor="middle">20 J</text></svg></div></div>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
         </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-
-    </div>
+      </a></div>
   </div>
 </section>
 
-<section id="leadership" class="section-border-top">
-  <div class="container">
-    <span class="eyebrow">Leadership</span>
-    <h2 class="section-heading">Leadership &amp; extracurriculars</h2>
-    <p class="section-sub">Leading critical aerodynamics projects for Illinois&rsquo; Formula SAE team.</p>
-
-    <div class="card-grid reveal-stagger">
-
+<section class="band" id="leadership">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="section-label">Leadership</p><h2>Leadership &amp; extracurriculars</h2></div>
+      <p>Leading critical aerodynamics projects for Illinois&rsquo; Formula SAE team.</p>
+    </div>
+    <div class="cards">
       <a class="card" href="experience/formula-sae.html">
-        <div class="card-org">Illini Electric Motorsports, Formula SAE</div>
-        <div class="card-title">Aerodynamics Project Lead</div>
-        <div class="card-dates">August 2023 &ndash; Present</div>
-        <p class="card-summary">Leading critical aerodynamics projects for Illinois&rsquo; Formula SAE car &mdash; undertray, nosecone, front damper cover and airfoil inserts, taken from parameterized Creo models through StarCCM+ CFD and ANSYS FEA to carbon fiber layups.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">Creo</span>
-            <span class="skill-chip">StarCCM+</span>
-            <span class="skill-chip">ANSYS FEA</span>
-            <span class="skill-chip">CFD</span>
-            <span class="skill-chip">Composites</span>
-            <span class="skill-chip">Aerodynamics</span>
-            <span class="skill-chip">Team Leadership</span>
-          </div>
+        <div class="card-media model"><img class="media-zoom" src="assets/cutouts/fsae-five-piece.png" alt="Five-piece carbon fiber undertray around the monocoque" loading="lazy" /><span class="media-note">Five-piece undertray, 2025–26</span></div>
+        <div class="card-body">
+          <div class="meta-row"><span class="org">Illini Electric Motorsports, Formula SAE</span><span class="mono">August 2023 – Present</span></div>
+          <h3>Aerodynamics Project Lead</h3>
+          <p class="summary">Leading critical aerodynamics projects for Illinois&rsquo; Formula SAE car — undertray, nosecone, front damper cover and airfoil inserts, taken from parameterized Creo models through StarCCM+ CFD and ANSYS FEA to carbon fiber layups.</p>
+          <p class="skills">Creo · StarCCM+ · ANSYS FEA · CFD · Composites · Aerodynamics · Team Leadership</p>
+          <div class="figs"><div class="fig" data-fig><div class="fig-head"><span class="name">Undertray mass</span><span class="mono">previous → five-piece</span></div><div class="cmp"><div class="cmp-row"><span class="tag">Previous</span><div class="cmp-track"><div class="cmp-bar" style="--w:100%"><span>12.36 lbs</span></div></div></div><div class="cmp-row after"><span class="tag">Five-piece</span><div class="cmp-track"><div class="cmp-bar" style="--w:78.5%"><span>9.70 lbs</span></div></div></div></div><p class="fig-value"><span class="key">−2.66</span><small>lbs, with more points</small></p></div><div class="counts" data-fig style="--cols:3"><div class="count"><b><span data-count="80" data-decimals="0">80</span><small>+</small></b><span>Hours of composite layups led</span></div><div class="count"><b><span data-count="20" data-decimals="0">20</span></b><span>Elements in the aero package</span></div><div class="count"><b><span data-count="2" data-decimals="0">2</span><small>lbs</small></b><span>Cut from the airfoil inserts</span></div></div></div>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
         </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-    </div>
+      </a></div>
   </div>
 </section>
 
-<section id="projects" class="section-border-top">
-  <div class="container">
-    <span class="eyebrow">Projects</span>
-    <h2 class="section-heading">Independent Projects</h2>
-    <p class="section-sub">Finite element analysis, control systems, and numerical methods work I built independently.</p>
-
-    <div class="card-grid reveal-stagger">
-
-      <a class="card" href="projects/2d-thermal-finite-element-solver.html">
-        <div class="card-org">Finite Element Analysis</div>
-        <div class="card-title">2D Thermal Finite Element Solver</div>
-        <div class="card-dates">Spring 2026</div>
-        <p class="card-summary">Built a Python finite element solver for steady-state and transient heat conduction, verified against Abaqus on both provided and custom problems.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">Python</span>
-            <span class="skill-chip">NumPy</span>
-            <span class="skill-chip">Finite Element Method</span>
-            <span class="skill-chip">Abaqus</span>
-            <span class="skill-chip">Heat Transfer</span>
-            <span class="skill-chip">Numerical Methods</span>
-          </div>
-        </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-      <a class="card" href="projects/stress-concentration-and-plane-stress-validity-study.html">
-        <div class="card-org">Finite Element Analysis</div>
-        <div class="card-title">Stress Concentration and Plane-Stress Validity Study</div>
-        <div class="card-dates">Spring 2026</div>
-        <p class="card-summary">Benchmarked FEA stress concentration around a circular hole against classical theory in Abaqus, then extended it to a finite-width parametric study and a 3D model to find where plane stress breaks down.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">Abaqus</span>
-            <span class="skill-chip">Finite Element Method</span>
-            <span class="skill-chip">Stress Analysis</span>
-            <span class="skill-chip">Structural Mechanics</span>
-            <span class="skill-chip">3D Modeling</span>
-          </div>
-        </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-      <a class="card" href="projects/lqr-trajectory-tracking-and-state-estimation-racing-drone.html">
-        <div class="card-org">Aerospace Control Systems</div>
-        <div class="card-title">LQR-Based Trajectory Tracking and State Estimation for a Racing Drone</div>
-        <div class="card-dates">Spring 2026</div>
-        <p class="card-summary">Designed an LQR controller and observer to fly a simulated quadrotor through a multi-ring race course from noisy marker measurements, completing 27 of 30 randomized trials for a 90% success rate.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">Python</span>
-            <span class="skill-chip">NumPy</span>
-            <span class="skill-chip">SciPy</span>
-            <span class="skill-chip">Control Systems</span>
-            <span class="skill-chip">LQR</span>
-            <span class="skill-chip">State Estimation</span>
-            <span class="skill-chip">Robotics Simulation</span>
-          </div>
-        </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-      <a class="card" href="projects/reaction-wheel-attitude-control-with-star-tracker.html">
-        <div class="card-org">Aerospace Control Systems</div>
-        <div class="card-title">Observer-Based Reaction-Wheel Attitude Control for a Spacecraft with a Star Tracker</div>
-        <div class="card-dates">Spring 2026</div>
-        <p class="card-summary">Designed an LQR attitude controller and a symmetric wheel/star geometry to hold a simulated spacecraft's docking attitude for 60 seconds against noise and debris, meeting the reliability requirement with a 75% success rate over 40 randomized trials.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">Python</span>
-            <span class="skill-chip">NumPy</span>
-            <span class="skill-chip">SciPy</span>
-            <span class="skill-chip">Control Systems</span>
-            <span class="skill-chip">LQR</span>
-            <span class="skill-chip">State Estimation</span>
-            <span class="skill-chip">Spacecraft Attitude Control</span>
-          </div>
-        </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-      <a class="card" href="projects/numerical-simulation-and-analysis-of-uav-pitch-dynamics.html">
-        <div class="card-org">Numerical Methods</div>
-        <div class="card-title">A Numerical Simulation and Analysis of UAV Pitch Dynamics</div>
-        <div class="card-dates">Spring 2025</div>
-        <p class="card-summary">Built a fourth-order Runge-Kutta simulation of UAV pitch dynamics, verified its convergence, and compared damping regimes and a PD controller against an open-loop step input.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">Python</span>
-            <span class="skill-chip">NumPy</span>
-            <span class="skill-chip">Numerical Methods</span>
-            <span class="skill-chip">Runge-Kutta (RK4)</span>
-            <span class="skill-chip">Dynamics &amp; Control</span>
-            <span class="skill-chip">PD Control</span>
-          </div>
-        </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
-      <a class="card" href="projects/airfoil-selection-and-3d-wing-design.html">
-        <div class="card-org">Aerodynamics</div>
-        <div class="card-title">Airfoil Selection and 3D Wing Design from Thin Airfoil Theory to XFLR5</div>
-        <div class="card-dates">Fall 2025</div>
-        <p class="card-summary">Compared three airfoils with Thin Airfoil Theory, validated the theory against NACA wind tunnel and XFLR5 panel-method data, then sized elliptical, tapered, and rectangular wings and verified the chosen tapered design in 3D.</p>
-        <div class="card-skills" data-skill-carousel>
-          <span class="card-skills-label">Skills used</span>
-          <div class="skill-track">
-            <span class="skill-chip">Thin Airfoil Theory</span>
-            <span class="skill-chip">Aerodynamics</span>
-            <span class="skill-chip">XFLR5</span>
-            <span class="skill-chip">Wing Design</span>
-            <span class="skill-chip">Python</span>
-            <span class="skill-chip">NumPy</span>
-            <span class="skill-chip">Matplotlib</span>
-          </div>
-        </div>
-        <span class="card-link">Read more
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="section-label">Projects</p><h2>Independent projects</h2></div>
+      <p>Finite element analysis, control systems, numerical methods and aerodynamics.</p>
     </div>
+    <div class="proj-grid">
+      <a class="proj" href="projects/2d-thermal-finite-element-solver.html">
+        <div class="proj-media model"><img src="assets/cutouts/thermal-arch.png" alt="Abaqus steady-state temperature field on the custom arch" loading="lazy" /><span class="media-note">Custom arch, Abaqus temperature field</span></div>
+        <div class="proj-figure"><div class="fig" data-fig><div class="fig-head"><span class="name">Forward Euler stability</span><span class="mono">time step vs critical</span></div><svg class="chart" viewBox="0 0 320 160" role="img" aria-label="Forward Euler stable at 0.1 and 0.9 of the critical time step, unstable at 1.1"><rect x="250" y="40" width="55" height="96" fill="rgba(201,146,95,0.08)"/><line class="axis" x1="30" x2="305" y1="110" y2="110"/><line x1="250" x2="250" y1="40" y2="140" stroke="var(--text-2)" stroke-dasharray="3 3"/><text x="244" y="52" text-anchor="end">critical step</text><circle class="pt n" style="--i:0" cx="52" cy="110" r="5"/><text class="fade" x="52" y="92" text-anchor="middle">0.1×</text><text class="fade" x="52" y="134" text-anchor="middle">stable</text><circle class="pt n" style="--i:1" cx="228" cy="110" r="5"/><text class="fade" x="224" y="92" text-anchor="end">0.9×</text><text class="fade" x="224" y="134" text-anchor="end">stable</text><circle class="pt k" style="--i:2" cx="272" cy="110" r="5"/><text class="fade key" x="276" y="92" text-anchor="start">1.1×</text><text class="fade" x="276" y="134" text-anchor="start">unstable</text><text x="30" y="156">0</text><text x="250" y="156" text-anchor="middle">1.0</text></svg></div></div>
+        <div class="proj-body">
+          <div class="meta-row"><span class="mono">Finite element analysis</span><span class="mono">Spring 2026</span></div>
+          <h3>2D Thermal Finite Element Solver</h3>
+          <p>Built a Python finite element solver for steady-state and transient heat conduction, verified against Abaqus on both provided and custom problems.</p>
+          <p class="skills">Python · NumPy · Finite Element Method · Abaqus · Heat Transfer · Numerical Methods</p>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="projects/stress-concentration-and-plane-stress-validity-study.html">
+        <div class="proj-media model"><img src="assets/cutouts/stress-kirsch.png" alt="Kirsch solution for normal stress around a circular hole in a plate under tension" loading="lazy" /><span class="media-note">Kirsch solution, the theory the FEA was checked against</span></div>
+        <div class="proj-figure"><div class="fig" data-fig><div class="fig-head"><span class="name">Plane-stress validity</span><span class="mono">by plate thickness</span></div><svg class="chart" viewBox="0 0 320 160" role="img" aria-label="Plane stress holds at 4 mm, is questionable at 40 mm and invalid at 400 mm"><line class="axis" x1="30" x2="300" y1="110" y2="110"/><rect class="pt k" style="--i:0" x="62.2" y="90.8" width="44" height="19.2" rx="2"/><text class="fade key" x="84.2" y="80.8" text-anchor="middle">t = 4 mm</text><text class="fade" x="84.2" y="132" text-anchor="middle">holds</text><rect class="pt n" style="--i:1" x="152.2" y="68.8" width="44" height="41.2" rx="2"/><text class="fade" x="174.2" y="58.8" text-anchor="middle">t = 40 mm</text><text class="fade" x="174.2" y="132" text-anchor="middle">questionable</text><rect class="pt n" style="--i:2" x="242.2" y="46.8" width="44" height="63.2" rx="2"/><text class="fade" x="264.2" y="36.8" text-anchor="middle">t = 400 mm</text><text class="fade" x="264.2" y="132" text-anchor="middle">invalid</text><line class="axis" x1="30.0" x2="30.0" y1="110" y2="114"/><text x="30.0" y="152" text-anchor="middle">1</text><line class="axis" x1="120.0" x2="120.0" y1="110" y2="114"/><text x="120.0" y="152" text-anchor="middle">10</text><line class="axis" x1="210.0" x2="210.0" y1="110" y2="114"/><text x="210.0" y="152" text-anchor="middle">100</text><line class="axis" x1="300.0" x2="300.0" y1="110" y2="114"/><text x="300.0" y="152" text-anchor="middle">1000</text><text x="300" y="152" text-anchor="end" dx="0" dy="0"></text></svg></div></div>
+        <div class="proj-body">
+          <div class="meta-row"><span class="mono">Finite element analysis</span><span class="mono">Spring 2026</span></div>
+          <h3>Stress Concentration and Plane-Stress Validity Study</h3>
+          <p>Benchmarked FEA stress concentration around a circular hole against classical theory in Abaqus, then extended it to a finite-width parametric study and a 3D model to find where plane stress breaks down.</p>
+          <p class="skills">Abaqus · Finite Element Method · Stress Analysis · Structural Mechanics · 3D Modeling</p>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="projects/lqr-trajectory-tracking-and-state-estimation-racing-drone.html">
+        <div class="proj-media photo"><img src="assets/ae353-racing-drone/simulator-snapshot.png" alt="Simulator view of the quadrotor and the ring course" loading="lazy" /><span class="media-note">Quadrotor in the race-course simulator</span></div>
+        <div class="proj-figure"><div class="fig" data-fig><div class="fig-head"><span class="name">Randomized race trials</span><span class="mono">27 of 30</span></div><div class="trials"><div class="trial-mark" style="--at:70.00%"><span>70% required</span></div><div class="trial-cells" style="--n:30"><i class="ok" style="--i:0"></i><i class="ok" style="--i:1"></i><i class="ok" style="--i:2"></i><i class="ok" style="--i:3"></i><i class="ok" style="--i:4"></i><i class="ok" style="--i:5"></i><i class="ok" style="--i:6"></i><i class="ok" style="--i:7"></i><i class="ok" style="--i:8"></i><i class="ok" style="--i:9"></i><i class="ok" style="--i:10"></i><i class="ok" style="--i:11"></i><i class="ok" style="--i:12"></i><i class="ok" style="--i:13"></i><i class="ok" style="--i:14"></i><i class="ok" style="--i:15"></i><i class="ok" style="--i:16"></i><i class="ok" style="--i:17"></i><i class="ok" style="--i:18"></i><i class="ok" style="--i:19"></i><i class="ok" style="--i:20"></i><i class="ok" style="--i:21"></i><i class="ok" style="--i:22"></i><i class="ok" style="--i:23"></i><i class="ok" style="--i:24"></i><i class="ok" style="--i:25"></i><i class="ok" style="--i:26"></i><i class="miss" style="--i:27"></i><i class="miss" style="--i:28"></i><i class="miss" style="--i:29"></i></div></div></div></div>
+        <div class="proj-body">
+          <div class="meta-row"><span class="mono">Aerospace control systems</span><span class="mono">Spring 2026</span></div>
+          <h3>LQR-Based Trajectory Tracking and State Estimation for a Racing Drone</h3>
+          <p>Designed an LQR controller and observer to fly a simulated quadrotor through a multi-ring race course from noisy marker measurements, completing 27 of 30 randomized trials for a 90% success rate.</p>
+          <p class="skills">Python · NumPy · SciPy · Control Systems · LQR · State Estimation · Robotics Simulation</p>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="projects/reaction-wheel-attitude-control-with-star-tracker.html">
+        <div class="proj-media photo"><img src="assets/spacecraft-star-tracker/simulator-snapshot.png" alt="Simulator view of the spacecraft with its four reaction wheels" loading="lazy" /><span class="media-note">Spacecraft with four reaction wheels</span></div>
+        <div class="proj-figure"><div class="fig" data-fig><div class="fig-head"><span class="name">Randomized rollouts</span><span class="mono">30 of 40</span></div><div class="trials"><div class="trial-mark" style="--at:70.00%"><span>28 of 40 required</span></div><div class="trial-cells" style="--n:40"><i class="ok" style="--i:0"></i><i class="ok" style="--i:1"></i><i class="ok" style="--i:2"></i><i class="ok" style="--i:3"></i><i class="ok" style="--i:4"></i><i class="ok" style="--i:5"></i><i class="ok" style="--i:6"></i><i class="ok" style="--i:7"></i><i class="ok" style="--i:8"></i><i class="ok" style="--i:9"></i><i class="ok" style="--i:10"></i><i class="ok" style="--i:11"></i><i class="ok" style="--i:12"></i><i class="ok" style="--i:13"></i><i class="ok" style="--i:14"></i><i class="ok" style="--i:15"></i><i class="ok" style="--i:16"></i><i class="ok" style="--i:17"></i><i class="ok" style="--i:18"></i><i class="ok" style="--i:19"></i><i class="ok" style="--i:20"></i><i class="ok" style="--i:21"></i><i class="ok" style="--i:22"></i><i class="ok" style="--i:23"></i><i class="ok" style="--i:24"></i><i class="ok" style="--i:25"></i><i class="ok" style="--i:26"></i><i class="ok" style="--i:27"></i><i class="ok" style="--i:28"></i><i class="ok" style="--i:29"></i><i class="miss" style="--i:30"></i><i class="miss" style="--i:31"></i><i class="miss" style="--i:32"></i><i class="miss" style="--i:33"></i><i class="miss" style="--i:34"></i><i class="miss" style="--i:35"></i><i class="miss" style="--i:36"></i><i class="miss" style="--i:37"></i><i class="miss" style="--i:38"></i><i class="miss" style="--i:39"></i></div></div></div></div>
+        <div class="proj-body">
+          <div class="meta-row"><span class="mono">Aerospace control systems</span><span class="mono">Spring 2026</span></div>
+          <h3>Observer-Based Reaction-Wheel Attitude Control for a Spacecraft with a Star Tracker</h3>
+          <p>Designed an LQR attitude controller and a symmetric wheel/star geometry to hold a simulated spacecraft&rsquo;s docking attitude for 60 seconds against noise and debris, meeting the reliability requirement with a 75% success rate over 40 randomized trials.</p>
+          <p class="skills">Python · NumPy · SciPy · Control Systems · LQR · State Estimation · Spacecraft Attitude Control</p>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="projects/numerical-simulation-and-analysis-of-uav-pitch-dynamics.html">
+        <div class="proj-media svg"><div class="uav-wrap" data-fig><svg class="chart uav" viewBox="0 0 320 180" role="img" aria-label="Schematic UAV side view pitching up to a held angle under PD control">
+  <line x1="20" x2="300" y1="112" y2="112" stroke="var(--line-strong)" stroke-dasharray="4 4"/>
+  <text x="22" y="128">horizon</text>
+  <g class="uav-body">
+    <line x1="40" x2="300" y1="112" y2="112" stroke="var(--text-3)" stroke-width="1" stroke-dasharray="1 5"/>
+    <path d="M236,112 C226,103 200,101 160,101 L104,104 C94,105 88,108 86,112 C88,115 94,117 104,117 L160,121 C200,121 226,119 236,112 Z" fill="var(--raised)" stroke="var(--text-2)" stroke-width="1.5"/>
+    <path d="M100,106 L86,80 L102,80 L122,104 Z" fill="var(--raised)" stroke="var(--text-2)" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="80" x2="112" y1="112" y2="112" stroke="var(--text-2)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M146,110 C158,105 186,105 198,109 C186,113 158,114 146,110 Z" fill="var(--accent)" opacity="0.9"/>
+    <line x1="240" x2="240" y1="96" y2="128" stroke="var(--text-2)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <path class="fade" d="M270,112 A110,110 0 0 0 267.6,89.1" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <text class="key fade" x="278" y="104">θ</text>
+</svg></div><span class="media-note">Pitch response under PD control, schematic</span></div>
+        <div class="proj-figure"><div class="fig" data-fig><div class="fig-head"><span class="name">RK4 convergence</span><span class="mono">measured vs theoretical order</span></div><svg class="chart" viewBox="0 0 320 190" role="img" aria-label="RK4 convergence: measured order 4.02 against a reference slope of 4"><line class="grid" x1="40" x2="300" y1="60" y2="60"/><line class="grid" x1="40" x2="300" y1="120" y2="120"/><line class="axis" x1="40" x2="300" y1="176" y2="176"/><line class="axis" x1="40" x2="40" y1="10" y2="176"/><line class="draw k" pathLength="1" x1="52" y1="168" x2="272" y2="14"/><path class="draw n fade" pathLength="1" d="M178,94 H238 V52 Z" style="stroke-dashoffset:0"/><text class="fade" x="208" y="108" text-anchor="middle">1</text><text class="fade" x="246" y="77">4</text><text class="key fade" x="58" y="40">measured order 4.02</text><text x="300" y="188" text-anchor="end">log Δt</text><text x="44" y="20">log error</text></svg></div></div>
+        <div class="proj-body">
+          <div class="meta-row"><span class="mono">Numerical methods</span><span class="mono">Spring 2025</span></div>
+          <h3>A Numerical Simulation and Analysis of UAV Pitch Dynamics</h3>
+          <p>Built a fourth-order Runge-Kutta simulation of UAV pitch dynamics, verified its convergence, and compared damping regimes and a PD controller against an open-loop step input.</p>
+          <p class="skills">Python · NumPy · Numerical Methods · Runge-Kutta (RK4) · Dynamics &amp; Control · PD Control</p>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="projects/airfoil-selection-and-3d-wing-design.html">
+        <div class="proj-media model"><img src="assets/cutouts/wing-cp.png" alt="XFLR5 pressure distribution over the tapered wing" loading="lazy" /><span class="media-note">Tapered wing, XFLR5 pressure distribution</span></div>
+        <div class="proj-figure"><div class="fig" data-fig><div class="fig-head"><span class="name">Tapered NACA 2412 wing</span><span class="mono">planform to scale</span></div><svg class="chart" viewBox="0 0 400 176" role="img" aria-label="Tapered wing planform: 2 m span, 0.644 m root chord, 0.227 m tip chord"><path class="shape" pathLength="1" d="M10,45.6 L160,30 L310,45.6 L310,79.7 L160,126.6 L10,79.7 Z"/><line class="dimln fade" x1="160" x2="160" y1="30" y2="126.6" stroke-dasharray="3 3"/><text class="fade" x="166" y="84">0.644 m root</text><line class="dimln fade" x1="318" x2="318" y1="45.6" y2="79.7"/><line class="dimln fade" x1="314" x2="322" y1="45.6" y2="45.6"/><line class="dimln fade" x1="314" x2="322" y1="79.7" y2="79.7"/><text class="fade" x="328" y="66">0.227 m tip</text><g class="fade"><line class="dimln" x1="10" x2="120" y1="150" y2="150"/><line class="dimln" x1="200" x2="310" y1="150" y2="150"/><line class="dimln" x1="10" x2="10" y1="144" y2="156"/><line class="dimln" x1="310" x2="310" y1="144" y2="156"/><text x="160" y="154" text-anchor="middle">2.00 m span</text></g></svg></div></div>
+        <div class="proj-body">
+          <div class="meta-row"><span class="mono">Aerodynamics</span><span class="mono">Fall 2025</span></div>
+          <h3>Airfoil Selection and 3D Wing Design from Thin Airfoil Theory to XFLR5</h3>
+          <p>Compared three airfoils with Thin Airfoil Theory, validated the theory against NACA wind tunnel and XFLR5 panel-method data, then sized elliptical, tapered, and rectangular wings and verified the chosen tapered design in 3D.</p>
+          <p class="skills">Thin Airfoil Theory · Aerodynamics · XFLR5 · Wing Design · Python · NumPy · Matplotlib</p>
+          <span class="read-more">Read more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+        </div>
+      </a></div>
   </div>
 </section>
 
 <footer class="footer" id="contact">
-  <div class="container">
+  <div class="wrap">
     <div class="footer-top">
       <div>
-        <h3 class="footer-heading">Let&rsquo;s talk engineering.</h3>
-        <p class="text-muted mt-0">Open to new grad and internship opportunities in mechanical and aerospace engineering.</p>
+        <h2>Get in touch</h2>
+        <p>Open to roles in mechanical and aerospace engineering.</p>
       </div>
-      <div class="footer-links">
-        <a href="mailto:duvvapu2@illinois.edu">Email</a>
-        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub</a>
+      <div class="contact-list">
+        <a href="mailto:duvvapu2@illinois.edu">Email <span class="mono">duvvapu2@illinois.edu</span></a>
+        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn <span class="mono">suraj-duvvapu</span></a>
+        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub <span class="mono">SurajDuvvapu</span></a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year"></span> Suraj Duvvapu</span>
-      <span>Built with plain HTML, CSS &amp; JS · Deployed on GitHub Pages</span>
+      <span>Built with plain HTML, CSS and JS, deployed on GitHub Pages</span>
     </div>
   </div>
 </footer>
 
 <script src="script.js"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

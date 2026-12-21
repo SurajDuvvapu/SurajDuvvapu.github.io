@@ -3,57 +3,57 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#161513" />
 <title>Mechanical Design Engineering Intern, Tesla | Suraj Duvvapu</title>
 <meta name="description" content="Designed automation hardware, including gantry systems, robotic end-of-arm tooling, and conveyance, for specialized, high-volume manufacturing lines." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
 
-<nav class="nav">
-  <div class="container">
-    <a href="../index.html" class="nav-logo">Suraj Duvvapu</a>
-    <ul class="nav-links">
-      <li><a href="../index.html#about">About</a></li>
-      <li><a href="../index.html#work">Work</a></li>
-      <li><a href="../index.html#research">Research</a></li>
-      <li><a href="../index.html#leadership">Leadership</a></li>
-      <li><a href="../index.html#projects">Projects</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
-    </ul>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="../index.html" class="wordmark">Suraj Duvvapu</a>
+    <ul class="nav-links" id="nav-links"><li><a href="../index.html#about">About</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#leadership">Leadership</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg></button>
   </div>
 </nav>
 
 <header class="detail-hero">
   <div class="container">
-    <div class="breadcrumb reveal">
-      <a href="../index.html">Home</a> &rsaquo; <a href="../index.html#work">Work Experience</a> &rsaquo; Tesla
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span class="sep">/</span> <a href="../index.html#work">Work experience</a> <span class="sep">/</span> Tesla
     </div>
-    <span class="eyebrow reveal">Work Experience</span>
-    <h1 class="detail-title reveal">Mechanical Design Engineering Intern</h1>
-    <p class="detail-lede reveal">Designed automation hardware, including gantry systems, robotic end-of-arm tooling, and conveyance, for specialized, high-volume manufacturing lines.</p>
-    <p class="text-muted reveal" style="font-size:0.92rem;font-style:italic;margin-top:0.6rem;max-width:700px;">Some details below are intentionally generalized or omitted to keep proprietary Tesla program and process information private.</p>
-    <div class="detail-meta reveal">
+    <p class="section-label">Work experience</p>
+    <h1 class="detail-title">Mechanical Design Engineering Intern</h1>
+    <p class="detail-lede">Designed automation hardware, including gantry systems, robotic end-of-arm tooling, and conveyance, for specialized, high-volume manufacturing lines.</p>
+    <p class="detail-note">Some details below are intentionally generalized or omitted to keep proprietary Tesla program and process information private.</p>
+    <div class="detail-meta">
       <span><strong>Organization</strong> &nbsp;Tesla</span>
       <span><strong>Dates</strong> &nbsp;July 2026 – December 2026 (Tentative)</span>
       <span><strong>Location</strong> &nbsp;Elgin, Illinois</span>
     </div>
+    <!--model--><div class="detail-model"><img class="zoom-on-scroll" src="../assets/cutouts/tesla-fanuc.png" width="204" height="394" alt="Representative six-axis FANUC robot" style="max-height:420px" /></div><!--/model-->
   </div>
 </header>
 
+
+
+
 <div class="container">
-  <div class="media-gallery reveal">
+  <div class="media-gallery">
     <figure>
-      <div class="media-thumb">
-        <img src="../assets/tesla/gantry-system.jpg" alt="Dual-axis linear gantry system with cable carriers, representative of the FESTO gantry systems designed for automated pick-and-place operations" loading="lazy" />
+      <div class="media-thumb model">
+        <img class="zoom-on-scroll" src="../assets/cutouts/tesla-gantry.png" alt="Dual-axis linear gantry system with cable carriers, representative of the FESTO gantry systems designed for automated pick-and-place operations" loading="lazy" />
       </div>
       <figcaption>Representative dual-axis linear gantry system, illustrative of the FESTO gantry platforms used for automated pick-and-place operations.</figcaption>
     </figure>
     <figure>
-      <div class="media-thumb">
-        <img src="../assets/tesla/fanuc-robot.jpg" alt="Six-axis FANUC industrial robot arm, the type of robot platform equipped with custom end-of-arm tooling" loading="lazy" />
+      <div class="media-thumb model">
+        <img class="zoom-on-scroll" src="../assets/cutouts/tesla-fanuc.png" alt="Six-axis FANUC industrial robot arm, the type of robot platform equipped with custom end-of-arm tooling" loading="lazy" />
       </div>
       <figcaption>Representative six-axis FANUC robot, the platform type equipped with the custom end-of-arm tooling (EOAT) designed during this internship.</figcaption>
     </figure>
@@ -78,10 +78,11 @@
       <p>All CAD modeling, FEA validation, and drawings were done in SolidWorks, applying GD&T, Design for Manufacturing (DFM), and Design for Assembly (DFA) principles throughout, and reporting FEA/DFM study findings to the team. Applied academic engineering principles and lean strategies to solve design problems. Worked across a range of materials, including aluminum and steel (sheet metal and machined variants), Delrin, and various plastics.</p>
 
       <h2>Outcome</h2>
+      <!--results--><div class="results-inline"><div class="results-grid"><div class="panel two-thirds"><div class="fig" data-fig><div class="fig-head"><span class="name">Parts and assemblies</span><span class="mono">released of contributed</span></div><div class="share"><div class="share-fill" style="--w:33.3%"></div></div><div class="share-legend"><span class="on">20+ released to production</span><span>60+ contributed overall</span></div></div></div><div class="panel third"><div class="counts" data-fig style="--cols:1"><div class="count"><b><span data-count="60" data-decimals="0">60</span><small>+</small></b><span>Engineering drawings created or contributed to</span></div></div></div><div class="panel wide"><div class="counts" data-fig style="--cols:3"><div class="count"><b><span data-count="20" data-decimals="0">20</span><small>+</small></b><span>Parts and assemblies released to production</span></div><div class="count"><b><span data-count="60" data-decimals="0">60</span><small>+</small></b><span>Parts and assemblies contributed to</span></div><div class="count"><b><span data-count="60" data-decimals="0">60</span><small>+</small></b><span>Engineering drawings</span></div></div></div></div></div><!--/results-->
       <p>Released 20+ parts and assemblies to production, contributed to 60+ parts and assemblies overall, and created or contributed to 60+ engineering drawings.</p>
     </article>
 
-    <aside class="sidebar reveal">
+    <aside class="sidebar">
       <h3>Skills &amp; tools</h3>
       <div class="tag-list">
         <span class="tag">SolidWorks</span>
@@ -99,33 +100,32 @@
   </div>
 
   <div class="detail-nav">
-    <a href="collins-aerospace.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Collins Aerospace</a>
+    <a href="collins-aerospace.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Collins Aerospace</a>
     <a href="../index.html#work" class="link-arrow">Back to all work experience</a>
-    <a href="collins-aerospace.html" class="link-arrow">Collins Aerospace&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <a href="collins-aerospace.html" class="link-arrow">Collins Aerospace&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </div>
 
 <footer class="footer" id="contact">
-  <div class="container">
+  <div class="wrap">
     <div class="footer-top">
       <div>
-        <h3 class="footer-heading">Let&rsquo;s talk engineering.</h3>
-        <p class="text-muted mt-0">Open to new grad and internship opportunities in mechanical and aerospace engineering.</p>
+        <h2>Get in touch</h2>
+        <p>Open to roles in mechanical and aerospace engineering.</p>
       </div>
-      <div class="footer-links">
-        <a href="mailto:duvvapu2@illinois.edu">Email</a>
-        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub</a>
+      <div class="contact-list">
+        <a href="mailto:duvvapu2@illinois.edu">Email <span class="mono">duvvapu2@illinois.edu</span></a>
+        <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn <span class="mono">suraj-duvvapu</span></a>
+        <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub <span class="mono">SurajDuvvapu</span></a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year"></span> Suraj Duvvapu</span>
-      <span>Built with plain HTML, CSS &amp; JS &middot; Deployed on GitHub Pages</span>
+      <span>Built with plain HTML, CSS and JS, deployed on GitHub Pages</span>
     </div>
   </div>
 </footer>
 
 <script src="../script.js"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
