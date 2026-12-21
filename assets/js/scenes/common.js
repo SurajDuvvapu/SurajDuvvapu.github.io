@@ -143,16 +143,27 @@ export function surface(fn, nu, nv) {
   return g;
 }
 
-// Glowing streamline tube whose stripes travel with scroll progress
-export function flowTube(points, radius = 0.004) {
+// Streamline tube with stripes that travel along it. By default there are seven
+// stripes per tube. Pass speed(x) for stripes that move at a given pace through
+// space instead: uOffset is then a distance, and stripes stretch and hurry
+// wherever speed(x) is above 1.
+export function flowTube(points, radius = 0.004, speed = null) {
   const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
   const geo = new THREE.TubeGeometry(curve, 160, radius, 6, false);
+  const N = 160, phase = new Float32Array((N + 1) * 7);
+  let time = 0, prev = null;
+  for (let i = 0; i <= N; i++) {
+    const p = curve.getPointAt(i / N);
+    if (speed && prev) time += p.distanceTo(prev) / speed((p.x + prev.x) / 2);
+    prev = p; phase.fill(speed ? time * 2.2 : 7 * i / N, i * 7, i * 7 + 7);
+  }
+  geo.setAttribute("phase", new THREE.BufferAttribute(phase, 1));
   const mat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uOffset: { value: 0 }, uAlpha: { value: 0 }, uColor: { value: new THREE.Color("#efe4d2") } },
-    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-    fragmentShader: "uniform float uOffset; uniform float uAlpha; uniform vec3 uColor; varying vec2 vUv;" +
-      "void main(){ float s = fract(vUv.x * 7.0 - uOffset); float a = smoothstep(0.0, 0.25, s) * (1.0 - smoothstep(0.35, 0.6, s));" +
+    uniforms: { uOffset: { value: 0 }, uRate: { value: speed ? 2.2 : 1 }, uAlpha: { value: 0 }, uColor: { value: new THREE.Color("#efe4d2") } },
+    vertexShader: "attribute float phase; varying float vS; varying vec2 vUv; void main(){ vUv = uv; vS = phase; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+    fragmentShader: "uniform float uOffset; uniform float uAlpha; uniform float uRate; uniform vec3 uColor; varying float vS; varying vec2 vUv;" +
+      "void main(){ float s = fract(vS - uOffset * uRate); float a = smoothstep(0.0, 0.25, s) * (1.0 - smoothstep(0.35, 0.6, s));" +
       "float ends = smoothstep(0.0, 0.08, vUv.x) * (1.0 - smoothstep(0.92, 1.0, vUv.x));" +
       "gl_FragColor = vec4(uColor, (0.18 + a * 0.82) * ends * uAlpha); }",
   });

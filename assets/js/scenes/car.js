@@ -5,7 +5,7 @@
 //
 // Axes: x runs front (-) to rear (+), y is up from the ground, z is lateral.
 // Scale: 0.244 scene units per foot.
-import { THREE, COLORS, host, part, surface, V } from "./common.js?v=0225642b";
+import { THREE, COLORS, host, part, surface, V } from "./common.js?v=9e991420";
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -195,10 +195,14 @@ function buildRunning(root) {
     disc.holes.push(h);
   }
   const rim = new THREE.ExtrudeGeometry(disc, { depth: 0.014, bevelEnabled: false, curveSegments: 10 }).translate(0, 0, -0.007);
+  const spin = [];
   for (const x of [FA, RA]) for (const s of [-1, 1]) {
-    wheels.add(tyre.clone().translate(x, WR, s * WZ));
-    rims.add(rim.clone().translate(x, WR, s * (WZ + 0.022)));
-    rims.add(new THREE.CylinderGeometry(0.04, 0.04, 0.05, 20).rotateX(Math.PI / 2).translate(x, WR, s * (WZ - 0.005)));   // hub
+    // each wheel is its own group centred on its axle, so it can roll
+    const key = `${x === FA ? "F" : "R"}${s < 0 ? "L" : "R"}`, tw = wheels.sub(key), rw = rims.sub(key);
+    for (const w of [tw, rw]) { w.group.position.set(x, WR, s * WZ); spin.push(w.group); }
+    tw.add(tyre.clone());
+    rw.add(rim.clone().translate(0, 0, s * 0.022));
+    rw.add(new THREE.CylinderGeometry(0.04, 0.04, 0.05, 20).rotateX(Math.PI / 2).translate(0, 0, s * -0.005));   // hub
     const f = x === FA, zb = f ? bodyHalf(x) : 0.2, zu = WZ - 0.045;
     // double A-arms, then a pushrod up to the damper rocker
     for (const dx of [-0.13, 0.13]) {
@@ -242,14 +246,16 @@ function buildRunning(root) {
   }
   const parts = { wheels, rims, susp, hoop, driver, dampers, frontWing, rearWing };
   Object.values(parts).forEach((p) => root.add(p.group));
-  return parts;
+  // the car points toward -x: rolling without slip turns each wheel by distance / radius
+  return { parts, roll(dist) { for (const g of spin) g.rotation.z = (dist / WR) % (Math.PI * 2); } };
 }
 
 export function buildCar(root) {
   const ut = buildUndertray(root);
-  const parts = { ...ut.parts, ...buildBody(root), ...buildRunning(root) };
+  const body = buildBody(root), run = buildRunning(root);
+  const parts = { ...ut.parts, ...body, ...run.parts };
   return {
-    parts, UTK: Object.keys(ut.parts), explodeUndertray: ut.explode, noseGeo,
+    parts, roll: run.roll, WR, UTK: Object.keys(ut.parts), explodeUndertray: ut.explode, noseGeo,
     // nosecone forward, damper cover up, undertray down. The undertray's inner
     // walls sit tight against the monocoque, so its pieces ease outward first, then drop straight down past the wheels.
     separate(a) {

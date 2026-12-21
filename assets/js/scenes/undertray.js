@@ -2,10 +2,9 @@
 // (car.js) with a ghosted car for context, plus a conceptual airflow layer.
 // Simplified and illustrative, not the team's CAD; the airflow is drawn by
 // hand and is not CFD output.
-import { THREE, COLORS, host, flowTube, V } from "./common.js?v=0225642b";
-import { buildCar, UT, roof, outer, diffRoof } from "./car.js?v=0225642b";
-
-const lerp = (a, b, t) => a + (b - a) * t;
+import { THREE, COLORS, host, flowTube, V } from "./common.js?v=9e991420";
+import { buildCar } from "./car.js?v=9e991420";
+import { tunnelPath, floorPath } from "./airflow.js?v=9e991420";
 
 export async function create(canvas, opts) {
   const h = host(canvas, opts, 30), root = h.root, car = buildCar(root), P = car.parts;
@@ -19,23 +18,9 @@ export async function create(canvas, opts) {
 
   // conceptual airflow: through each tunnel, and under the floor into the diffuser
   const flows = new THREE.Group(); root.add(flows);
-  const tunnel = (s, f) => {
-    const pts = [];
-    for (let i = 0; i <= 28; i++) {
-      const x = lerp(-1.0, 0.95, i / 28);
-      const y = x < UT.X0 ? lerp(0.09, roof(UT.X0) * 0.55, (x + 1) / 0.2) : x > UT.XT ? roof(UT.XT) * 0.6 + (x - UT.XT) * 0.16 : roof(x) * 0.6 - 0.002;
-      pts.push([x, y, s * lerp(UT.ZI, outer(Math.max(UT.X0, Math.min(UT.XT, x))), f)]);
-    }
-    return pts;
-  };
-  const under = (z) => {
-    const pts = [];
-    for (let i = 0; i <= 28; i++) { const x = lerp(-0.95, 1.1, i / 28); pts.push([x, x < UT.XD ? 0.014 : x > UT.X1 ? diffRoof(UT.X1) * 0.55 + (x - UT.X1) * 0.18 : lerp(0.014, diffRoof(x) * 0.55, (x - UT.XD) / (UT.X1 - UT.XD)), z]); }
-    return pts;
-  };
   const tubes = [];
-  for (const s of [-1, 1]) for (const f of [0.22, 0.5, 0.78]) tubes.push(flowTube(tunnel(s, f), 0.0042));
-  for (const z of [-0.12, -0.04, 0.04, 0.12]) tubes.push(flowTube(under(z), 0.0035));
+  for (const s of [-1, 1]) for (const f of [0.22, 0.5, 0.78]) tubes.push(flowTube(tunnelPath(s, f), 0.0042));
+  for (const z of [-0.12, -0.04, 0.04, 0.12]) tubes.push(flowTube(floorPath(z), 0.0035));
   tubes.forEach((t) => flows.add(t));
 
   const base = { cam: [-1.75, -0.8, 1.65], tgt: [0, 0.09, 0], fov: 30, inlet: 0, venturi: 0, diffuser: 0, strakes: 0, cables: 1, mono: 1, rest: 0, explode: 0, flow: 0, dim: 0 };
@@ -43,6 +28,7 @@ export async function create(canvas, opts) {
   const S = (o, k = 1.45) => { const r = { ...base, ...o }; r.cam = r.cam.map((c, i) => r.tgt[i] + (c - r.tgt[i]) * k); return r; };
   const states = {
     intro: S({ cam: [-1.9, 0.85, 1.75], tgt: [-0.15, 0.22, 0], rest: 1 }, 1.45),
+    isolated: S({ cam: [-1.55, 1.05, 1.6], tgt: [0, 0.06, 0], mono: 0, cables: 0 }, 1.4),
     inlet: S({ cam: [-1.55, -0.42, 1.05], tgt: [-0.5, 0.08, 0.15], inlet: 1 }, 1.35),
     venturi: S({ cam: [-0.75, -1.0, 1.35], tgt: [0, 0.08, 0.15], venturi: 1 }, 1.4),
     diffuser: S({ cam: [1.7, -0.6, 0.95], tgt: [0.45, 0.08, 0.05], diffuser: 1, strakes: 1 }, 1.25),

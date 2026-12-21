@@ -8,7 +8,8 @@ The site is still plain HTML, CSS and JavaScript with no build step. The scroll-
 | --- | --- |
 | `assets/js/story.js` | The scroll-story engine. Finds every `[data-story]`, lazy-loads its scene module, pins the stage and drives it from scroll position. |
 | `assets/js/scenes/common.js` | Shared Three.js plumbing: renderer, studio lighting, highlightable part materials, surface and streamline helpers, label projection, disposal. |
-| `assets/js/showcase.js` | The homepage showcase: five chapters on one stage, moved by arrows, chapter buttons, swipe or arrow keys. |
+| `assets/js/showcase.js` | The homepage showcase: four chapters on one stage. It advances every 8 s in a loop, and also by arrows, chapter buttons, swipe or arrow keys. |
+| `assets/js/scenes/airflow.js` | Conceptual airflow paths and the moving road. Shared by the homepage car and the undertray story. |
 | `assets/js/scenes/showcase.js` | The showcase stage. Builds the car and loads the automation and crimping scenes onto the same renderer. |
 | `assets/js/scenes/car.js` | The shared simplified Formula SAE car, and `partScene()` for animations where one part comes off it. |
 | `assets/js/scenes/undertray.js` | Undertray (Formula SAE page), including the conceptual airflow step. |
@@ -89,11 +90,12 @@ The site is still plain HTML, CSS and JavaScript with no build step. The scroll-
 
 The engine is about 200 lines and does only what these stories need: progress from scroll position, eased state interpolation, beat switching and label projection. GSAP would add a dependency and a licence check without changing what the visitor sees.
 
-## Players and the showcase
+## The showcase and the Formula SAE stories
 
-- **Player mode.** `class="deck player" data-story="name" data-player` puts a story inside an article with play, step and scrub controls instead of a pinned scroll section. The beats, labels, poster and scene contract are the same as for a scroll story. It starts paused and stops at the end.
-- **`.is-armed` and `.is-live`.** Decks take their final height as soon as the script knows 3D will run (`.is-armed`), so section links do not drift when a scene loads (`.is-live`).
-- **Showcase.** It never advances by itself. The pause button stops the motion inside a chapter. Moving between exhibits goes through a short fade to dark. A slow device first gets a lower resolution, then no idle motion.
+- **Formula SAE stories.** The undertray (8 beats), nosecone (7) and front damper cover (7) are separate pinned scroll sections, each with its own progress. They sit between the write-ups rather than inside the article column. `data-hold="0.16"` shortens the rest at each beat and adds a slow drift, so the model always answers the scroll. `body.has-subnav` makes room for the section links above the pinned stage.
+- **Rolling car.** One number, the distance travelled, drives the wheels (distance / radius), the road and the air stripes. `flowTube(points, radius, speed)` takes a speed factor along x, so stripes hurry through the venturi throat. The paths are drawn by hand; they are not CFD.
+- **`.is-armed` and `.is-live`.** The showcase takes its final height as soon as the script knows 3D will run (`.is-armed`), so section links do not drift when the scene loads (`.is-live`).
+- **Showcase.** `DWELL` (6.8 s, about 8 s with the transition) and `HOLD` (15 s without interaction before rotation resumes) are at the top of `showcase.js`. It waits while the tab is hidden, the stage is mostly off screen or a link in its text has focus. The pause button stops rotation, motion and rendering. Moving between exhibits goes through a short fade to dark. A slow device first gets a lower resolution, then stops with the pause button showing play. Only the next chapter's exhibit is fetched ahead of time.
 - **Shared stage.** A scene that calls `host()` from `common.js` can run on its own canvas or be placed on another stage by passing `{ stage, parent }`.
 
 ## After changing CSS or JS

@@ -55,6 +55,24 @@
     setTimeout(function () { el.textContent = format(to, decimals); }, dur + 200);
   }
 
+  // ---------- section links under a page header: mark the current one ----------
+  var subLinks = Array.prototype.slice.call(document.querySelectorAll('.subnav a[href^="#"]'));
+  if (subLinks.length) {
+    var marks = subLinks.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var queued = false, lit = null;
+    var markSection = function () {
+      queued = false;
+      var now = null;
+      marks.forEach(function (m, i) { if (m && m.getBoundingClientRect().top < window.innerHeight * 0.35) now = subLinks[i]; });
+      if (now === lit) return;
+      if (lit) lit.removeAttribute("aria-current");
+      if (now) now.setAttribute("aria-current", "true");
+      lit = now;
+    };
+    window.addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(markSection); } }, { passive: true });
+    markSection();
+  }
+
   // ---------- reveal + graphics on entering the viewport ----------
   var autoReveal = [
     ".section-head", ".about-grid", ".card", ".proj", ".footer-top",

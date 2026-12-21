@@ -1,13 +1,18 @@
 // ============================================================
-// Homepage showcase: five chapters on one 3D stage, moved by the visitor
-// (arrows, chapter buttons, swipe, arrow keys). It never advances by itself
-// and never touches page scrolling. The motion inside a chapter has a pause
-// button, and stops when the stage is off screen.
+// Homepage showcase: four chapters on one 3D stage. It moves on by itself every
+// eight seconds, in a loop. Any interaction (arrows, chapter buttons, swipe,
+// keys, moving the pointer over the controls) holds the current chapter, and
+// rotation resumes after HOLD seconds without one. It also waits while the tab
+// is hidden, while the stage is mostly off screen and while a link in the text
+// has keyboard focus. The pause button stops everything until it is pressed
+// again. It never touches page scrolling.
 //
 // Static by default, like the scroll stories: without WebGL, without JS or
-// with reduced motion the page shows the poster and all five chapters as text.
+// with reduced motion the page shows a still and all four chapters as text.
 // ============================================================
-import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=0225642b";
+import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=9e991420";
+
+const DWELL = 6.8, HOLD = 15;     // seconds; with the 1.3 s transition a chapter lasts about 8
 
 class Showcase {
   constructor(el) {
@@ -17,6 +22,8 @@ class Showcase {
     this.labels = [...el.querySelectorAll(".story-label")].map((l) => ({ el: l, anchor: l.dataset.anchor, beats: l.dataset.beats.split(",").map(Number) }));
     this.btn = el.querySelector(".deck-play");
     this.i = 0; this.playing = true; this.visible = false; this.running = false; this.tween = null; this.slow = 0; this.want = 0;
+    this.time = 0; this.hold = 0; this.onStage = false;
+    this.list = el.querySelector(".story-beats");
     this.onResize = () => this.resize();
   }
 
@@ -34,9 +41,22 @@ class Showcase {
     if (!this.bound) this.bind();
     window.addEventListener("resize", this.onResize);
     this.mark(); this.resize(); this.kick();
-    // the other two exhibits load once the first chapter is on screen
+    this.prefetch();
+  }
+
+  // only the next chapter's exhibit is fetched ahead of time
+  prefetch() {
+    const next = this.scene.chapters[(this.want + 1) % this.beats.length].shows, s = this.scene;
     const later = window.requestIdleCallback || ((f) => setTimeout(f, 400));
-    later(async () => { try { await this.scene?.load("cell"); await this.scene?.load("tool"); this.draw(); } catch (e) { console.warn("[showcase]", e); } });
+    later(() => { if (this.scene === s) next.filter((n) => !s.has(n)).forEach((n) => s.load(n).catch((e) => console.warn("[showcase]", e))); });
+  }
+
+  // the visitor is doing something: stay on this chapter for a while
+  touch() { this.hold = HOLD; this.time = 0; this.showTime(); }
+  step(d, auto = false) { return this.go((this.want + d + this.beats.length) % this.beats.length, auto); }
+  showTime() {
+    const on = this.playing && this.hold <= 0;
+    this.tabs[this.want].style.setProperty("--p", on ? (this.time / DWELL).toFixed(3) : 1);
   }
 
   unload() {
@@ -52,14 +72,17 @@ class Showcase {
   bind() {
     this.bound = true;
     this.tabs.forEach((b, i) => b.addEventListener("click", () => this.go(i)));
-    const step = (d) => this.go((this.want + d + this.beats.length) % this.beats.length);
+    const step = (d) => this.step(d);
     this.el.querySelector(".deck-prev").addEventListener("click", () => step(-1));
     this.el.querySelector(".deck-next").addEventListener("click", () => step(1));
-    this.btn.addEventListener("click", () => { this.playing = !this.playing; this.mark(); this.kick(); });
+    this.btn.addEventListener("click", () => { this.playing = !this.playing; this.hold = 0; this.time = 0; this.mark(); this.kick(); });
     this.el.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1); else return;
+      if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1); else { if (e.key === "Tab") this.touch(); return; }
       e.preventDefault();
     });
+    for (const c of [".story-copy", ".deck-tabs"]) this.el.querySelector(c).addEventListener("pointermove", () => { if (this.playing) this.touch(); });
+    // time spent on another tab does not count
+    document.addEventListener("visibilitychange", () => { this.last = performance.now(); this.kick(); });
     // horizontal swipe; vertical drags stay with the page (touch-action: pan-y)
     let x0 = null;
     this.stage.addEventListener("pointerdown", (e) => { x0 = e.pointerType === "mouse" ? null : e.clientX; });
@@ -67,9 +90,12 @@ class Showcase {
     this.stage.addEventListener("pointercancel", () => { x0 = null; });
   }
 
-  async go(i) {
+  async go(i, auto = false) {
+    if (!auto) this.touch();
     if (!this.scene || i === this.want) return;
-    this.want = i; this.mark();
+    // announce chapters the visitor asked for, not the automatic ones
+    this.list.setAttribute("aria-live", auto ? "off" : "polite");
+    this.want = i; this.time = 0; this.mark();
     const next = this.scene.chapters[i];
     try { await Promise.all(next.shows.filter((n) => n !== "car").map((n) => this.scene.load(n))); } catch (e) { console.warn("[showcase]", e); }
     if (this.want !== i || !this.scene) return;          // the visitor has moved on
@@ -77,14 +103,15 @@ class Showcase {
     const same = next.shows.length === this.names.length && next.shows.every((n) => this.names.includes(n));
     if (!same) this.scene.restart(next.shows.filter((n) => !this.names.includes(n)));
     this.tween = { from: this.state, to: next.state, a: this.names, b: next.shows, t: 0, dur: same ? 1.6 : 1.3, same };
-    this.i = i; this.kick();
+    this.i = i; this.kick(); this.prefetch();
   }
 
   mark() {
     this.beats.forEach((b, k) => b.classList.toggle("is-on", k === this.want));
     this.tabs.forEach((b, k) => b.setAttribute("aria-current", k === this.want ? "step" : "false"));
     this.btn.classList.toggle("is-playing", this.playing);
-    this.btn.setAttribute("aria-label", this.playing ? "Pause motion" : "Play motion");
+    this.btn.setAttribute("aria-label", this.playing ? "Pause rotation and motion" : "Play rotation and motion");
+    this.showTime();
   }
 
   resize() {
@@ -106,7 +133,14 @@ class Showcase {
     // a device that cannot keep up gets a lower resolution, then no idle motion
     this.slow = raw > 0.07 && raw < 1 ? this.slow + 1 : Math.max(0, this.slow - 1);
     if (this.slow > 25) { this.slow = 0; if (!this.reduced) { this.reduced = true; this.scene.slower(); this.resize(); } else if (this.playing) { this.playing = false; this.mark(); } }
-    if (this.playing) this.scene.advance(dt, this.names);
+    if (this.playing) {
+      this.scene.advance(dt, this.names, this.state.drive);
+      if (!this.tween && this.onStage && !this.list.contains(document.activeElement)) {
+        if (this.hold > 0) this.hold -= dt; else this.time += dt;
+        if (this.time >= DWELL && this.i === this.want) this.step(1, true);
+        else this.showTime();
+      }
+    }
     if (this.tween) this.tween.t = Math.min(1, this.tween.t + dt / this.tween.dur);
     this.draw();
     requestAnimationFrame((t) => this.tick(t));
@@ -136,5 +170,5 @@ if (el && !reduce && webglOK()) {
   const s = new Showcase(el);
   if (getComputedStyle(s.canvas).display === "none") el.classList.add("is-armed");   // final size from the start
   new IntersectionObserver((en) => { if (en[en.length - 1].isIntersecting) s.load(); else s.unload(); }, { rootMargin: "120% 0px" }).observe(el);
-  new IntersectionObserver((en) => { s.visible = en[en.length - 1].isIntersecting; s.kick(); }).observe(s.stage);
+  new IntersectionObserver((en) => { const e = en[en.length - 1]; s.visible = e.isIntersecting; s.onStage = e.intersectionRatio >= 0.5; s.kick(); }, { threshold: [0, 0.5] }).observe(s.stage);
 }

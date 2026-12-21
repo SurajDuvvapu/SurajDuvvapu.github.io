@@ -713,7 +713,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 /* live */
 .story.is-live { padding: 0; height: calc(var(--beats) * 72vh + 100vh); }
 .story.is-live .story-sticky {
-  position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); max-width: none; padding: 0;
+  position: sticky; top: calc(var(--nav-h) + var(--sub-h, 0px)); height: calc(100vh - var(--nav-h) - var(--sub-h, 0px)); max-width: none; padding: 0;
   display: block; overflow: hidden; background: var(--deep);
 }
 .story.is-live .story-sticky {
@@ -818,10 +818,9 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 }
 
 /* ============================================================
-   Decks: a 3D stage moved by its own controls instead of the scroll.
-   .deck.show   homepage showcase (assets/js/showcase.js)
-   .deck.player in-article animation (assets/js/story.js, data-player)
-   Static, both show the poster and every step as text. .is-armed switches to the
+   Homepage showcase (assets/js/showcase.js): a 3D stage that changes chapter by
+   itself and by its own controls, not by the scroll.
+   Static, it shows the poster and every step as text. .is-armed switches to the
    compact layout as soon as the script knows 3D will run, so nothing moves when
    the scene loads; .is-live swaps the poster for the canvas.
    ============================================================ */
@@ -861,14 +860,22 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 /* homepage showcase */
 .deck.show { padding: 64px 0 80px; border-top: 1px solid var(--line); background: var(--deep); }
 .deck.show .story-stage { background: transparent; }
+/* the road and the air fade out at the stage's edges instead of being cut */
+.deck.show .story-canvas {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(0deg, transparent, #000 12%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(0deg, transparent, #000 12%); mask-composite: intersect;
+}
 .deck.show.is-armed .story-stage { height: clamp(320px, calc(100vh - 384px), 640px); border-radius: 0; }
-.deck.show.is-armed .deck-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.deck.show.is-armed .deck-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
 .deck-tab { padding: 12px 0; border: 0; background: none; color: var(--text-3); font: inherit; font-size: 14px; line-height: 20px; text-align: left; cursor: pointer; transition: color 160ms var(--ease); }
 .deck-tab i { display: block; height: 2px; border-radius: 1px; margin-bottom: 10px; background: var(--line-strong); transition: background-color 200ms var(--ease); }
 .deck-tab:hover { color: var(--text); }
 .deck-tab:hover i { background: var(--text-3); }
 .deck-tab[aria-current="step"] { color: var(--text); }
-.deck-tab[aria-current="step"] i { background: var(--accent); }
+/* the line under the current chapter fills as its time runs out, and stays full while held */
+.deck-tab i { overflow: hidden; }
+.deck-tab i::after { content: ""; display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.deck-tab[aria-current="step"] i::after { transform: scaleX(var(--p, 1)); }
 .deck-tab .short { display: none; }
 .deck.show.is-armed .story-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: start; margin-top: 16px; }
 .deck.show.is-armed .story-beat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 48px; align-content: start; }
@@ -876,28 +883,6 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .deck.show .story-beat p { max-width: 38rem; }
 .deck.show.is-armed .story-beat p { margin-top: 0; grid-column: 2; }
 .deck.show.is-armed .story-beat p + p { margin-top: 12px; }
-
-/* players inside an article */
-.deck.player { margin: 24px 0 40px; border-radius: 20px; background: var(--deep); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
-.deck.player .story-sticky { display: block; max-width: none; padding: 0; }
-.deck.player .story-stage { border-radius: 0; background: transparent; }
-.deck.player.is-armed .story-stage { aspect-ratio: 16 / 9; }
-.deck.player .story-copy { padding: 16px 24px 20px; }
-.deck.player .deck-bar { margin-bottom: 20px; }
-.deck.player .story-beats, .deck.player .story-beat { padding-left: 0; margin: 0; }
-.deck.player .story-beat::before, .deck.player .story-beat::marker { content: none; }
-.deck.player .story-beat p { margin: 6px 0 0; font-size: 15px; line-height: 24px; max-width: 38rem; }
-.deck.player .story-beat .beat-title { margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); }
-.deck.player .story-beat .beat-note { font-size: 12px; line-height: 18px; }
-.deck.player .story-figure b { font-size: 34px; }
-.prose .deck.player .story-note { padding: 16px 0 0; margin: 0; max-width: none; font-size: 12px; line-height: 18px; color: var(--text-3); }
-.deck.player .story-skip { font-size: 12px; margin-left: 8px; color: var(--text-2); border-bottom: 1px solid var(--line-strong); }
-.deck-count { font-size: 12px; color: var(--text-3); min-width: 36px; text-align: right; }
-.deck-scrub { --at: 0%; flex: 1; min-width: 0; height: 24px; margin: 0 8px; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.deck-scrub::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: linear-gradient(90deg, var(--accent) var(--at), var(--line-strong) var(--at)); }
-.deck-scrub::-moz-range-track { height: 2px; border-radius: 1px; background: linear-gradient(90deg, var(--accent) var(--at), var(--line-strong) var(--at)); }
-.deck-scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: var(--accent); }
-.deck-scrub::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--accent); }
 
 @media (max-width: 760px) {
   .deck.show { padding: 40px 0 56px; }
@@ -911,8 +896,6 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   .deck.show.is-armed .story-beat h3 { font-size: 24px; line-height: 30px; }
   .deck.show.is-armed .story-beat p { margin-top: 10px; font-size: 15px; line-height: 24px; }
   .deck.show.is-armed .story-beat .beat-note { font-size: 12px; line-height: 18px; }
-  .deck.player .story-copy { padding: 12px 16px 16px; }
-  .deck.player.is-armed .story-stage { aspect-ratio: 4 / 3; }
   .deck.is-live .story-label { font-size: 12px; }
 }
 
@@ -947,8 +930,15 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .subnav a { flex: none; padding: 12px 0; font-size: 14px; line-height: 20px; color: var(--text-2); white-space: nowrap; transition: color 160ms var(--ease); }
 .subnav a:hover { color: var(--accent); }
 .subnav ~ * [id] { scroll-margin-top: calc(var(--nav-h) + 72px); }
+.has-subnav { --sub-h: 45px; }
+.subnav a[aria-current] { color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
+/* write-ups between the full-width stories keep the article's column */
+.story-end + .container, .story-end + * + .container { padding-top: 72px; }
+.detail-grid.solo { padding-bottom: 96px; }
 @media (max-width: 760px) {
   .deck-tab { white-space: nowrap; }
+  .has-subnav { --sub-h: 0px; }
   .subnav { position: static; margin-bottom: 24px; }
   .subnav ~ * [id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
   .lead-panel { grid-template-columns: minmax(0, 1fr); }

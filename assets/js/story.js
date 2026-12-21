@@ -16,9 +16,9 @@
 // scene module has loaded and WebGL works (2D scenes marked data-story-2d
 // skip that check), and never with reduced motion.
 //
-// Player mode: add data-player (and use class "deck" instead of "story") for a
-// story that sits in the page like a video. Its position comes from a play
-// button, step buttons and a scrubber instead of the scroll position.
+// data-hold="0.15" sets how long each beat rests before the next move starts
+// (share of a step at either end, 0.3 by default). Such stories also keep a
+// slow drift through the rest, so the model always answers the scroll.
 // ============================================================
 
 export const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,8 +60,6 @@ export function placeLabels(labels, scene, active, stage) {
   }
 }
 
-const SECONDS_PER_STEP = 5;      // player mode
-
 class Story {
   constructor(el) {
     this.el = el;
@@ -86,27 +84,8 @@ class Story {
       this.kick();
     };
     this.onResize = () => this.resize();
-    this.player = el.hasAttribute("data-player");
-    this.head = 0; this.playing = false;
-    if (this.player) {
-      const $ = (c) => el.querySelector(c);
-      this.playBtn = $(".deck-play"); this.scrub = $(".deck-scrub"); this.count = $(".deck-count");
-      this.playBtn.addEventListener("click", () => this.play(!this.playing));
-      $(".deck-prev").addEventListener("click", () => this.goTo(Math.max(0, Math.ceil(this.head * (this.beats.length - 1) - 0.01) - 1)));
-      $(".deck-next").addEventListener("click", () => this.goTo(Math.min(this.beats.length - 1, Math.floor(this.head * (this.beats.length - 1) + 0.01) + 1)));
-      this.scrub.addEventListener("input", () => { this.play(false); this.head = this.target = this.scrub.value / 1000; this.kick(); });
-    }
+    this.hold = parseFloat(el.dataset.hold || "0.3"); this.drift = el.dataset.hold ? 0.18 : 0;
     this.navButtons.forEach((b, i) => b.addEventListener("click", () => this.goTo(i)));
-    // players take their final size right away, so section links stay accurate
-    if (this.player && getComputedStyle(this.canvas).display === "none") el.classList.add("is-armed");
-  }
-
-  play(on) {
-    if (on && this.head >= 0.999) { this.head = this.target = this.current = 0; }
-    this.playing = on;
-    this.playBtn.classList.toggle("is-playing", on);
-    this.playBtn.setAttribute("aria-label", on ? "Pause" : "Play");
-    this.kick();
   }
 
   async load() {
@@ -118,14 +97,13 @@ class Story {
     this.loading = true;
     try {
       const mod = await import(`./scenes/${this.name}.js?v=${VERSION}`);
-      const scene = await mod.create(this.canvas, { mobile: window.innerWidth <= 760, fit: this.player ? 1.78 : 0 });
+      const scene = await mod.create(this.canvas, { mobile: window.innerWidth <= 760 });
       // the story may have scrolled far away while the module was loading
       if (this.cancelled) { scene.dispose(); this.freshCanvas(); this.loading = false; this.cancelled = false; return; }
       this.scene = scene;
     } catch (err) {
       console.warn(`[story] ${this.name} stayed static:`, err);
       this.loading = false;
-      this.el.classList.remove("is-armed");
       return;
     }
     this.loading = false;
@@ -146,7 +124,6 @@ class Story {
     window.removeEventListener("resize", this.onResize);
     this.scene.dispose();
     this.scene = null;
-    if (this.player) this.play(false);
     this.freshCanvas();
     this.el.classList.remove("is-live");
     this.active = -1;
@@ -159,14 +136,12 @@ class Story {
   progress() {
     // test hook: lets automated screenshots pin a story's progress without scrolling
     if (typeof window.__storyForce === "number") return window.__storyForce;
-    if (this.player) return this.head;
     // hold the first and last beats a little longer at either end of the section
     return clamp((-this.el.getBoundingClientRect().top / this.span() - 0.03) / 0.87);
   }
 
   goTo(i) {
     const n = this.beats.length;
-    if (this.player) { this.play(false); this.head = this.target = i / (n - 1); this.kick(); return; }
     const top = this.el.getBoundingClientRect().top + window.scrollY + this.span() * (0.03 + 0.87 * (i / (n - 1)));
     window.scrollTo({ top: top + 2, behavior: "smooth" });
   }
@@ -181,23 +156,16 @@ class Story {
   kick() {
     if (!this.running && this.visible && this.scene) {
       this.running = true;
-      this.last = performance.now();
-      requestAnimationFrame((t) => this.tick(t));
+      requestAnimationFrame(() => this.tick());
     }
   }
 
-  tick(now) {
+  tick() {
     if (!this.scene) { this.running = false; return; }
-    if (this.playing) {
-      this.head = Math.min(1, this.head + Math.min(0.05, Math.max(0, now - this.last) / 1000) / SECONDS_PER_STEP / (this.beats.length - 1));
-      this.target = this.current = this.head;
-      if (this.head >= 1) this.play(false);
-    }
-    this.last = now;
     const d = this.target - this.current;
     this.current = Math.abs(d) < 0.0005 ? this.target : this.current + d * 0.14;
     this.frame(false);
-    if ((this.playing || this.current !== this.target) && this.visible) requestAnimationFrame((t) => this.tick(t));
+    if (this.current !== this.target && this.visible) requestAnimationFrame(() => this.tick());
     else this.running = false;
   }
 
@@ -207,8 +175,8 @@ class Story {
     const f = this.current * (n - 1);
     const i = Math.min(n - 2, Math.floor(f));
     const t = f - i;
-    // each beat holds its state for the first and last 30% of its segment
-    const e = smooth(clamp((t - 0.3) / 0.4));
+    // each beat holds its state at both ends of its segment
+    const e = lerpState(smooth(clamp((t - this.hold) / (1 - 2 * this.hold))), t, this.drift);
     const a = s.states[this.beats[i].dataset.state];
     const b = s.states[this.beats[i + 1].dataset.state];
     s.apply(lerpState(a, b, e), this.current);
@@ -219,12 +187,6 @@ class Story {
       this.active = act;
       this.beats.forEach((el, k) => el.classList.toggle("is-on", k === act));
       this.navButtons.forEach((el, k) => el.setAttribute("aria-current", k === act ? "step" : "false"));
-    }
-    if (this.player) {
-      if (document.activeElement !== this.scrub || this.playing) this.scrub.value = Math.round(this.head * 1000);
-      this.scrub.style.setProperty("--at", `${(this.current * 100).toFixed(1)}%`);
-      this.scrub.setAttribute("aria-valuetext", `Step ${act + 1} of ${n}`);
-      this.count.textContent = `${act + 1} / ${n}`;
     }
     // hide labels while the parts they point at are still moving into place
     placeLabels(this.labels, s, Math.abs(f - act) < 0.36 ? act : -1, this.stage);
@@ -243,7 +205,7 @@ function init() {
     // entries can queue up during a layout change: only the latest one counts
     new IntersectionObserver((entries) => {
       if (entries[entries.length - 1].isIntersecting) story.load(); else story.unload();
-    }, { rootMargin: story.player ? "60% 0px" : "200% 0px" }).observe(el);
+    }, { rootMargin: "120% 0px" }).observe(el);
     // render only while on screen
     new IntersectionObserver((entries) => {
       story.visible = entries[entries.length - 1].isIntersecting;
