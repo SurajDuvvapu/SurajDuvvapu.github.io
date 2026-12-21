@@ -1,0 +1,51 @@
+# Asset audit
+
+There are no original CAD assemblies, meshes or simulation files. Every 3D model on the site is procedural geometry written for it, and every scene says so on screen.
+
+## What already existed
+
+| Folder | Contents | Use in the animations |
+| --- | --- | --- |
+| `assets/formula-sae/` (34 files) | Team CAD renders: initial parameterized undertray, five-piece split, brackets and cables, strakes, vortex generator. Also Star-CCM+ figures (Cp, scrape maps, venturi sweep), Ansys deformation, layup photos and the finished venturi part | Reference for the undertray model's proportions and feature list. Not reused as textures. The real CFD figures stay on the case-study page as the actual results |
+| `assets/cutouts/` (14) | Background-removed versions of the renders above, plus Tesla stand-ins and project figures | Unchanged: hero, cards |
+| `assets/baur-research/` (22) | Real CT slices, segmentation outputs (3- and 4-ROI), 3D delamination and channel renders, plots | Drawn directly into the CT story (`ctscan.js`): raw slice, preprocessed slice, 3- and 4-ROI segmentations, final segmentation, 3D delamination. Real images, no generated data |
+| `assets/collins/` (2) | Collins logo (no longer shown) and a representative RAT on a test stand | No crimping-tool photos or CAD exist. The tool is modeled from the page's written description |
+| `assets/tesla/` (3) | Representative FANUC robot and linear-gantry images, labeled "not Tesla equipment" | Not used. The automation cell is generic procedural geometry |
+| Projects (`fea-*`, `airfoil-*`, `ae353-*`, `spacecraft-*`, `uav-*`) | Real outputs from Abaqus, XFLR5 and MATLAB, plus project figures | Unchanged. These pages already have honest visuals, and a procedural 3D layer would add motion without adding information |
+
+## What was created
+
+| Asset | Type | Honesty label shown on the page |
+| --- | --- | --- |
+| `assets/js/scenes/undertray.js` | Procedural Three.js model: center floor (the monocoque), two venturi tunnels with inlet ramps, throat and diffuser, full and partial strakes, vortex-generator half-round, ghost monocoque, mounting cables, exploded view | "Simplified illustrative model built for this site, not the team's CAD". The exploded beat adds: "Sections pulled apart for clarity; these are not the actual split lines" |
+| Undertray airflow beat | Shader-animated streamlines through the tunnels and under the floor | "Conceptual airflow illustration, not Star-CCM+ output" |
+| `assets/js/scenes/crimp.js` | Procedural model: base and rail guides, carriage with saddle, lead screw with T-handle, snap-fit punch tip, generic actuator, hammer and loose punch for the "before" beat | "Illustrative model inferred from the written description, not the Collins design" |
+| `assets/js/scenes/automation.js` | Generic cell: extrusion frame, two-axis gantry with gripper, conveyor with trays, generic six-axis arm with suction end effector | "Illustrative automation concept, not actual production equipment". No logos, no real layout, no cycle times |
+| Timing diagram (Tesla story) | Inline SVG with four schematic lanes | "Schematic only, not a real timing chart" |
+| `assets/js/scenes/ctscan.js` | 2D canvas story over the real CT images: slice stack, crossfades, before/after wipes | "Images from the study; the wipes and labels are added for this page" |
+| `assets/posters/undertray.jpg`, `crimp.jpg`, `automation.jpg` | 1600×900 renders of the procedural scenes, 27–60 KB each | Same labels, shown under the poster in static mode |
+| `assets/vendor/three.module.min.js` | Three.js r160 (MIT licence), vendored | n/a |
+
+## Model accuracy limits
+
+- **Undertray.** These follow the page:
+  - the integrated concept with the monocoque as the floor
+  - two outboard venturis
+  - a short inlet that narrows to clear the A-arms
+  - a diffuser
+  - full and partial strakes
+  - the vortex generator along the skirt
+  - cables to the monocoque
+
+  Dimensions are not to scale. Tunnel heights, lengths and the 5° diffuser limit are not modeled numerically.
+- **Crimping tool.**
+  - These follow the description: the rail around the actuator's diameter, the screw drive, the snap-fit tip, a multi-part assembly.
+  - These are my inference: the layout (screw behind a carriage, tip on the opposite end plate), the proportions and the actuator shape.
+  - The actuator is deliberately generic.
+- **Automation cell.** Only the component types from the page: a double-axis gantry for pick and place, robot end-of-arm tooling, conveyors and trays. The oven from the write-up is left out so the cell doesn't hint at a specific process.
+
+## Gaps worth filling
+
+- Any photo of the finished crimping tool, if Collins allows it, would be stronger evidence than the model.
+- A resume PDF (`assets/resume.pdf`) would let the site add resume links.
+- The two Tesla stand-in images and the RAT photo are stock or representative. See `CONTENT_REVIEW.md` about image rights.

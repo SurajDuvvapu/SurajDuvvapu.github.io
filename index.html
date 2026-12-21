@@ -65,6 +65,26 @@
   </div>
 </header>
 
+<section class="story" id="undertray-story" data-story="undertray" style="--beats:7" aria-label="Formula SAE undertray, 2025–26">
+  <div class="story-sticky">
+    <div class="story-stage">
+      <img class="story-poster" src="assets/posters/undertray.jpg" width="1600" height="900" alt="Simplified 3D model of the Formula SAE undertray seen from below: two venturi tunnels with inlet ramps, a diffuser with strakes, and the monocoque floor between them" loading="lazy" />
+      <canvas class="story-canvas" aria-hidden="true"></canvas>
+      <span class="story-label" data-anchor="inlet" data-beats="1" aria-hidden="true"><i></i>Inlet ramp</span><span class="story-label" data-anchor="venturi" data-beats="2" aria-hidden="true"><i></i>Venturi throat</span><span class="story-label" data-anchor="diffuser" data-beats="3" aria-hidden="true"><i></i>Diffuser</span><span class="story-label" data-anchor="strakes" data-beats="3" aria-hidden="true"><i></i>Full and partial strakes</span><span class="story-label" data-anchor="flow" data-beats="4" aria-hidden="true"><i></i>Tunnel flow</span><span class="story-label" data-anchor="mono" data-beats="0,6" aria-hidden="true"><i></i>Monocoque floor</span>
+      <p class="story-note">Simplified illustrative model built for this site, not the team&rsquo;s CAD</p>
+    </div>
+    <div class="story-copy">
+      <h2 class="story-kicker">Formula SAE undertray, 2025–26</h2>
+      <ol class="story-beats"><li class="story-beat is-on" data-state="intro"><h3>The car&rsquo;s largest downforce producer</h3><p>The brief: match the previous floor&rsquo;s downforce at equal or lower weight, come off the car quickly, and build it accurately enough that the car matched CFD.</p></li><li class="story-beat" data-state="inlet"><h3>A short inlet</h3><p>A tall inlet tested better, but only because it narrowed faster to clear the A-arms. A short inlet with the same narrowing recovered the gain and was far better for the monocoque.</p></li><li class="story-beat" data-state="venturi"><h3>Venturis sized by sweep</h3><p>Venturi height was swept from 8.5&nbsp;in to 12.5&nbsp;in. A curve fit to the points data put the optimum at 11.24&nbsp;in.</p></li><li class="story-beat" data-state="diffuser"><h3>Diffuser and strakes</h3><p>The diffuser was held to 5&deg; from the end of the venturi, and a short design, within a point of a long one, won on jacking-bar packaging. Full strakes block the tire wake; partial strakes shed a vortex that helps them.</p></li><li class="story-beat" data-state="flow"><h3>Air is drawn in, not admitted</h3><p>The inlet study&rsquo;s conclusion: air entering the undertray is pulled through by the venturi and diffuser, not let in by the size of the inlet.</p><p class="beat-note">Conceptual airflow illustration, not Star-CCM+ output</p></li><li class="story-beat" data-state="explode"><h3>Five pieces instead of three</h3><p>The rear bulkhead comes out constantly and the diffuser has to come with it, so five pieces shortened the length that has to be re-taped and re-sealed each time.</p><p class="beat-note">Sections pulled apart for clarity; these are not the actual split lines</p></li><li class="story-beat" data-state="result"><h3>Lighter, with more points</h3><p class="story-figure"><span><b>12.36</b> lb</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="key"><b>9.70</b> lb</span></p><p>Undertray mass fell by 2.66&nbsp;lb while the car&rsquo;s full-vehicle points score went up. <a class="story-link" href="experience/formula-sae.html">Read the full case study</a></p></li></ol>
+      <div class="story-foot">
+        <div class="story-nav" role="group" aria-label="Story steps"><button type="button" aria-label="Go to step 1: The car&amp;rsquo;s largest downforce producer" aria-current="step"><i></i></button><button type="button" aria-label="Go to step 2: A short inlet"><i></i></button><button type="button" aria-label="Go to step 3: Venturis sized by sweep"><i></i></button><button type="button" aria-label="Go to step 4: Diffuser and strakes"><i></i></button><button type="button" aria-label="Go to step 5: Air is drawn in, not admitted"><i></i></button><button type="button" aria-label="Go to step 6: Five pieces instead of three"><i></i></button><button type="button" aria-label="Go to step 7: Lighter, with more points"><i></i></button></div>
+        <a class="story-skip" href="#work">Skip to experience</a>
+      </div>
+    </div>
+  </div>
+</section>
+<span class="story-end" id="undertray-story-end"></span>
+
 <section class="band" id="work">
   <div class="wrap">
     <div class="section-head">
@@ -257,5 +277,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script type="module" src="assets/js/story.js"></script>
 </body>
 </html>

@@ -49,6 +49,27 @@
     </div>
   </div>
 </header>
+<!--story-->
+<section class="story" id="crimp-story" data-story="crimp" style="--beats:7" aria-label="C-17 actuator crimping tool">
+  <div class="story-sticky">
+    <div class="story-stage">
+      <img class="story-poster" src="../assets/posters/crimp.jpg" width="1600" height="900" alt="Simplified 3D model of a crimping tool: a base rail with a sliding carriage holding a cylindrical actuator, a lead screw with a T-handle at one end and a punch tip at the other" loading="lazy" />
+      <canvas class="story-canvas" aria-hidden="true"></canvas>
+      <span class="story-label" data-anchor="hammer" data-beats="0" aria-hidden="true"><i></i>Hammer and loose punch</span><span class="story-label" data-anchor="actuator" data-beats="1" aria-hidden="true"><i></i>Actuator, shown generically</span><span class="story-label" data-anchor="rail" data-beats="2" aria-hidden="true"><i></i>Rail</span><span class="story-label" data-anchor="carriage" data-beats="2" aria-hidden="true"><i></i>Carriage on the diameter</span><span class="story-label" data-anchor="screw" data-beats="3" aria-hidden="true"><i></i>Lead screw</span><span class="story-label" data-anchor="tip" data-beats="4" aria-hidden="true"><i></i>Snap-fit punch tip</span>
+      <p class="story-note">Illustrative model inferred from the written description, not the Collins design</p>
+    </div>
+    <div class="story-copy">
+      <h2 class="story-kicker">C-17 actuator crimping tool</h2>
+      <ol class="story-beats"><li class="story-beat is-on" data-state="before"><h3>Hammer and punches</h3><p>Mechanics crimped the actuator by hand with a hammer and several punches. The indentation depended on who held the hammer, units could fail test, and some mechanics struggled to get enough leverage.</p></li><li class="story-beat" data-state="tool"><h3>The force comes from the tool</h3><p>The tool had to put the same indentation on every actuator, whoever runs it, with the force supplied through the mechanism instead of the mechanic&rsquo;s swing.</p></li><li class="story-beat" data-state="rail"><h3>Located on the diameter</h3><p>The tool slides around the actuator&rsquo;s diameter on a rail, replacing hand-held punch alignment.</p></li><li class="story-beat" data-state="screw"><h3>A controlled screw stroke</h3><p>A screw drives the actuator down the rail, so the indentation comes from a controlled stroke rather than a hammer blow.</p></li><li class="story-beat" data-state="tip"><h3>A tip that snaps in</h3><p>The punch tip snaps into place, so a worn tip or an alternate punch is a quick change instead of a new tool.</p></li><li class="story-beat" data-state="explode"><h3>Eight prototypes, then metal</h3><p>Each version was modeled in Siemens NX, drawn with tolerances and GD&amp;T, and 3D printed to check fit before the final parts were CNC milled in house.</p><p class="beat-note">Parts separated for clarity</p></li><li class="story-beat" data-state="result"><h3>A shorter crimping step</h3><p class="story-figure"><span class="key"><b>70%</b></span><span>less time</span></p><p>The figure applies to that one crimping step of the actuator repair, not to the whole assembly.</p></li></ol>
+      <div class="story-foot">
+        <div class="story-nav" role="group" aria-label="Story steps"><button type="button" aria-label="Go to step 1: Hammer and punches" aria-current="step"><i></i></button><button type="button" aria-label="Go to step 2: The force comes from the tool"><i></i></button><button type="button" aria-label="Go to step 3: Located on the diameter"><i></i></button><button type="button" aria-label="Go to step 4: A controlled screw stroke"><i></i></button><button type="button" aria-label="Go to step 5: A tip that snaps in"><i></i></button><button type="button" aria-label="Go to step 6: Eight prototypes, then metal"><i></i></button><button type="button" aria-label="Go to step 7: A shorter crimping step"><i></i></button></div>
+        <a class="story-skip" href="#crimp-story-end">Skip the animation</a>
+      </div>
+    </div>
+  </div>
+</section>
+<span class="story-end" id="crimp-story-end"></span>
+<!--/story-->
 
 
 
@@ -101,7 +122,7 @@
 
       <h2>Outcome</h2>
       <!--results--><div class="results-inline"><div class="results-grid"><div class="panel "><div class="fig" data-fig><div class="fig-head"><span class="name">C-17 crimping tool</span><span class="mono">time for that one assembly step</span></div><div class="cmp"><div class="cmp-row"><span class="tag">Hammer and punches</span><div class="cmp-track"><div class="cmp-bar" style="--w:100%"><span>100%</span></div></div></div><div class="cmp-row after"><span class="tag">With tool</span><div class="cmp-track"><div class="cmp-bar" style="--w:30%"><span>30%</span></div></div></div></div><p class="fig-value"><span class="key">−70%</span><small>in the crimping step, not the whole assembly</small></p></div></div><div class="panel "><div class="fig" data-fig><div class="fig-head"><span class="name">Shadowboard design time</span><span class="mono">per board</span></div><div class="cmp"><div class="cmp-row"><span class="tag">Before</span><div class="cmp-track"><div class="cmp-bar" style="--w:100%"><span>100%</span></div></div></div><div class="cmp-row after"><span class="tag">After</span><div class="cmp-track"><div class="cmp-bar" style="--w:50%"><span>50%</span></div></div></div></div><p class="fig-value"><span class="key">Half</span><small>the design time, 300+ boards</small></p></div></div><div class="panel wide"><div class="counts" data-fig style="--cols:4"><div class="count"><b><span data-count="20" data-decimals="0">20</span><small>+</small></b><span>Tools, fixtures and workbenches released</span></div><div class="count"><b><span data-count="300" data-decimals="0">300</span><small>+</small></b><span>Custom shadowboards delivered</span></div><div class="count"><b><span data-count="5" data-decimals="0">5</span></b><span>Product lines with report books</span></div><div class="count"><b><span data-count="100" data-decimals="0">100</span><small>+</small></b><span>Shipped units supported</span></div></div></div></div></div><!--/results-->
-                              <p>Released 20+ custom tools, fixtures, and workbenches to the shop floor, including a C-17 crimping tool that cut the time for its assembly step by 70%, and redesigned the Paint and Wire shop-floor layouts. Delivered 300+ custom shadowboards while cutting shadowboard design time in half, and stood up an RTLS-based live heatmap that gave the shop real-time visibility into unit location and status. Kept customer-facing report books current across 5 product lines and 300+ units, tracked every unit through test and shipment, and supported on-time delivery of 100+ shipped units by resolving quality, documentation, and shipping issues as they arose.</p>
+                                                            <p>Released 20+ custom tools, fixtures, and workbenches to the shop floor, including a C-17 crimping tool that cut the time for its assembly step by 70%, and redesigned the Paint and Wire shop-floor layouts. Delivered 300+ custom shadowboards while cutting shadowboard design time in half, and stood up an RTLS-based live heatmap that gave the shop real-time visibility into unit location and status. Kept customer-facing report books current across 5 product lines and 300+ units, tracked every unit through test and shipment, and supported on-time delivery of 100+ shipped units by resolving quality, documentation, and shipping issues as they arose.</p>
     </article>
 
     <aside class="sidebar">
@@ -154,5 +175,6 @@
 </footer>
 
 <script src="../script.js"></script>
+<script type="module" src="../assets/js/story.js"></script>
 </body>
 </html>

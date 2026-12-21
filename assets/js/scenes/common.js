@@ -1,0 +1,131 @@
+// Shared plumbing for the procedural scenes: renderer, studio lighting,
+// highlightable materials, label projection and disposal.
+import * as THREE from "../../vendor/three.module.min.js";
+export { THREE };
+
+export const COLORS = {
+  carbon: new THREE.Color("#5b5650"),
+  metal: new THREE.Color("#b9b4ab"),
+  steel: new THREE.Color("#7d7a74"),
+  ghost: new THREE.Color("#d9d3c9"),
+  accent: new THREE.Color("#c9925f"),
+  edge: new THREE.Color("#8a847a"),
+  dim: new THREE.Color("#1c1a18"),
+};
+
+export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1 } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 50);
+
+  // studio light: soft fill from above and below, a warm key, a cool rim
+  scene.add(new THREE.HemisphereLight(0xf4efe6, 0x6a6258, 1.6));
+  const key = new THREE.DirectionalLight(0xfff3e4, 2.4); key.position.set(-3, 4, 3); scene.add(key);
+  const under = new THREE.DirectionalLight(0xe9e3d8, 2.2); under.position.set(-1, -4, 2.5); scene.add(under);
+  const rim = new THREE.DirectionalLight(0xdfe6f0, 1.4); rim.position.set(3, 1, -4); scene.add(rim);
+
+  const stage = {
+    renderer, scene, camera, w: 1, h: 1, shift: 0, target: new THREE.Vector3(),
+    // horizontal shift of the subject, as a fraction of width (positive moves it right)
+    resize(w, h, isMobile, shift = 0.14) {
+      stage.w = w; stage.h = h;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      stage.shift = isMobile ? 0 : shift;
+      if (stage.shift) camera.setViewOffset(w, h, -stage.shift * w, 0, w, h); else camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+    },
+    look(pos, tgt, fovv) {
+      // on tall, narrow stages pull back so the subject still fits across
+      const k = zoom * (camera.aspect < 1.2 ? Math.min(1.5, Math.pow(1.2 / camera.aspect, 0.8)) : 1);
+      camera.position.set(tgt[0] + (pos[0] - tgt[0]) * k, tgt[1] + (pos[1] - tgt[1]) * k, tgt[2] + (pos[2] - tgt[2]) * k);
+      stage.target.set(tgt[0], tgt[1], tgt[2]);
+      camera.lookAt(stage.target);
+      if (fovv && Math.abs(camera.fov - fovv) > 0.01) { camera.fov = fovv; camera.updateProjectionMatrix(); }
+    },
+    project(v) {
+      const p = v.clone().project(camera);
+      return { x: (p.x * 0.5 + 0.5) * stage.w, y: (-p.y * 0.5 + 0.5) * stage.h, visible: p.z < 1 && p.z > -1 };
+    },
+    render() { renderer.render(scene, camera); },
+    dispose() {
+      scene.traverse((o) => {
+        if (o.geometry) o.geometry.dispose();
+        if (o.material) [].concat(o.material).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); });
+      });
+      renderer.dispose();
+      renderer.forceContextLoss();
+    },
+  };
+  return stage;
+}
+
+// A part group whose material can be highlighted (accent) or dimmed
+export function part(name, base = COLORS.carbon, opts = {}) {
+  const mat = new THREE.MeshStandardMaterial({
+    color: base.clone(), metalness: opts.metalness ?? 0.32, roughness: opts.roughness ?? 0.44,
+    side: THREE.DoubleSide, transparent: !!opts.transparent, opacity: opts.opacity ?? 1,
+    depthWrite: !opts.transparent, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+  });
+  const lines = new THREE.LineBasicMaterial({ color: COLORS.edge.clone(), transparent: true, opacity: opts.edgeOpacity ?? 0.55 });
+  const group = new THREE.Group(); group.name = name;
+  const p = {
+    name, group, mat, lines, base: base.clone(), baseEdge: opts.edgeOpacity ?? 0.55,
+    add(geo, withEdges = true, angle = 28) {
+      const m = new THREE.Mesh(geo, mat); group.add(m);
+      if (withEdges) group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, angle), lines));
+      return m;
+    },
+    // h: highlight 0..1, d: dim 0..1, o: opacity multiplier
+    set(h = 0, d = 0, o = 1) {
+      mat.color.copy(p.base).lerp(COLORS.dim, d * 0.55).lerp(COLORS.accent, h);
+      mat.emissive.copy(COLORS.accent).multiplyScalar(h * 0.18);
+      lines.color.copy(COLORS.edge).lerp(COLORS.accent, h);
+      lines.opacity = p.baseEdge * (1 - d * 0.6) * o + h * 0.3;
+      const baseO = opts.opacity ?? 1;
+      mat.opacity = baseO * o;
+      mat.transparent = !!opts.transparent || o < 0.999;
+      mat.depthWrite = !mat.transparent;
+      group.visible = o > 0.005;
+    },
+  };
+  return p;
+}
+
+// Grid surface from a function (u, v) -> [x, y, z]
+export function surface(fn, nu, nv) {
+  const pos = [], idx = [];
+  for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) pos.push(...fn(i / nu, j / nv));
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+    const a = i * (nv + 1) + j, b = a + nv + 1;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+
+// Glowing streamline tube whose stripes travel with scroll progress
+export function flowTube(points, radius = 0.004) {
+  const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
+  const geo = new THREE.TubeGeometry(curve, 160, radius, 6, false);
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uOffset: { value: 0 }, uAlpha: { value: 0 }, uColor: { value: new THREE.Color("#efe4d2") } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+    fragmentShader: "uniform float uOffset; uniform float uAlpha; uniform vec3 uColor; varying vec2 vUv;" +
+      "void main(){ float s = fract(vUv.x * 7.0 - uOffset); float a = smoothstep(0.0, 0.25, s) * (1.0 - smoothstep(0.35, 0.6, s));" +
+      "float ends = smoothstep(0.0, 0.08, vUv.x) * (1.0 - smoothstep(0.92, 1.0, vUv.x));" +
+      "gl_FragColor = vec4(uColor, (0.18 + a * 0.82) * ends * uAlpha); }",
+  });
+  return new THREE.Mesh(geo, mat);
+}
+
+export const V = (x, y, z) => new THREE.Vector3(x, y, z);
