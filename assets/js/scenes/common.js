@@ -13,7 +13,7 @@ export const COLORS = {
   dim: new THREE.Color("#1c1a18"),
 };
 
-export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1 } = {}) {
+export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1, fit = 0 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
   renderer.setClearColor(0x000000, 0);
@@ -32,6 +32,8 @@ export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1 } = {}) {
 
   const stage = {
     renderer, scene, camera, w: 1, h: 1, shift: 0, target: new THREE.Vector3(),
+    // fit: the width/height a shot is framed for; narrower stages step back until it fits
+    fit,
     // horizontal shift of the subject, as a fraction of width (positive moves it right)
     resize(w, h, isMobile, shift = 0.14) {
       stage.w = w; stage.h = h;
@@ -43,7 +45,7 @@ export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1 } = {}) {
     },
     look(pos, tgt, fovv) {
       // on tall, narrow stages pull back so the subject still fits across
-      const k = zoom * (camera.aspect < 1.5 ? Math.min(1.6, Math.pow(1.5 / camera.aspect, 0.8)) : 1);
+      const k = zoom * (stage.fit ? Math.max(1, stage.fit / camera.aspect) : camera.aspect < 1.5 ? Math.min(1.6, Math.pow(1.5 / camera.aspect, 0.8)) : 1);
       camera.position.set(tgt[0] + (pos[0] - tgt[0]) * k, tgt[1] + (pos[1] - tgt[1]) * k, tgt[2] + (pos[2] - tgt[2]) * k);
       stage.target.set(tgt[0], tgt[1], tgt[2]);
       camera.lookAt(stage.target);
@@ -66,6 +68,23 @@ export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1 } = {}) {
   return stage;
 }
 
+// Where a scene lives: on its own stage (a detail page), or as one exhibit on
+// a stage shared with others (the homepage showcase passes stage and parent).
+// Scenes work in root-local coordinates, so they do not care which.
+export function host(canvas, { mobile, zoom = 1, fit, stage, parent }, fov) {
+  const st = stage || makeStage(canvas, { mobile, fov, zoom, fit });
+  const root = new THREE.Group();
+  (parent || st.scene).add(root);
+  return {
+    st, root,
+    // aims the camera only when this scene owns the stage
+    look(s) { if (!stage) st.look(s.cam, s.tgt, s.fov); },
+    project(v) { root.updateWorldMatrix(true, false); return st.project(root.localToWorld(v.clone())); },
+    // position of an object in root coordinates
+    at(o) { return root.worldToLocal(o.getWorldPosition(new THREE.Vector3())); },
+  };
+}
+
 // A part group whose material can be highlighted (accent) or dimmed
 export function part(name, base = COLORS.carbon, opts = {}) {
   const mat = new THREE.MeshStandardMaterial({
@@ -75,6 +94,7 @@ export function part(name, base = COLORS.carbon, opts = {}) {
   });
   const lines = new THREE.LineBasicMaterial({ color: COLORS.edge.clone(), transparent: true, opacity: opts.edgeOpacity ?? 0.55 });
   const group = new THREE.Group(); group.name = name;
+  const subs = {};
   const p = {
     name, group, mat, lines, base: base.clone(), baseEdge: opts.edgeOpacity ?? 0.55,
     add(geo, withEdges = true, angle = 28) {
@@ -82,12 +102,23 @@ export function part(name, base = COLORS.carbon, opts = {}) {
       if (withEdges) group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, angle), lines));
       return m;
     },
-    // h: highlight 0..1, d: dim 0..1, o: opacity multiplier
-    set(h = 0, d = 0, o = 1) {
+    // a named child group that shares this part's material, for pieces that move apart
+    sub(key) {
+      if (!subs[key]) {
+        const g = new THREE.Group(); g.name = `${name}.${key}`; group.add(g);
+        subs[key] = { group: g, add(geo, withEdges = true, angle = 28) {
+          g.add(new THREE.Mesh(geo, mat));
+          if (withEdges) g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, angle), lines));
+        } };
+      }
+      return subs[key];
+    },
+    // h: highlight 0..1, d: dim 0..1, o: opacity, eo: edge opacity (follows o unless given)
+    set(h = 0, d = 0, o = 1, eo = o) {
       mat.color.copy(p.base).lerp(COLORS.dim, d * 0.55).lerp(COLORS.accent, h);
       mat.emissive.copy(COLORS.accent).multiplyScalar(h * 0.18);
       lines.color.copy(COLORS.edge).lerp(COLORS.accent, h);
-      lines.opacity = p.baseEdge * (1 - d * 0.6) * o + h * 0.3;
+      lines.opacity = p.baseEdge * (1 - d * 0.6) * eo + h * 0.3 * Math.min(1, o * 4);
       const baseO = opts.opacity ?? 1;
       mat.opacity = baseO * o;
       mat.transparent = !!opts.transparent || o < 0.999;

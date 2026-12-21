@@ -8,7 +8,11 @@ The site is still plain HTML, CSS and JavaScript with no build step. The scroll-
 | --- | --- |
 | `assets/js/story.js` | The scroll-story engine. Finds every `[data-story]`, lazy-loads its scene module, pins the stage and drives it from scroll position. |
 | `assets/js/scenes/common.js` | Shared Three.js plumbing: renderer, studio lighting, highlightable part materials, surface and streamline helpers, label projection, disposal. |
-| `assets/js/scenes/undertray.js` | Formula SAE undertray (homepage), including the conceptual airflow beat. |
+| `assets/js/showcase.js` | The homepage showcase: five chapters on one stage, moved by arrows, chapter buttons, swipe or arrow keys. |
+| `assets/js/scenes/showcase.js` | The showcase stage. Builds the car and loads the automation and crimping scenes onto the same renderer. |
+| `assets/js/scenes/car.js` | The shared simplified Formula SAE car, and `partScene()` for animations where one part comes off it. |
+| `assets/js/scenes/undertray.js` | Undertray (Formula SAE page), including the conceptual airflow step. |
+| `assets/js/scenes/nosecone.js`, `dampercover.js` | Nosecone and front damper cover (Formula SAE page). |
 | `assets/js/scenes/crimp.js` | C-17 actuator crimping tool (Collins page). |
 | `assets/js/scenes/automation.js` | Generic automation cell (Tesla page). |
 | `assets/js/scenes/ctscan.js` | CT void segmentation (Baur page). A 2D canvas scene built from the study's own images, with no WebGL. |
@@ -84,3 +88,14 @@ The site is still plain HTML, CSS and JavaScript with no build step. The scroll-
 ## Why not GSAP or ScrollTrigger
 
 The engine is about 200 lines and does only what these stories need: progress from scroll position, eased state interpolation, beat switching and label projection. GSAP would add a dependency and a licence check without changing what the visitor sees.
+
+## Players and the showcase
+
+- **Player mode.** `class="deck player" data-story="name" data-player` puts a story inside an article with play, step and scrub controls instead of a pinned scroll section. The beats, labels, poster and scene contract are the same as for a scroll story. It starts paused and stops at the end.
+- **`.is-armed` and `.is-live`.** Decks take their final height as soon as the script knows 3D will run (`.is-armed`), so section links do not drift when a scene loads (`.is-live`).
+- **Showcase.** It never advances by itself. The pause button stops the motion inside a chapter. Moving between exhibits goes through a short fade to dark. A slow device first gets a lower resolution, then no idle motion.
+- **Shared stage.** A scene that calls `host()` from `common.js` can run on its own canvas or be placed on another stage by passing `{ stage, parent }`.
+
+## After changing CSS or JS
+
+Run `python stamp.py`. It puts one content hash on every `?v=` link, so browsers never pair a new page with an old cached module. The site still has no build step.

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../styles.css?v=0a5ff4bf" />
+<link rel="stylesheet" href="../styles.css?v=0225642b" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,19 +58,19 @@
   <div class="media-gallery">
     <figure>
       <div class="media-thumb">
-        <img src="../assets/fea-final-project/custom-arch-python.png" alt="Temperature contour plot of the custom arched-plate problem, solved with the Python FEA solver" loading="lazy" />
+        <img src="../assets/fea-final-project/custom-arch-python.png" width="640" height="480" alt="Temperature contour plot of the custom arched-plate problem, solved with the Python FEA solver" loading="lazy" />
       </div>
       <figcaption>The custom arched-plate problem, the project&rsquo;s centerpiece result: a geometry designed from scratch and solved entirely with my own code.</figcaption>
     </figure>
     <figure>
       <div class="media-thumb">
-        <img src="../assets/fea-final-project/steady-state-hole-python.png" alt="Temperature contour plot of the fine rectangular mesh with a circular hole, solved with the Python FEA solver" loading="lazy" />
+        <img src="../assets/fea-final-project/steady-state-hole-python.png" width="640" height="480" alt="Temperature contour plot of the fine rectangular mesh with a circular hole, solved with the Python FEA solver" loading="lazy" />
       </div>
       <figcaption>Steady-state validation on a curved, non-rectangular mesh &mdash; one of four provided test cases matched against Abaqus.</figcaption>
     </figure>
     <figure>
       <div class="media-thumb">
-        <img src="../assets/fea-final-project/forward-euler-1p1-dtcr-unstable.png" alt="Forward Euler temperature history plot showing numerical instability once the critical time step is exceeded" loading="lazy" />
+        <img src="../assets/fea-final-project/forward-euler-1p1-dtcr-unstable.png" width="1280" height="960" alt="Forward Euler temperature history plot showing numerical instability once the critical time step is exceeded" loading="lazy" />
       </div>
       <figcaption>The transient solver deliberately pushed past stability: Forward Euler oscillating and diverging once the time step exceeds &Delta;t_cr.</figcaption>
     </figure>
@@ -85,7 +85,7 @@
       <p>The reused core of the solver was the FEA infrastructure: equation numbering, the location matrix, partitioned global assembly, and the partitioned solve. On top of that I built the physics for a steady-state thermal problem, (K<sub>k</sub> + K<sub>c</sub>)T = P<sub>Q</sub> + P<sub>q</sub> + P<sub>c</sub>, using the same isoparametric Q4 shape functions, Jacobian, and Gauss quadrature routines from the structural code, but swapping the strain-displacement matrix for a temperature-gradient matrix to form the conduction matrix. The genuinely new part was the boundary conditions: an edge-based applied heat flux, integrated as &int; N<sup>T</sup>q<sup>p</sup>t d&Gamma; over the loaded edge with one-dimensional Gauss quadrature, and edge-based convection, which needed both a convection matrix (row-sum lumped, per the project&rsquo;s requirements) and a convection load vector.</p>
       <p>I validated the steady-state solver against Abaqus on four meshes, coarse and fine rectangles, a distorted rectangular mesh, and a mesh with a circular hole cut into it, comparing temperature contours side by side. All four matched Abaqus closely, including the distorted and curved-hole cases, confirming that the isoparametric mapping and edge integration were working correctly on non-rectangular elements and not just the easy rectangular ones.</p>
       <figure class="report-figure figure-pair">
-      <div class="figure-media"><div><img src="../assets/fea-final-project/steady-state-hole-python.png" alt="Python solution" loading="lazy" /><div class="figure-sublabel">Python solution</div></div><div><img src="../assets/fea-final-project/steady-state-hole-abaqus.png" alt="Abaqus solution" loading="lazy" /><div class="figure-sublabel">Abaqus solution</div></div></div>
+      <div class="figure-media"><div><img src="../assets/fea-final-project/steady-state-hole-python.png" width="640" height="480" alt="Python solution" loading="lazy" /><div class="figure-sublabel">Python solution</div></div><div><img src="../assets/fea-final-project/steady-state-hole-abaqus.png" width="1697" height="820" alt="Abaqus solution" loading="lazy" /><div class="figure-sublabel">Abaqus solution</div></div></div>
       <figcaption>Temperature contours for the fine mesh with a circular hole: the Python solver (left) versus Abaqus (right). The two match closely, confirming the isoparametric mapping and edge-integration routines handle curved, non-rectangular elements correctly.</figcaption>
     </figure>
       <p>I also used the solver to compute heat flux across an internal edge shared by two elements, evaluated once from each element. The two values didn&rsquo;t match exactly, and that&rsquo;s expected: the temperature field is continuous across element boundaries, but its gradient (and therefore the heat flux, since q = &minus;k&nabla;T) generally isn&rsquo;t. It&rsquo;s a good illustration of a real FEA post-processing subtlety rather than a bug, and the mismatch would shrink under mesh refinement.</p>
@@ -125,12 +125,12 @@
       </svg></div></div>
       <figcaption>The custom arched heat-transfer problem, built from scratch in Abaqus CAE: a fixed heat flux on the left edge, a fixed temperature on the right edge, convection on the curved top edge, and an insulated bottom edge.</figcaption>
     </figure><figure class="report-figure figure-pair">
-      <div class="figure-media"><div><img src="../assets/fea-final-project/custom-arch-python.png" alt="Python solution" loading="lazy" /><div class="figure-sublabel">Python solution</div></div><div><img src="../assets/fea-final-project/custom-arch-abaqus.png" alt="Abaqus solution" loading="lazy" /><div class="figure-sublabel">Abaqus solution</div></div></div>
+      <div class="figure-media"><div><img src="../assets/fea-final-project/custom-arch-python.png" width="640" height="480" alt="Python solution" loading="lazy" /><div class="figure-sublabel">Python solution</div></div><div><img src="../assets/fea-final-project/custom-arch-abaqus.png" width="1682" height="818" alt="Abaqus solution" loading="lazy" /><div class="figure-sublabel">Abaqus solution</div></div></div>
       <figcaption>Temperature contours for the custom arched-plate problem: Python (left) versus Abaqus (right). The two solutions agree closely, including the curved contour bands near the convection boundary at the top.</figcaption>
     </figure>
       <p>The last extension was time: I added a row-sum lumped capacitance matrix and implemented two time-integration schemes, explicit Forward Euler and implicit Crank-Nicolson, to solve the transient version of the same system. For Forward Euler I computed the critical time step from the largest eigenvalue of the system matrix and deliberately ran the solver at 0.1, 0.9, and 1.1 times that critical step to show its conditional stability directly: the first two settle smoothly toward steady state, and the 1.1&times; case visibly oscillates and diverges, exactly as the stability theory predicts. Crank-Nicolson, run at time steps well beyond Forward Euler&rsquo;s stability limit, stayed stable in every case, though accuracy visibly degraded into oscillation as the time step grew.</p>
       <figure class="report-figure scrolly" style="--n:3">
-      <div class="scrolly-track"><div class="scrolly-sticky"><div class="scrolly-stage" style="aspect-ratio:1280/960"><div class="scrolly-frame is-on"><img src="../assets/fea-final-project/forward-euler-0p1-dtcr.png" alt="0.1 Δtᴄᵣ — stable" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/fea-final-project/forward-euler-0p9-dtcr.png" alt="0.9 Δtᴄᵣ — stable" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/fea-final-project/forward-euler-1p1-dtcr-unstable.png" alt="1.1 Δtᴄᵣ — unstable" loading="lazy" /></div></div><div class="scrolly-steps"><span class="is-on"><i></i>0.1 Δtᴄᵣ — stable</span><span class=""><i></i>0.9 Δtᴄᵣ — stable</span><span class=""><i></i>1.1 Δtᴄᵣ — unstable</span></div></div></div>
+      <div class="scrolly-track"><div class="scrolly-sticky"><div class="scrolly-stage" style="aspect-ratio:1280/960"><div class="scrolly-frame is-on"><img src="../assets/fea-final-project/forward-euler-0p1-dtcr.png" width="1280" height="960" alt="0.1 Δtᴄᵣ — stable" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/fea-final-project/forward-euler-0p9-dtcr.png" width="1280" height="960" alt="0.9 Δtᴄᵣ — stable" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/fea-final-project/forward-euler-1p1-dtcr-unstable.png" width="1280" height="960" alt="1.1 Δtᴄᵣ — unstable" loading="lazy" /></div></div><div class="scrolly-steps"><span class="is-on"><i></i>0.1 Δtᴄᵣ — stable</span><span class=""><i></i>0.9 Δtᴄᵣ — stable</span><span class=""><i></i>1.1 Δtᴄᵣ — unstable</span></div></div></div>
       <figcaption>Forward Euler temperature histories at increasing fractions of the critical time step, for two nodes in the coarse rectangular mesh. Below the critical step the solution is smooth and converges; above it (1.1 &Delta;t_cr) the response visibly oscillates and diverges, exactly the conditional-stability behavior the theory predicts.</figcaption>
     </figure>
       <p>I ran both schemes across two different mesh cases and tracked nodal temperature histories over time as each domain heated from a uniform initial temperature toward its steady-state distribution, covering the full arc from a static conduction solve to a stable, well-behaved transient one.</p>
@@ -186,6 +186,6 @@
   </div>
 </footer>
 
-<script src="../script.js?v=2c73e543"></script>
+<script src="../script.js?v=0225642b"></script>
 </body>
 </html>

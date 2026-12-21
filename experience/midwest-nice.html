@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../styles.css?v=0a5ff4bf" />
+<link rel="stylesheet" href="../styles.css?v=0225642b" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   <div class="media-gallery">
     <figure>
       <div class="media-thumb">
-        <img src="../assets/midwest-nice/deep-winter-greenhouse-render.png" alt="Rendered CAD concept of a deep winter greenhouse with a steep, south-facing double-glazed glass wall" loading="lazy" />
+        <img src="../assets/midwest-nice/deep-winter-greenhouse-render.png" width="967" height="454" alt="Rendered CAD concept of a deep winter greenhouse with a steep, south-facing double-glazed glass wall" loading="lazy" />
       </div>
       <figcaption>Concept render of the deep winter greenhouse design the project is modeling — a passive-solar structure with a steep, south-facing glazed wall for heat retention through winter.</figcaption>
     </figure>
@@ -66,19 +66,27 @@
 
   <div class="detail-grid">
     <article class="prose">
-      <h2>Overview</h2>
+      <h2>Project objective</h2>
+      <p>Use drone-based LiDAR and CFD to investigate greenhouse geometry, airflow and fertigation reliability. The project is ongoing, so this page separates what has been done from what is planned.</p>
+      <h3>Background</h3>
       <p>Greenhouse fertilizer delivery is usually coupled directly to irrigation (fertigation), which means emitter clogging, pressure imbalance, drainage irregularity, and uneven greenhouse airflow can all cause nutrient delivery to vary spatially even when the nominal nutrient recipe is correct. The Midwest NICE group's project, led by Pratham Rao Puskur, is investigating whether a drone equipped with LiDAR can serve as a mobile sensing platform inside a deep winter greenhouse: mapping canopy and structural geometry accurately enough to feed a computational fluid dynamics (CFD) model of the greenhouse's internal airflow, and using that combination to flag likely dry spots, weak-growth zones, stagnant regions, and other delivery-related anomalies for closer inspection. I joined the project in August 2026 as the AE 298 undergraduate research assistant, brought on specifically to push the CAD and CFD side of the workflow to a higher standard than the initial models.</p>
 
-      <h2>What I did</h2>
-      <p>My focus is on the two pieces the project identified as needing the most work: building a CAD model of the deep winter greenhouse that faithfully preserves its real geometry (roof shape, ridge and eave height, roll-up side vents, hinged ridge vents, row spacing and aisles) rather than a symbolic approximation, and running the CFD studies on top of it. The plan follows a staged sequence: first mapping the existing greenhouse and validating LiDAR accuracy against known targets and manual plant measurements, then measuring the baseline airflow field with the drone absent to avoid propeller-downwash contamination, and building a baseline CFD model validated against anemometer measurements before comparing candidate airflow layouts.</p>
+      <h2>Work so far</h2>
+      <p>My focus is on the two pieces the project identified as needing the most work: the greenhouse geometry, and the CFD built on it.</p>
+      <div class="status-list">
+        <div><p class="status-k">CAD model</p><p>Higher-fidelity CAD of the deep winter greenhouse that faithfully preserves its real geometry (roof shape, ridge and eave height, roll-up side vents, hinged ridge vents, row spacing and aisles) rather than a symbolic approximation.</p></div>
+        <div><p class="status-k">CFD, in progress</p><p>Airflow simulation on that geometry. Nothing has been validated against measurements yet, so no results are reported here.</p></div>
+      </div>
+      <h2>Next steps</h2>
+      <p>Everything in this section is planned. It follows a staged sequence: first mapping the existing greenhouse and validating LiDAR accuracy against known targets and manual plant measurements, then measuring the baseline airflow field with the drone absent to avoid propeller-downwash contamination, and building a baseline CFD model validated against anemometer measurements before comparing candidate airflow layouts.</p>
       <p>From there, the workflow calls for comparing four CAD-modeled airflow layouts under matched boundary conditions &mdash; the existing baseline, a cross-flow arrangement, a side-inlet/ridge-outlet arrangement, and a fan- or baffle-assisted layout &mdash; changing one design variable at a time while holding the greenhouse envelope constant, and evaluating them on canopy-zone uniformity and stagnant volume rather than bulk air exchange alone. Only after a layout is selected and the CFD model is validated does the plan move on to tracer-droplet deposition testing and, eventually, feasibility testing with actual nutrient-containing droplets.</p>
       <p>Because the LiDAR-derived canopy geometry will eventually feed directly into the CFD domain (as a measured canopy envelope or a porous zone with experimentally supported drag properties), the CAD and CFD work is being built with that hand-off in mind from the start, rather than as a standalone geometry exercise.</p>
 
       <h2>Tools &amp; methods</h2>
       <p>Building CAD models of the greenhouse envelope, vents, and crop rows, and setting up and running the corresponding CFD simulations, including mesh-independence testing across coarse, medium, and fine grids and near-wall mesh sizing based on a target dimensionless wall distance (y⁺), following the SST k-ω turbulence model identified in the project's literature review as best matched to prior validated greenhouse CFD studies.</p>
 
-      <h2>Outcome</h2>
-      <!--results--><div class="results-inline"><div class="results-grid"><div class="panel wide"><div class="fig" data-fig><div class="fig-head"><span class="name">Planned experimental sequence</span><span class="mono">in progress, results to follow</span></div><ol class="stages"><li style="--i:0"><span class="mono">Stage 1</span>LiDAR validation</li><li style="--i:1"><span class="mono">Stage 2</span>Baseline CFD validation</li><li style="--i:2"><span class="mono">Stage 3</span>Layout comparison</li><li style="--i:3"><span class="mono">Stage 4</span>Droplet-transport testing</li></ol></div></div></div></div><!--/results-->
+      <h2>Status</h2>
+      <!--results--><div class="results-inline"><div class="results-grid"><div class="panel wide"><div class="fig" data-fig><div class="fig-head"><span class="name">Planned experimental sequence</span><span class="mono">results to follow</span></div><ol class="stages"><li style="--i:0"><span class="mono">Stage 1</span>LiDAR validation</li><li style="--i:1"><span class="mono">Stage 2</span>Baseline CFD validation</li><li style="--i:2"><span class="mono">Stage 3</span>Layout comparison</li><li style="--i:3"><span class="mono">Stage 4</span>Droplet-transport testing</li></ol></div></div></div></div><!--/results-->
                                                                         <p>This work is in progress. Pratham's target for the project is an AIAA Journal submission; my contributions so far are the higher-fidelity CAD models and CFD simulation runs the project needed, with results to be added here as the staged experimental sequence (LiDAR validation, baseline CFD validation, layout comparison, and eventually droplet-transport testing) is carried out.</p>
     </article>
 
@@ -91,10 +99,6 @@
         <span class="tag">Airflow Simulation</span>
         <span class="tag">Greenhouse Systems</span>
       </div>
-      <h3>Links</h3>
-      <ul class="sidebar-links">
-        <li><a href="#" target="_blank" rel="noopener">Research group site &rarr;</a></li>
-      </ul>
     </aside>
   </div>
 
@@ -127,6 +131,6 @@
   </div>
 </footer>
 
-<script src="../script.js?v=2c73e543"></script>
+<script src="../script.js?v=0225642b"></script>
 </body>
 </html>

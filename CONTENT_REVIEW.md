@@ -33,3 +33,11 @@ Every figure in the stories was taken from the site's existing write-ups:
    - **Tesla.** The metrics now read 20+ parts and assemblies released to production, 60+ parts and assemblies contributed to overall, and 60+ engineering drawings created or contributed to, each shown once. The sentence below them now only notes that the visuals are illustrative or representative.
    - **Collins.** The shadowboard panel now says "Half the design time per board" (300+ appears once, in the counts row). The closing paragraph keeps the non-metric details (Paint and Wire layouts, the RTLS heatmap, report books across 300+ units, on-time delivery support) without repeating the figures above it.
    - **Collins card.** The card now leads with "70% less time for the C-17 crimping step", and "100+ shipped units" moved to the detail page only, to keep both cards the same height.
+
+## From the showcase update
+
+- **Tesla dates.** The site says July – December 2026. Confirm the end date.
+- **Nosecone weight.** The page says the target was no more than the previous 1 lb part, but the final part is 1.242 lb. Consider a sentence explaining the trade.
+- **Greenhouse project.** The CAD model is described as done and the CFD as in progress. Confirm both.
+
+Confirmed by the owner on 2026-12-21: the tray and oven sequence may be shown, and the undertray efficiency gain came from the nosecone and damper redesign directing cleaner airflow to it. The placeholder team and research group links were removed at the owner's request.

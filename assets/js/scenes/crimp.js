@@ -14,7 +14,7 @@
 // lands on crimpWorld at full stroke, and the hand punch is placed with its
 // point on crimpWorld along the same axis. The actuator pose is identical in
 // the hand-tool beat and at full stroke, so the two methods mark the same spot.
-import { THREE, COLORS, makeStage, part, V } from "./common.js";
+import { THREE, COLORS, host, part, V } from "./common.js?v=0225642b";
 
 const AX = 0.226;         // actuator axis height (body clears the carriage block)
 const R = 0.075;          // actuator body radius
@@ -40,9 +40,8 @@ function cylX(r, len, seg = 40, r2 = r) {
   return g;
 }
 
-export async function create(canvas, { mobile, zoom = 1 }) {
-  const st = makeStage(canvas, { mobile, fov: 28, zoom });
-  const root = new THREE.Group(); st.scene.add(root);
+export async function create(canvas, opts) {
+  const h0 = host(canvas, opts, 28), st = h0.st, root = h0.root;
   const alu = COLORS.metal, dark = new THREE.Color("#6d6964");
   const M = { metalness: 0.55, roughness: 0.38 };
 
@@ -128,7 +127,7 @@ export async function create(canvas, { mobile, zoom = 1 }) {
   hmesh(new THREE.CylinderGeometry(0.014, 0.017, GRIP + 0.06, 16).translate(0, -GRIP / 2 + 0.03, 0).rotateZ(-LEAN));
   const hamFace = new THREE.Object3D(); hamFace.position.set(-toHand.x - HEAD / 2, -toHand.y, 0); ham.add(hamFace);
 
-  const base = { cam: [-1.05, 0.78, 1.75], tgt: [0, 0.16, 0], fov: 28, tool: 1, hammer: 0, rail: 0, screw: 0, tip: 0, actuator: 0, stroke: 1, explode: 0, tipOut: 0, ring: 0, dim: 0 };
+  const base = { cam: [-1.05, 0.78, 1.75], tgt: [0, 0.16, 0], fov: 28, tool: 1, hammer: 0, rail: 0, screw: 0, tip: 0, actuator: 0, stroke: 1, explode: 0, tipOut: 0, ring: 0, dim: 0, lift: 0 };
   const S = (o, k = 1.7) => {
     const r = Object.assign({}, base, o);
     r.cam = r.cam.map((c, i) => r.tgt[i] + (c - r.tgt[i]) * k);
@@ -138,8 +137,9 @@ export async function create(canvas, { mobile, zoom = 1 }) {
     // the hand method and the tool's first view share stroke 1: same actuator pose
     before: S({ cam: [0.0, 0.66, 1.5], tgt: [0.46, 0.36, 0], tool: 0, hammer: 1 }, 1.6),
     tool: S({}),
-    rail: S({ cam: [-0.8, 0.5, 1.2], tgt: [-0.15, 0.13, 0], rail: 1, stroke: 0.15 }),
-    screw: S({ cam: [-1.35, 0.55, 0.95], tgt: [-0.35, 0.2, 0], screw: 1, stroke: 0.75 }),
+    rail: S({ cam: [-0.85, 0.62, 1.3], tgt: [-0.15, 0.2, 0], rail: 1, stroke: 0 }),
+    screw: S({ cam: [-1.15, 0.6, 1.25], tgt: [-0.15, 0.18, 0], screw: 1, stroke: 0.6 }),
+    crimp: S({ cam: [0.05, 0.42, 0.95], tgt: [0.5, 0.2, 0], stroke: 1, ring: 1 }),
     tip: S({ cam: [0.95, 0.45, 0.95], tgt: [0.4, 0.2, 0], tip: 1, stroke: 0.85, ring: 1, tipOut: 0.6 }),
     explode: S({ cam: [-1.3, 1.15, 2.15], tgt: [0, 0.22, 0], explode: 1, stroke: 0.3 }),
     result: S({ cam: [-1.0, 0.68, 1.7], tgt: [0.02, 0.16, 0], stroke: 1, ring: 1 }),
@@ -148,6 +148,8 @@ export async function create(canvas, { mobile, zoom = 1 }) {
   // the carriage holds the actuator, so it follows the actuator's stroke
   const carriageX = (s) => actuatorX(s) - ACT_TO_CARRIAGE;
   let cx = 0;
+  const bump = (x, a, b, c, d) => { const e = (t) => t * t * (3 - 2 * t); return e(clamp((x - a) / (b - a))) - e(clamp((x - c) / (d - c))); };
+  const LAST = 7;                          // index of the last step in the story
   const anchors = {
     rail: () => V(0.48, 0.08, 0.11), carriage: () => V(cx, 0.2, R + 0.04), screw: () => V(lerp(-0.72, cx - 0.14, 0.5), SY + 0.03, 0.02),
     tip: () => V(crimpWorld.x + 0.05, AX + 0.05, 0.04), actuator: () => V(cx + 0.1, AX + R, 0.02), hammer: () => V(crimpWorld.x + 0.1, AX + 0.07, 0.02),
@@ -156,7 +158,8 @@ export async function create(canvas, { mobile, zoom = 1 }) {
   return {
     states,
     apply(s, progress) {
-      st.look(s.cam, s.tgt, s.fov);
+      h0.look(s);
+      const f = progress * LAST;             // position in the story, in steps
       const hs = { rail: s.rail, carriage: s.rail, screw: s.screw, tip: s.tip, plates: 0, actuator: s.actuator, hammer: 0 };
       const maxH = Math.max(s.rail, s.screw, s.tip);
       // the hand tools and the fixture never show at once: one fades out over the
@@ -170,7 +173,10 @@ export async function create(canvas, { mobile, zoom = 1 }) {
       const e = s.explode;
       cx = carriageX(s.stroke);
       carriage.group.position.set(cx, 0.22 * e, 0);
-      actuator.group.position.set(actuatorX(s.stroke), AX + 0.42 * e, 0);
+      // as the rail step arrives the actuator is lifted off the saddle and lowered
+      // back onto it, straight down with the carriage fully back
+      const lift = Math.max(s.lift, bump(f, 1.45, 1.75, 1.95, 2.35));
+      actuator.group.position.set(actuatorX(s.stroke), AX + 0.42 * e + 0.3 * lift, 0);
       // screw: its front end follows the carriage, one turn per 1/34 of travel
       const sx = cx - 0.15;                               // front end of the screw
       screw.group.position.set(-0.36 * e, -0.1 * e, 0);
@@ -183,15 +189,19 @@ export async function create(canvas, { mobile, zoom = 1 }) {
       // the front plate when the parts separate (explode); it never moves into the plate
       tip.group.position.set(-0.05 * s.tipOut * (1 - e) - 0.06 * e, 0.2 * e, 0);
       ringMat.opacity = s.ring * (1 - e);
-      // the hammer is drawn back at the start of the story and lands on the
-      // punch as the first beat is scrolled; it holds at impact from then on
-      const strike = clamp(progress / 0.04);
-      ham.rotation.z = 0.65 * (1 - strike * strike);
-      markMat.opacity = Math.max(s.ring * (1 - e), seq(s.hammer) * clamp((strike - 0.98) * 50));
+      // three hand blows of unequal swing as the first step is scrolled; every one
+      // lands on the punch, and the hammer holds at the last impact
+      const u = clamp(f / 0.3), swing = [[0, 0.2, 0.65], [0.2, 0.6, 0.34], [0.6, 1, 0.5]].reduce((a, [p, q, amp], i) => {
+        if (u < p || u > q) return a;
+        const t = (u - p) / (q - p);
+        return amp * (i ? Math.sin(Math.PI * t) : 1 - t * t);
+      }, 0);
+      ham.rotation.z = Math.max(0, swing);
+      markMat.opacity = Math.max(s.mark ?? s.ring * (1 - e), seq(s.hammer) * clamp((u - 0.2) * 50));
     },
     // world-space anchors, read by the test harness to check contact
-    inspect: () => ({ THREE, scene: st.scene, root, parts, crimpTarget, punchPoint, punchEnd, hamFace, tipPoint, actuator: actuator.group, crimpWorld, CRIMP_NORMAL }),
-    project(name) { const f = anchors[name]; if (!f) return null; const v = f(); if (name === "actuator") v.y += actuator.group.position.y - AX; return st.project(v); },
+    inspect: () => ({ THREE, scene: st.scene, root, parts, ham, crimpTarget, punchPoint, punchEnd, hamFace, tipPoint, actuator: actuator.group, crimpWorld, CRIMP_NORMAL }),
+    project(name) { const f = anchors[name]; if (!f) return null; const v = f(); if (name === "actuator") v.y += actuator.group.position.y - AX; return h0.project(v); },
     resize: (w, h, isMobile) => st.resize(w, h, isMobile, 0.22),
     render: () => st.render(),
     dispose: () => st.dispose(),

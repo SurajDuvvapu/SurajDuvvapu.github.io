@@ -23,7 +23,7 @@ There are no original CAD assemblies, meshes or simulation files. Every 3D model
 | `assets/js/scenes/automation.js` | Generic cell: extrusion frame, two-axis gantry with gripper, conveyor with trays, generic six-axis arm with suction end effector | "Illustrative automation concept, not actual production equipment". No logos, no real layout, no cycle times |
 | Timing diagram (Tesla story) | Inline SVG with four schematic lanes | "Schematic only, not a real timing chart" |
 | `assets/js/scenes/ctscan.js` | 2D canvas story over the real CT images: slice stack, crossfades, before/after wipes | "Images from the study; the wipes and labels are added for this page" |
-| `assets/posters/undertray.jpg`, `crimp.jpg`, `automation.jpg` | 1600×900 renders of the procedural scenes, 27–60 KB each | Same labels, shown under the poster in static mode |
+| `assets/posters/*.jpg` (showcase, undertray, nosecone, dampercover, crimp, automation) | 1600 px wide renders of the procedural scenes | Same labels, shown in static mode |
 | `assets/vendor/three.module.min.js` | Three.js r160 (MIT licence), vendored | n/a |
 
 ## Company logos and card visuals
@@ -59,10 +59,17 @@ The logos are black artwork, so they sit on a small light plate (the site's `--p
   - These follow the description: the rail around the actuator's diameter, the screw drive, the snap-fit tip, a multi-part assembly.
   - These are my inference: the layout (screw behind a carriage, tip on the opposite end plate), the proportions and the actuator shape.
   - The actuator is deliberately generic.
-- **Automation cell.** Only the component types from the page: a double-axis gantry for pick and place, robot end-of-arm tooling, conveyors and trays. The oven from the write-up is left out so the cell doesn't hint at a specific process.
+- **Automation cell.** The sequence follows the Tesla write-up: a double-axis gantry lifts a tray, takes parts out of packaging, loads an oven and unloads it, and a six-axis arm with end-of-arm tooling makes a separate transfer. The layout, proportions, oven design, tray chute, part shape and the robot's task are generic inventions, labelled as illustrative.
 
 ## Gaps worth filling
 
 - Any photo of the finished crimping tool, if Collins allows it, would be stronger evidence than the model.
 - A resume PDF (`assets/resume.pdf`) would let the site add resume links.
 - The two Tesla stand-in images and the RAT photo are stock or representative. See `CONTENT_REVIEW.md` about image rights.
+
+## Geometry that still needs the original CAD
+
+- **Whole car (`car.js`).** Proportions come from the team's renders and CFD figures. Wheels, suspension, wings, hoops and the driver are placeholders.
+- **Nosecone and damper cover.** The nosecone's height, tip width and length use the page's numbers; the surfaces between them, the fastener positions and the cover's profile are estimated.
+- **Undertray split.** It follows the five-piece render, with simplified split lines and no brackets.
+- **Crimping tool.** The whole layout is inferred from the written description.

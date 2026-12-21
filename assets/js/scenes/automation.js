@@ -1,310 +1,308 @@
-// Generic automation cell: an extrusion frame with a two-axis gantry, a
-// conveyor carrying trays of parts, and a six-axis arm with a tray gripper.
+// Generic automation cell, following the workflow in the page's own write-up:
+// a double-axis gantry lifts a tray of product off the infeed conveyor, takes
+// the individual parts out of their packaging tray, loads them into an oven,
+// and unloads them once they have baked; a conveyor carries them out, and a
+// six-axis arm with its own end-of-arm tooling moves them to the next station.
 // Illustrative only. It is not Tesla equipment and shows no real line layout,
 // configuration or cycle time.
 //
-// Axes: x runs along the conveyor (+x downstream, toward the arm), y is up,
-// z is across the cell (+z toward the default camera). Scene units, not real
-// dimensions.
+// Axes: x runs along the line (+x downstream, toward the arm), y is up, z is
+// across it (+z toward the default camera). Scene units, not real dimensions.
 //
-// The motion is a pure function of scroll progress, so scrolling back replays
-// it exactly. The story runs CYCLES work cycles. In cycle k:
-//   - the gantry lifts one part out of tray k (waiting at station G) and sets
-//     it in pocket k+1 of the fixture on the table;
-//   - the arm lifts tray k-1 (waiting at station R) off the belt and stacks it
-//     on the outfeed stand, layer k;
-//   - then the belt indexes every tray one pitch downstream.
-// Pick poses are computed from the product objects' own rest transforms, and
-// a carried product follows its gripper with the offset it had at the moment
-// of the grasp, so it cannot drift or pop at either end of the carry.
-import { THREE, COLORS, makeStage, part, V } from "./common.js";
+// All motion is a pure function of one clock, t. The page maps scroll progress
+// to t, the homepage showcase maps elapsed time to t, so playing backwards or
+// jumping lands on exactly the same frame. The gantry has two axes only (x and
+// vertical), so every station it serves sits on the line z = 0. Pick and place
+// heights come from the products' own rest poses, and a carried product keeps
+// the offset from its gripper that it had at the moment of the grasp.
+import { THREE, COLORS, host, part, V } from "./common.js?v=0225642b";
 
-const TOP = 0.45;                         // table surface
-const FRAME_H = 1.2;                      // top of the gantry frame
-const CYCLES = 3;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ez = (t) => t * t * (3 - 2 * t);
+const ramp = (t, a, b) => ez(clamp((t - a) / (b - a)));
 const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
 
-// conveyor and products
-const CZ = 0.12, CL = 2.2;                // belt centre line (z) and length
-const BELT = TOP + 0.085;                 // belt top surface
-const TRAY = { w: 0.24, d: 0.2, h: 0.025 };
-const PART = { r: 0.018, h: 0.03 };
-const PICK_SLOT = V(0, 0, -0.04);         // the slot the gantry empties, tray frame
-const X_G = 0.25, PITCH = 0.4;            // gantry station on the belt, tray pitch
-const TRAY_IDS = [-1, 0, 1, 2, 3];        // tray -1 starts at station R, already emptied
-// fixture on the table that receives the gantry's parts
-const NEST = { x0: -0.25, dx: 0.12, z: -0.2, top: BELT + TRAY.h };
-// outfeed stand past the end of the belt, on the far side of the arm from the frame; trays stack on it
-const STAND = { x: 1.36, z: CZ, top: BELT, layer: TRAY.h + PART.h };
+const TOP = 0.45, BELT = 0.535, FRAME_H = 1.2, FX = 0.75, FZ = 0.4;   // table top, working height, frame
+const CYCLES = 2, N = 3, GAP = 0.07;                                 // cycles in the story, parts per tray, part pitch
+const TRAY = { w: 0.24, d: 0.12, base: 0.008, wall: 0.028 };
+const PART = { r: 0.018, h: 0.05 };
+// stations along the line
+const XA = -0.55, XB = -0.22, XC = 0.14, XD = 0.5, XR = 0.95, XS = 1.5;   // infeed, unpacking nest, oven drawer, outfeed, robot pick, next station
+const INDEX = 0.4;                                                       // infeed pitch
+const DRAWER_IN = -0.29;                                                 // drawer travel into the oven (z)
+const slot = (i) => (i - 1) * GAP;
+// gripper: finger centre offsets for each job, and the grasp point above the finger tips
+const W = { trayOpen: 0.085, trayShut: TRAY.d / 2 + 0.006, partOpen: 0.036, partShut: PART.r + 0.006 };
+const FINGER = 0.085, TIP = 0.012, UP = 0.2;                             // finger length, tip to grasp point, travel height above the belt
+const yTray = BELT + TIP + 0.004;                                        // grasp heights
+const partY = { tray: BELT + TRAY.base + PART.h / 2, flat: BELT + PART.h / 2 };
+const gripY = (py) => py + 0.008;
 // arm
-const RB = V(0.98, 0, -0.18);             // pedestal on the floor, outside the frame
-const SH = TOP + 0.2;                     // shoulder height
-const L1 = 0.44, L2 = 0.38;               // upper arm, forearm
-const TOOL_LEN = 0.04 + 0.14;             // wrist centre to the tool centre point
-const JAW_OPEN = 0.146, JAW_SHUT = TRAY.w / 2 + 0.006;
-const FINGER_OPEN = 0.03, FINGER_SHUT = PART.r + 0.006;
+const RB = V(1.15, 0, -0.34), SH = TOP + 0.2, L1 = 0.44, L2 = 0.38, TCP = 0.11, TOOL_LEN = 0.04 + TCP;
 
-export async function create(canvas, { mobile, zoom = 1 }) {
-  const st = makeStage(canvas, { mobile, fov: 30, zoom });
-  const root = new THREE.Group(); st.scene.add(root);
+// ---------- schedule ----------
+// Gantry keyframes [t, x, y, finger offset] and the grasp and release times
+// of every product, built once by walking through the cycle.
+const HI = BELT + UP;
+function schedule() {
+  const keys = [[0, XA + 0.12, HI, W.trayOpen]], cyc = [];
+  let t = 0;
+  const go = (dt, x, y, w) => { t += dt; const l = keys[keys.length - 1]; keys.push([t, x ?? l[1], y ?? l[2], w ?? l[3]]); };
+  for (let k = 0; k < CYCLES; k++) {
+    const c = { t0: t, load: [], unload: [] };
+    go(1.4, XA, HI, W.trayOpen);
+    go(0.6, null, yTray); go(0.3, null, null, W.trayShut); c.trayUp = t;
+    go(0.6, null, HI); go(0.9, XB); go(0.6, null, yTray); c.trayDown = t; go(0.3, null, null, W.trayOpen);
+    go(0.6, null, HI); c.unpack = t;
+    const move = (list, from, yf, to) => {
+      for (const i of [2, 1, 0]) {
+        go(0.55, from + slot(i), HI, W.partOpen); go(0.45, null, gripY(yf)); go(0.25, null, null, W.partShut); const a = t;
+        go(0.45, null, HI); go(0.65, to + slot(i)); go(0.45, null, gripY(partY.flat)); const b = t; go(0.25, null, null, W.partOpen); go(0.45, null, HI);
+        list[i] = [a, b];
+      }
+    };
+    move(c.load, XB, partY.tray, XC);
+    c.push = c.load[0][0] + 1.0;                      // the empty tray leaves once the gripper is clear of it
+    c.bake = t; go(4.6, XC, HI, W.partOpen);          // drawer in, door shut, bake, door open, drawer out
+    move(c.unload, XC, partY.flat, XD);
+    c.out = t;                                        // outfeed belt indexes, then the arm picks
+    cyc.push(c);
+  }
+  return { keys, cyc, end: t + 6.4 };
+}
+const PLAN = schedule();
+const DR = { in: [0, 0.8], shut: [0.8, 1.2], hot: [1.3, 2.2], open: [3.2, 3.6], out: [3.6, 4.5] };       // from c.bake
+const RT = { go: [0.6, 1.4], down: [1.4, 1.9], grip: 2.0, up: [2.1, 2.6], swing: [2.6, 3.9], lower: [3.9, 4.4], drop: 4.5, rise: [4.6, 5.1], home: [5.1, 6.2] };   // from c.out
+
+export async function create(canvas, opts) {
+  const h = host(canvas, opts, 30), root = h.root;
   const M = { metalness: 0.55, roughness: 0.4 };
   const frame = part("frame", COLORS.metal, M), gantry = part("gantry", COLORS.metal.clone().offsetHSL(0, 0, 0.05), M);
-  const conveyor = part("conveyor", new THREE.Color("#4a4641"), { metalness: 0.3, roughness: 0.6 });
+  const conveyor = part("conveyor", new THREE.Color("#4a4641"), { metalness: 0.05, roughness: 0.85 });
   const trays = part("trays", new THREE.Color("#8a847a"), { metalness: 0.2, roughness: 0.6 });
   const robot = part("robot", new THREE.Color("#d6d0c6"), { metalness: 0.25, roughness: 0.45 });
   const eoat = part("eoat", COLORS.steel, { metalness: 0.7, roughness: 0.3 });
-  const table = part("table", new THREE.Color("#3d3a36"), { metalness: 0.2, roughness: 0.7 });
-  const parts = { frame, gantry, conveyor, trays, robot, eoat, table };
+  const table = part("table", new THREE.Color("#3d3a36"), { metalness: 0.05, roughness: 0.85 });
+  const oven = part("oven", new THREE.Color("#6f6a63"), { metalness: 0.1, roughness: 0.8 });
+  const parts = { frame, gantry, conveyor, trays, robot, eoat, table, oven };
   Object.values(parts).forEach((p) => root.add(p.group));
+  const add = (p, grp, g) => { grp.add(new THREE.Mesh(g, p.mat)); grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), p.lines)); };
 
-  // table and extrusion frame (fixed)
-  table.add(box(1.3, 0.04, 0.86, 0, TOP - 0.02, 0));
-  for (const x of [-0.62, 0.62]) for (const z of [-0.4, 0.4]) {
-    frame.add(box(0.04, TOP - 0.04, 0.04, x, (TOP - 0.04) / 2, z));               // legs
-    frame.add(box(0.04, FRAME_H - TOP, 0.04, x, (FRAME_H + TOP) / 2, z));          // posts
+  // ---------- fixed structure ----------
+  for (const x of [-FX, FX]) for (const z of [-FZ, FZ]) frame.add(box(0.04, FRAME_H, 0.04, x, FRAME_H / 2, z));
+  for (const z of [-FZ, FZ]) frame.add(box(2 * FX - 0.04, 0.04, 0.04, 0, FRAME_H - 0.02, z));
+  for (const x of [-FX, FX]) frame.add(box(0.04, 0.04, 2 * FZ - 0.04, x, FRAME_H - 0.02, 0));
+  for (const x of [-FX, FX]) frame.add(box(0.04, 0.04, 2 * FZ - 0.04, x, 0.12, 0));                          // low ties
+  frame.add(box(2 * FX - 0.04, 0.04, 0.04, 0, 0.12, -FZ));
+  gantry.add(box(2 * FX + 0.04, 0.09, 0.07, 0, FRAME_H + 0.045, -0.09));                                       // the X axis
+
+  table.add(box(0.74, 0.04, 0.6, -0.03, TOP - 0.02, -0.16));
+  for (const x of [-0.37, 0.31]) for (const z of [-0.43, 0.11]) table.add(box(0.04, TOP - 0.04, 0.04, x, (TOP - 0.04) / 2, z));
+  table.add(box(0.2, BELT - TOP, 0.12, XB, (BELT + TOP) / 2, 0));                                               // unpacking nest
+  for (const s of [-1, 1]) table.add(box(0.02, 0.07, 0.21, XC + s * 0.09, TOP + 0.035, -0.035));               // drawer slides
+  // chute and bin for the emptied trays
+  const CH = { z0: 0.08, y0: 0.53, z1: 0.42, y1: 0.26 }, chA = Math.atan2(CH.y0 - CH.y1, CH.z1 - CH.z0), chL = Math.hypot(CH.z1 - CH.z0, CH.y0 - CH.y1);
+  const chute = (w, t, x, dy) => box(w, t, chL, x, dy, 0).rotateX(chA).translate(XB, (CH.y0 + CH.y1) / 2, (CH.z0 + CH.z1) / 2);
+  table.add(chute(0.28, 0.008, 0, -0.004));
+  for (const s of [-1, 1]) table.add(chute(0.008, 0.035, s * 0.144, 0.0135));
+  for (const [w, hh, d, x, y, z] of [[0.34, 0.012, 0.28, 0, 0.006, 0.6], [0.34, 0.13, 0.012, 0, 0.077, 0.466], [0.34, 0.13, 0.012, 0, 0.077, 0.734], [0.012, 0.13, 0.256, -0.164, 0.077, 0.6], [0.012, 0.13, 0.256, 0.164, 0.077, 0.6]]) table.add(box(w, hh, d, XB + x, y, z));
+
+  // conveyors: infeed ends short of the nest, outfeed starts past the oven
+  for (const [xa, xb] of [[-1.52, -0.41], [0.36, 1.1]]) {
+    const c = (xa + xb) / 2, l = xb - xa;
+    conveyor.add(box(l, 0.05, 0.2, c, BELT - 0.025, 0));
+    for (const s of [-1, 1]) conveyor.add(box(l, 0.03, 0.012, c, BELT, s * 0.106));
+    for (const x of [xa + 0.05, xb - 0.05]) for (const s of [-1, 1]) conveyor.add(box(0.03, BELT - 0.05, 0.03, x, (BELT - 0.05) / 2, s * 0.08));
   }
-  for (const z of [-0.4, 0.4]) frame.add(box(1.28, 0.05, 0.05, 0, FRAME_H, z));    // X rails
-  for (const x of [-0.62, 0.62]) frame.add(box(0.04, 0.04, 0.84, x, FRAME_H, 0));
+  // next station
+  table.add(box(0.28, 0.03, 0.24, XS, BELT - 0.015, 0));
+  for (const dx of [-0.12, 0.12]) for (const dz of [-0.1, 0.1]) table.add(box(0.03, BELT - 0.03, 0.03, XS + dx, (BELT - 0.03) / 2, dz));
 
-  // part fixture on a riser, and the outfeed stand
-  const nestX = (j) => NEST.x0 + j * NEST.dx;
-  table.add(box(0.52, NEST.top - TOP, 0.1, NEST.x0 + 1.5 * NEST.dx, (NEST.top + TOP) / 2, NEST.z));
-  for (let j = 0; j < 4; j++) table.add(new THREE.CylinderGeometry(0.022, 0.022, 0.002, 24).translate(nestX(j), NEST.top + 0.001, NEST.z), false);
-  table.add(box(0.26, 0.03, 0.22, STAND.x, STAND.top - 0.015, STAND.z));
-  for (const dx of [-0.11, 0.11]) for (const dz of [-0.09, 0.09]) table.add(box(0.03, STAND.top - 0.03, 0.03, STAND.x + dx, (STAND.top - 0.03) / 2, STAND.z + dz));
+  // oven: a box with a front slot, a lifting door and a drawer that carries the parts
+  const OZ = -0.3;
+  oven.add(box(0.36, 0.06, 0.3, XC, TOP + 0.03, OZ));
+  oven.add(box(0.36, 0.19, 0.3, XC, 0.61 + 0.095, OZ));
+  for (const s of [-1, 1]) oven.add(box(0.035, 0.1, 0.3, XC + s * 0.1625, 0.56, OZ));
+  oven.add(box(0.29, 0.1, 0.02, XC, 0.56, OZ - 0.14));
+  const door = new THREE.Group(); oven.group.add(door);
+  add(oven, door, box(0.31, 0.11, 0.01, XC, 0.56, -0.143));
+  const glowMat = new THREE.MeshBasicMaterial({ color: "#e8a45c", transparent: true, opacity: 0 });
+  door.add(new THREE.Mesh(box(0.22, 0.045, 0.002, XC, 0.565, -0.1365), glowMat));
+  const drawer = new THREE.Group(); oven.group.add(drawer);
+  add(oven, drawer, box(0.25, 0.014, 0.13, XC, BELT - 0.007, 0));
 
-  // gantry: a beam rides the X rails, a carriage rides the beam, a Z slide drops
-  const beam = new THREE.Group(); gantry.group.add(beam);
-  const addG = (grp, g) => { grp.add(new THREE.Mesh(g, gantry.mat)); grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), gantry.lines)); };
-  addG(beam, box(0.08, 0.07, 0.9, 0, FRAME_H + 0.06, 0));
-  for (const z of [-0.4, 0.4]) addG(beam, box(0.12, 0.04, 0.08, 0, FRAME_H + 0.045, z));
-  const car = new THREE.Group(); beam.add(car);
-  addG(car, box(0.12, 0.12, 0.1, 0.06, FRAME_H + 0.06, 0));
-  const zs = new THREE.Group(); car.add(zs);
-  addG(zs, box(0.04, 0.6, 0.04, 0.1, FRAME_H - 0.1, 0));
-  const grip = new THREE.Group(); zs.add(grip);
-  const addE = (grp, g) => { grp.add(new THREE.Mesh(g, eoat.mat)); grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), eoat.lines)); };
-  addE(grip, box(0.06, 0.03, 0.1, 0.1, FRAME_H - 0.41, 0));
-  // two fingers that close across z onto one part
-  const fingers = [];
-  for (const s of [-1, 1]) { const f = new THREE.Group(); addE(f, box(0.04, 0.07, 0.012, 0, FRAME_H - 0.46, 0)); f.userData.s = s; grip.add(f); fingers.push(f); }
-  // grasp point between the fingers, at the height of a gripped part's centre
-  const GRIP_TCP_Y = FRAME_H - 0.484;
-  const gripTcp = new THREE.Object3D(); gripTcp.position.set(0.1, GRIP_TCP_Y, 0); zs.add(gripTcp);
+  // pusher that clears the empty tray off the nest onto the chute
+  const pusher = new THREE.Group(); table.group.add(pusher);
+  table.add(box(0.06, 0.05, 0.1, XB, BELT + 0.02, -0.16)); table.add(box(0.05, 0.05, 0.08, XB, TOP + 0.025, -0.16));
+  add(table, pusher, box(0.02, 0.012, 0.13, XB, BELT + 0.018, -0.175));
+  add(table, pusher, box(0.14, 0.026, 0.01, XB, BELT + 0.017, -0.105));
 
-  // conveyor running through the cell, with legs at each end
-  conveyor.add(box(CL, 0.05, 0.24, 0, TOP + 0.06, CZ));
-  for (const s of [-1, 1]) conveyor.add(box(CL, 0.03, 0.015, 0, TOP + 0.095, CZ + s * 0.125));
-  for (const x of [-1.05, 1.05]) for (const s of [-1, 1]) conveyor.add(box(0.04, TOP + 0.04, 0.04, x, (TOP + 0.04) / 2, CZ + s * 0.1));
+  // ---------- gantry carriage and gripper ----------
+  const car = new THREE.Group(); gantry.group.add(car);
+  add(gantry, car, box(0.13, 0.15, 0.03, 0, FRAME_H + 0.04, -0.04));
+  const zs = new THREE.Group(); car.add(zs);                                   // origin at the grasp point
+  const palm = FINGER - TIP;
+  add(gantry, zs, box(0.045, 0.62, 0.045, 0, palm + 0.025 + 0.31, 0));
+  add(eoat, zs, box(0.05, 0.025, 0.19, 0, palm + 0.0125, 0));
+  const fingers = [-1, 1].map((s) => { const f = new THREE.Group(); add(eoat, f, box(0.034, FINGER, 0.012, 0, palm - FINGER / 2, 0)); f.userData.s = s; zs.add(f); return f; });
 
-  // trays: a 3 x 2 grid of parts. The part in PICK_SLOT is its own object so
-  // the gantry can take it; the other five stay with the tray.
-  const partMat = new THREE.MeshStandardMaterial({ color: "#cfc8bc", metalness: 0.3, roughness: 0.5 });
-  const partGeo = new THREE.CylinderGeometry(PART.r, PART.r, PART.h, 16);
-  const trayObj = {}, pickPart = {};
-  for (const id of TRAY_IDS) {
-    const t = new THREE.Group(); t.name = `tray${id}`; t.matrixAutoUpdate = false; trays.group.add(t);
-    const g = box(TRAY.w, TRAY.h, TRAY.d, 0, TRAY.h / 2, 0);           // tray origin: centre of its underside
-    t.add(new THREE.Mesh(g, trays.mat)); t.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), trays.lines));
-    for (let a = 0; a < 3; a++) for (let b = 0; b < 2; b++) {
-      const at = V(-0.06 + a * 0.06, TRAY.h + PART.h / 2, -0.04 + b * 0.08);
-      if (Math.abs(at.x - PICK_SLOT.x) < 1e-6 && Math.abs(at.z - PICK_SLOT.z) < 1e-6) continue;
-      const m = new THREE.Mesh(partGeo, partMat); m.position.copy(at); t.add(m);
-    }
-    trayObj[id] = t;
-    const p = new THREE.Mesh(partGeo, partMat); p.name = `part${id}`; p.matrixAutoUpdate = false; trays.group.add(p);
-    pickPart[id] = p;
-  }
-
-  // generic six-axis arm on a pedestal beside the cell
-  const addR = (grp, g) => { grp.add(new THREE.Mesh(g, robot.mat)); grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), robot.lines)); };
+  // ---------- six-axis arm ----------
   const ped = new THREE.Group(); robot.group.add(ped); ped.position.copy(RB);
-  addR(ped, new THREE.CylinderGeometry(0.11, 0.13, TOP, 24).translate(0, TOP / 2, 0));
+  const cyl = (r1, r2, l, s = 24) => new THREE.CylinderGeometry(r1, r2, l, s);
+  add(robot, ped, cyl(0.11, 0.13, TOP).translate(0, TOP / 2, 0));
   const j1 = new THREE.Group(); j1.position.y = TOP; ped.add(j1);
-  addR(j1, new THREE.CylinderGeometry(0.1, 0.11, 0.12, 24).translate(0, 0.06, 0));
+  add(robot, j1, cyl(0.1, 0.11, 0.12).translate(0, 0.06, 0));
   const j2 = new THREE.Group(); j2.position.y = SH - TOP; j1.add(j2);
-  addR(j2, new THREE.CylinderGeometry(0.07, 0.07, 0.16, 24).rotateX(Math.PI / 2));
-  addR(j2, box(0.09, L1, 0.09, 0, L1 / 2, 0));
+  add(robot, j2, cyl(0.07, 0.07, 0.16).rotateX(Math.PI / 2)); add(robot, j2, box(0.09, L1, 0.09, 0, L1 / 2, 0));
   const j3 = new THREE.Group(); j3.position.y = L1; j2.add(j3);
-  addR(j3, new THREE.CylinderGeometry(0.06, 0.06, 0.14, 24).rotateX(Math.PI / 2));
-  addR(j3, box(0.07, L2, 0.07, 0, L2 / 2, 0));
+  add(robot, j3, cyl(0.06, 0.06, 0.14).rotateX(Math.PI / 2)); add(robot, j3, box(0.07, L2, 0.07, 0, L2 / 2, 0));
   const j5 = new THREE.Group(); j5.position.y = L2; j3.add(j5);
-  addR(j5, new THREE.CylinderGeometry(0.04, 0.04, 0.1, 20).rotateX(Math.PI / 2));
-  // tool: wrist roll carrying a plate with two jaws that close on the tray ends
+  add(robot, j5, cyl(0.04, 0.04, 0.1, 20).rotateX(Math.PI / 2));
+  // its end-of-arm tool: a plate with one cup per part
   const tool = new THREE.Group(); tool.position.y = 0.04; j5.add(tool);
-  addE(tool, box(0.04, 0.08, 0.04, 0, 0.04, 0));
-  addE(tool, box(0.32, 0.02, 0.14, 0, 0.09, 0));
-  const jaws = [];
-  for (const s of [-1, 1]) { const f = new THREE.Group(); addE(f, box(0.012, 0.062, 0.12, 0, 0.131, 0)); f.userData.s = s; tool.add(f); jaws.push(f); }
-  const toolTcp = new THREE.Object3D(); toolTcp.position.y = 0.14; tool.add(toolTcp);   // centre of a gripped tray's top face
-
-  const base = { cam: [-1.7, 1.55, 2.3], tgt: [0.15, 0.62, 0], fov: 30, frame: 0, gantry: 0, conveyor: 0, trays: 0, robot: 0, eoat: 0, dim: 0, speed: 1, mass: 0 };
-  const S = (o, k = 1.2) => { const r = Object.assign({}, base, o); r.cam = r.cam.map((c, i) => r.tgt[i] + (c - r.tgt[i]) * k); return r; };
-  const states = {
-    intro: S({}),
-    gantry: S({ cam: [-0.9, 1.75, 1.45], tgt: [0, 0.85, 0], gantry: 1 }, 1.7),
-    eoat: S({ cam: [0.35, 1.15, 1.35], tgt: [0.75, 0.8, -0.1], robot: 0.5, eoat: 1 }, 1.8),
-    conveyor: S({ cam: [-1.6, 0.95, 1.5], tgt: [0.1, 0.6, 0.1], conveyor: 1, trays: 0.5 }, 1.65),
-    validate: S({ cam: [-1.1, 1.45, 1.7], tgt: [0.3, 0.85, 0], mass: 1, dim: 0.35 }),
-    timing: S({ cam: [-1.75, 1.3, 2.0], tgt: [0.15, 0.7, 0], speed: 1 }),
-    result: S({ cam: [-1.7, 1.55, 2.3], tgt: [0.15, 0.62, 0] }, 1.08),
-  };
-
-  // ---------- rest poses of the products (world frame) ----------
-  const m4 = (x, y, z) => new THREE.Matrix4().makeTranslation(x, y, z);
-  const trayOnBelt = (id, offset) => m4(X_G + (offset - id) * PITCH, BELT, CZ);   // tray id, belt indexed `offset` times
-  const pickPartIn = (trayM) => trayM.clone().multiply(m4(PICK_SLOT.x, TRAY.h + PART.h / 2, PICK_SLOT.z));
-  const nestPose = (j) => m4(nestX(j), NEST.top + PART.h / 2, NEST.z);
-  const standPose = (layer) => m4(STAND.x, STAND.top + layer * STAND.layer, STAND.z);
-  const posOf = (m) => new THREE.Vector3().setFromMatrixPosition(m);
-
-  // ---------- cycle timing (fractions of one cycle) ----------
-  const T = {
-    g: { go: [0, 0.12], down: [0.12, 0.2], shut: [0.2, 0.24], up: [0.24, 0.32], move: [0.32, 0.46], lower: [0.46, 0.54], open: [0.54, 0.58], rise: [0.58, 0.64], home: [0.64, 0.8] },
-    r: { go: [0, 0.1], down: [0.1, 0.18], shut: [0.18, 0.2], up: [0.2, 0.3], swing: [0.3, 0.46], lower: [0.46, 0.54], open: [0.54, 0.56], rise: [0.56, 0.62], home: [0.62, 0.8] },
-    index: [0.66, 0.84],                  // both machines are clear of the belt by then
-  };
-  const seg = (c, [a, b]) => clamp((c - a) / (b - a));
-  const GRASP_G = T.g.shut[1], RELEASE_G = T.g.open[0];
-  const GRASP_R = T.r.shut[1], RELEASE_R = T.r.open[0];
-  const beltOffset = (k, c) => k + ez(seg(c, T.index));
-
-  // ---------- gantry: targets come from the part objects ----------
-  const G_HOME = { x: 0.05, z: -0.05 };
-  const gantryPickTarget = (k) => posOf(pickPartIn(trayOnBelt(k, k)));   // the pick part of tray k, at station G
-  const gantryPlaceTarget = (k) => posOf(nestPose(k + 1));
-  function gantryPose(k, c) {
-    const a = gantryPickTarget(k), b = gantryPlaceTarget(k), g = T.g;
-    let x, z, drop = 0;
-    if (c < g.down[0]) { const t = ez(seg(c, g.go)); x = lerp(G_HOME.x, a.x, t); z = lerp(G_HOME.z, a.z, t); }
-    else if (c < g.up[0]) { x = a.x; z = a.z; drop = ez(seg(c, g.down)); }
-    else if (c < g.move[0]) { x = a.x; z = a.z; drop = 1 - ez(seg(c, g.up)); }
-    else if (c < g.lower[0]) { const t = ez(seg(c, g.move)); x = lerp(a.x, b.x, t); z = lerp(a.z, b.z, t); }
-    else if (c < g.rise[0]) { x = b.x; z = b.z; drop = ez(seg(c, g.lower)); }
-    else if (c < g.home[0]) { x = b.x; z = b.z; drop = 1 - ez(seg(c, g.rise)); }
-    else { const t = ez(seg(c, g.home)); x = lerp(b.x, G_HOME.x, t); z = lerp(b.z, G_HOME.z, t); }
-    const depth = (c < g.move[0] ? a.y : b.y) - GRIP_TCP_Y;          // slide travel that puts the grasp point on the part
-    const shut = c < g.shut[0] ? 0 : c < g.open[0] ? ez(seg(c, g.shut)) : 1 - ez(seg(c, g.open));
-    return { gx: x - 0.1, gz: z, gy: depth * drop, shut };
+  add(eoat, tool, cyl(0.022, 0.022, 0.06, 18).translate(0, 0.03, 0)); add(eoat, tool, box(0.2, 0.014, 0.05, 0, 0.067, 0));
+  for (let i = 0; i < N; i++) add(eoat, tool, cyl(0.013, 0.008, TCP - 0.074, 16).translate(slot(i), 0.074 + (TCP - 0.074) / 2, 0));
+  const toolTcp = new THREE.Object3D(); toolTcp.position.y = TCP; tool.add(toolTcp);
+  const cyl3 = (x, y, z) => ({ phi: Math.atan2(z - RB.z, x - RB.x), r: Math.hypot(x - RB.x, z - RB.z), y });
+  const LIFT = 0.82, HOME = { phi: 1.95, r: 0.36, y: 0.92 };
+  // inverse kinematics for a tool that always points down; phi is the bearing around the pedestal
+  function setRobot({ phi, r, y }) {
+    const wy = y + TOOL_LEN - SH, d = Math.min(L1 + L2 - 1e-4, Math.hypot(r, wy));
+    const a2 = Math.atan2(r, wy) - Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))));   // elbow up
+    const a23 = Math.atan2(r - L1 * Math.sin(a2), wy - L1 * Math.cos(a2)), theta = Math.PI - phi;
+    j1.rotation.y = theta; j2.rotation.z = a2; j3.rotation.z = a23 - a2; j5.rotation.z = Math.PI - a23; tool.rotation.y = theta;   // roll keeps the tool square to the line
+  }
+  const rowZ = (k) => (k ? 0.05 : -0.05);
+  const pickAt = cyl3(XR, BELT + PART.h, 0), placeAt = (k) => cyl3(XS, BELT + PART.h, rowZ(k));
+  const mix = (p, q, t) => ({ phi: lerp(p.phi, q.phi, t), r: lerp(p.r, q.r, t), y: lerp(p.y, q.y, t) });
+  function robotTarget(t) {
+    let k = 0; for (let i = 0; i < CYCLES; i++) if (t >= PLAN.cyc[i].out) k = i;
+    const u = t - PLAN.cyc[k].out, P = pickAt, D = placeAt(k), Pu = { ...P, y: LIFT }, Du = { ...D, y: LIFT }, s = ([a, b]) => ramp(u, a, b);
+    if (u < RT.down[0]) return mix(HOME, Pu, s(RT.go));
+    if (u < RT.up[0]) return mix(Pu, P, s(RT.down));
+    if (u < RT.swing[0]) return mix(P, Pu, s(RT.up));
+    if (u < RT.lower[0]) return mix(Pu, Du, s(RT.swing));        // swings through +z, on the side away from the frame
+    if (u < RT.rise[0]) return mix(Du, D, s(RT.lower));
+    if (u < RT.home[0]) return mix(D, Du, s(RT.rise));
+    return mix(Du, HOME, s(RT.home));
   }
 
-  // ---------- arm: inverse kinematics for a tool that always points down ----------
-  // A target is (phi, r, y): the bearing of the tool point around the pedestal
-  // (atan2 of dz, dx), its horizontal distance from the pedestal axis, and its height.
-  const cyl = (p) => ({ phi: Math.atan2(p.z - RB.z, p.x - RB.x), r: Math.hypot(p.x - RB.x, p.z - RB.z), y: p.y });
-  const LIFT = 0.84;                                      // tool-point height for every transfer
-  const R_HOME = { phi: 2.1, r: 0.4, y: 0.92 };              // parked above station R, clear of the belt
-  const robotPickTarget = (k) => posOf(trayOnBelt(k - 1, k)).add(V(0, TRAY.h, 0));   // top centre of tray k-1 at station R
-  const robotPlaceTarget = (k) => posOf(standPose(k)).add(V(0, TRAY.h, 0));
-  function ik({ phi, r, y }) {
-    const wy = y + TOOL_LEN - SH;                         // wrist centre height above the shoulder
-    const d = Math.min(L1 + L2 - 1e-4, Math.hypot(r, wy));
-    const gamma = Math.atan2(r, wy);
-    const beta = Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))));
-    const a2 = gamma - beta;                              // elbow up
-    const er = L1 * Math.sin(a2), ey = L1 * Math.cos(a2);
-    const a23 = Math.atan2(r - er, wy - ey);
-    const theta = Math.PI - phi;                          // j1 turns the arm's -x toward the bearing
-    return { theta, a2, a3: a23 - a2, a5: Math.PI - a23, roll: theta };   // roll keeps the tool square to world x
-  }
-  const mixC = (p, q, t) => ({ phi: lerp(p.phi, q.phi, t), r: lerp(p.r, q.r, t), y: lerp(p.y, q.y, t) });
-  function robotPath(k, c) {
-    const P = cyl(robotPickTarget(k)), D = cyl(robotPlaceTarget(k));
-    // pick (bearing ~138 deg) to stand (~38 deg) swings through +z, away from the frame posts
-    while (D.phi > P.phi) D.phi -= Math.PI * 2;
-    const Pu = { ...P, y: LIFT }, Du = { ...D, y: LIFT };
-    const H = R_HOME;                     // the return retraces the swing
-    const r = T.r;
-    if (c < r.down[0]) return mixC(H, Pu, ez(seg(c, r.go)));
-    if (c < r.up[0]) return mixC(Pu, P, ez(seg(c, r.down)));
-    if (c < r.swing[0]) return mixC(P, Pu, ez(seg(c, r.up)));
-    if (c < r.lower[0]) return mixC(Pu, Du, ez(seg(c, r.swing)));
-    if (c < r.rise[0]) return mixC(Du, D, ez(seg(c, r.lower)));
-    if (c < r.home[0]) return mixC(D, Du, ez(seg(c, r.rise)));
-    return mixC(Du, H, ez(seg(c, r.home)));
-  }
-  const robotShut = (c) => (c < T.r.shut[0] ? 0 : c < T.r.open[0] ? ez(seg(c, T.r.shut)) : 1 - ez(seg(c, T.r.open)));
-
-  // ---------- apply a pose to the scene graph ----------
-  function setGantry(p) {
-    beam.position.x = p.gx; car.position.z = p.gz; zs.position.y = p.gy;
-    fingers.forEach((f) => f.position.set(0.1, 0, f.userData.s * lerp(FINGER_OPEN, FINGER_SHUT, p.shut)));
-  }
-  function setRobot(target, shut) {
-    const q = ik(target);
-    j1.rotation.y = q.theta; j2.rotation.z = q.a2; j3.rotation.z = q.a3; j5.rotation.z = q.a5; tool.rotation.y = q.roll;
-    jaws.forEach((f) => f.position.set(f.userData.s * lerp(JAW_OPEN, JAW_SHUT, shut), 0, 0));
-  }
-  const worldOf = (o) => { o.updateWorldMatrix(true, false); return o.matrixWorld.clone(); };
-
-  // gripper frames at each grasp and release, and the carry offsets they give.
-  // Computed once, from the same pose functions that drive the animation.
-  const carry = { g: [], r: [] };
+  // ---------- products ----------
+  const trayObj = [], partObj = [];
+  const cold = new THREE.Color("#d8d2c7"), baked = new THREE.Color("#b98a5a");
+  const partGeo = cyl(PART.r, PART.r, PART.h, 20), capGeo = cyl(PART.r * 0.55, PART.r * 0.55, 0.002, 16).translate(0, PART.h / 2, 0);
   for (let k = 0; k < CYCLES; k++) {
-    setGantry(gantryPose(k, GRASP_G));
-    const gOff = worldOf(gripTcp).invert().multiply(pickPartIn(trayOnBelt(k, k)));
-    setGantry(gantryPose(k, RELEASE_G));
-    carry.g[k] = { off: gOff, placed: worldOf(gripTcp).multiply(gOff) };
-    setRobot(robotPath(k, GRASP_R), 1);
-    const rOff = worldOf(toolTcp).invert().multiply(trayOnBelt(k - 1, k));
-    setRobot(robotPath(k, RELEASE_R), 1);
-    carry.r[k] = { off: rOff, placed: worldOf(toolTcp).multiply(rOff) };
+    const g = new THREE.Group(); g.name = `tray${k}`; trays.group.add(g); trayObj.push(g);         // origin: centre of its underside
+    add(trays, g, box(TRAY.w, TRAY.base, TRAY.d, 0, TRAY.base / 2, 0));
+    const hh = TRAY.wall - TRAY.base, y = TRAY.base + hh / 2;
+    for (const s of [-1, 1]) { add(trays, g, box(TRAY.w, hh, 0.005, 0, y, s * (TRAY.d / 2 - 0.0025))); add(trays, g, box(0.005, hh, TRAY.d - 0.01, s * (TRAY.w / 2 - 0.0025), y, 0)); }
+    partObj.push([0, 1, 2].map((i) => {
+      const mat = new THREE.MeshStandardMaterial({ color: cold.clone(), metalness: 0.25, roughness: 0.5 });
+      const m = new THREE.Mesh(partGeo, mat); m.name = `part${k}${i}`; m.add(new THREE.Mesh(capGeo, eoat.mat)); trays.group.add(m); return m;
+    }));
   }
 
-  const prePlaced = nestPose(0);          // the part taken from tray -1 before the story opens
-  let pose = { k: 0, c: 0 };
-  function update(progress) {
-    const ph = clamp(progress) * CYCLES;
-    const k = Math.min(CYCLES - 1, Math.floor(ph)), c = ph - k;
-    const off = beltOffset(k, c);
-    setGantry(gantryPose(k, c));
-    setRobot(robotPath(k, c), robotShut(c));
-    pose = { k, c };
-    root.updateMatrixWorld(true);
-    const gTcp = gripTcp.matrixWorld, rTcp = toolTcp.matrixWorld;
-
-    for (const id of TRAY_IDS) {
-      const kr = id + 1;                  // the arm lifts tray id in cycle id+1
-      let m;
-      if (kr < k || (kr === k && c >= RELEASE_R)) m = carry.r[kr].placed;
-      else if (kr === k && c >= GRASP_R) m = rTcp.clone().multiply(carry.r[kr].off);
-      else m = trayOnBelt(id, off);
-      trayObj[id].matrix.copy(m); trayObj[id].matrixWorldNeedsUpdate = true;
-      let pm;                             // the gantry lifts its pick part in cycle id
-      if (id < 0) pm = prePlaced;
-      else if (id < k || (id === k && c >= RELEASE_G)) pm = carry.g[id].placed;
-      else if (id === k && c >= GRASP_G) pm = gTcp.clone().multiply(carry.g[id].off);
-      else pm = pickPartIn(m);
-      pickPart[id].matrix.copy(pm); pickPart[id].matrixWorldNeedsUpdate = true;
+  // ---------- pose at time t ----------
+  const gk = PLAN.keys;
+  function gantryAt(t) {
+    let i = 0; while (i < gk.length - 2 && t >= gk[i + 1][0]) i++;
+    const a = gk[i], b = gk[i + 1], e = ramp(t, a[0], b[0]);
+    return { x: lerp(a[1], b[1], e), y: lerp(a[2], b[2], e), w: lerp(a[3], b[3], e) };
+  }
+  const drawerZ = (t) => PLAN.cyc.reduce((z, c) => z + DRAWER_IN * (ramp(t - c.bake, ...DR.in) - ramp(t - c.bake, ...DR.out)), 0);
+  const PUSH = 0.1, REST = 0.04;                               // tray travel to the chute's lip; pusher stands off so the fingers clear it
+  const pushAt = (t) => PLAN.cyc.reduce((z, c) => z + (PUSH + REST) * (ramp(t - c.push, 0, 0.5) - ramp(t - c.push, 0.9, 1.5)), 0);
+  // tray k: on the infeed belt, carried, on the nest, then down the chute into the bin
+  function trayPose(k, t) {
+    const c = PLAN.cyc[k];
+    if (t < c.trayUp) return { x: XA - INDEX * (k + 1 - PLAN.cyc.reduce((n, q) => n + ramp(t - q.t0, 0, 1.3), 0)), y: BELT, z: 0, a: 0 };
+    if (t < c.trayDown) { const g = gantryAt(t); return { x: g.x, y: g.y - (yTray - BELT), z: 0, a: 0 }; }
+    const u = t - c.push, q = clamp;
+    if (u < 0.5) return { x: XB, y: BELT, z: Math.max(0, pushAt(t) - REST), a: 0 };
+    const on = (z) => CH.y0 - (z - CH.z0) * Math.tan(chA) + 0.002;                                           // chute surface height
+    if (u < 0.8) { const e = q((u - 0.5) / 0.3); return { x: XB, y: lerp(BELT, on(0.17), e * e) + 0.012 * Math.sin(Math.PI * e), z: lerp(PUSH, 0.17, e), a: chA * e }; }
+    if (u < 1.15) { const e = q((u - 0.8) / 0.35), z = lerp(0.17, 0.37, e * e); return { x: XB, y: on(z), z, a: chA }; }
+    const e = q((u - 1.15) / 0.4); return { x: XB, y: lerp(on(0.37), 0.012 + k * 0.03, e * e), z: lerp(0.37, 0.6, e), a: chA * (1 - e) };
+  }
+  const m4 = new THREE.Matrix4(), inv = new THREE.Matrix4();
+  const rel = (o) => { o.updateWorldMatrix(true, false); return inv.copy(root.matrixWorld).invert().multiply(o.matrixWorld).clone(); };   // object frame in root coordinates
+  function poseRobot(t) { setRobot(robotTarget(t)); root.updateMatrixWorld(true); }
+  // offset of each part from the cup frame at the grasp, computed once
+  const beltX = (i) => XR + slot(i);
+  const hold = [];
+  for (let k = 0; k < CYCLES; k++) {
+    poseRobot(PLAN.cyc[k].out + RT.grip);
+    const g = rel(toolTcp).invert();
+    hold[k] = [0, 1, 2].map((i) => g.clone().multiply(m4.makeTranslation(beltX(i), partY.flat, 0)));
+  }
+  function partPose(k, i, t, tool4) {
+    const c = PLAN.cyc[k], [a1, b1] = c.load[i], [a2, b2] = c.unload[i], g = gantryAt(t);
+    if (t < a1) { const q = trayPose(k, t); return [q.x + slot(i), q.y + TRAY.base + PART.h / 2, q.z]; }
+    if (t < b1 || (t >= a2 && t < b2)) return [g.x, g.y - 0.008, 0];
+    if (t < a2) return [XC + slot(i), partY.flat, drawerZ(t)];
+    const u = t - c.out;
+    if (u < RT.grip) return [XD + slot(i) + (XR - XD) * ramp(u, 0, 1.2), partY.flat, 0];
+    if (u < RT.drop) { const p = new THREE.Vector3().setFromMatrixPosition(m4.multiplyMatrices(tool4, hold[k][i])); return [p.x, p.y, p.z]; }
+    return [XS + slot(i), partY.flat, rowZ(k)];
+  }
+  let now = 0;
+  function update(t) {
+    now = t = Math.max(0, Math.min(PLAN.end, t));
+    const g = gantryAt(t);
+    car.position.x = g.x; zs.position.y = g.y;
+    fingers.forEach((f) => { f.position.z = f.userData.s * g.w; });
+    drawer.position.z = drawerZ(t); pusher.position.z = pushAt(t);
+    let shut = 0, hot = 0;
+    for (const c of PLAN.cyc) { const u = t - c.bake; shut += ramp(u, ...DR.shut) - ramp(u, ...DR.open); hot += ramp(u, ...DR.hot) - ramp(u, 2.9, 3.6); }
+    door.position.y = 0.118 * (1 - shut); glowMat.opacity = 0.08 + 0.8 * hot;
+    poseRobot(t);
+    const tool4 = rel(toolTcp);
+    for (let k = 0; k < CYCLES; k++) {
+      const q = trayPose(k, t), done = ramp(t - PLAN.cyc[k].bake, 1.4, 3);
+      trayObj[k].position.set(q.x, q.y, q.z); trayObj[k].rotation.x = q.a;
+      partObj[k].forEach((m, i) => { m.position.set(...partPose(k, i, t, tool4)); m.material.color.copy(cold).lerp(baked, done); });
     }
   }
 
+  // scroll beat (0 to 8) to clock: each step of the story covers its own part of the cycle
+  const [c0, c1] = PLAN.cyc;
+  const MAP = [[0, 0.2], [0.5, 1.2], [1.5, c0.unpack], [2.5, c0.bake - 0.4], [3.5, c0.bake + 4.5], [4.5, c0.out + 0.9], [5.5, c0.out + 6.2], [6.6, c1.bake], [8, PLAN.end]];
+  const clock = (p) => { const f = clamp(p) * 8; let i = 0; while (i < MAP.length - 2 && f > MAP[i + 1][0]) i++; const [a, ta] = MAP[i], [b, tb] = MAP[i + 1]; return lerp(ta, tb, (f - a) / (b - a)); };
+
+  const base = { cam: [-1.15, 1.4, 2.8], tgt: [0.12, 0.58, 0], fov: 30, frame: 0, gantry: 0, conveyor: 0, trays: 0, robot: 0, eoat: 0, oven: 0, dim: 0, mass: 0 };
+  const S = (o, k = 1.2) => { const r = { ...base, ...o }; r.cam = r.cam.map((c, i) => r.tgt[i] + (c - r.tgt[i]) * k); return r; };
+  const states = {
+    intro: S({}, 1.25),
+    gantry: S({ cam: [-1.35, 1.3, 1.75], tgt: [-0.35, 0.78, 0], gantry: 0.8, trays: 0.35 }, 1.25),
+    unpack: S({ cam: [-0.85, 1.15, 1.45], tgt: [-0.05, 0.64, 0], trays: 0.7 }, 1.12),
+    oven: S({ cam: [-0.55, 1.05, 1.55], tgt: [0.12, 0.6, -0.05], oven: 0.7 }, 1.12),
+    conveyor: S({ cam: [-0.35, 1.2, 1.9], tgt: [0.55, 0.6, 0], conveyor: 0.8 }, 1.2),
+    eoat: S({ cam: [0.45, 1.3, 1.9], tgt: [1.15, 0.7, -0.05], eoat: 0.9, robot: 0.25 }, 1.2),
+    validate: S({ cam: [-0.55, 1.5, 2.5], tgt: [0.3, 0.72, 0], mass: 1, dim: 0.35 }, 1.15),
+    timing: S({ cam: [-1.3, 1.2, 2.75], tgt: [0.12, 0.58, 0] }, 1.25),
+    result: S({}, 1.25),
+  };
   const anchors = {
-    gantry: () => V(beam.position.x, FRAME_H + 0.1, 0.42), eoat: () => tool.getWorldPosition(V(0, 0, 0)).add(V(0, 0.02, 0)),
-    conveyor: () => V(-0.85, TOP + 0.1, CZ + 0.13), robot: () => j3.getWorldPosition(V(0, 0, 0)),
-    frame: () => V(-0.62, FRAME_H - 0.15, 0.4), mass: () => V(beam.position.x + 0.1, FRAME_H - 0.1, car.position.z),
+    gantry: () => V(car.position.x + 0.05, FRAME_H + 0.08, 0), slide: () => V(car.position.x, 1.0, 0.02), eoat: () => h.at(tool).add(V(0.08, -0.06, 0)),
+    conveyor: () => V(0.62, BELT, 0.11), infeed: () => V(-1.1, BELT, 0.11), robot: () => h.at(j3), frame: () => V(-FX, FRAME_H - 0.15, FZ),
+    oven: () => V(XC + 0.1, 0.76, -0.15), tray: () => V(XB - 0.1, BELT + 0.02, 0.06), chute: () => V(XB, 0.4, 0.26), next: () => V(XS, BELT, 0.12),
   };
 
   return {
-    states,
-    apply(s, progress) {
-      st.look(s.cam, s.tgt, s.fov);
-      const hs = { table: 0, frame: s.frame, gantry: Math.max(s.gantry, s.mass), conveyor: s.conveyor, trays: s.trays, robot: Math.max(s.robot, s.mass * 0.8), eoat: Math.max(s.eoat, s.mass) };
+    states, duration: PLAN.end, firstCycle: c0.out + 6.2, plan: PLAN,
+    // t overrides the clock (the showcase runs on elapsed time instead of scroll)
+    apply(s, progress, t) {
+      h.look(s);
+      const hs = { table: 0, frame: s.frame, gantry: Math.max(s.gantry, s.mass), conveyor: s.conveyor, trays: s.trays, robot: Math.max(s.robot, s.mass * 0.8), eoat: Math.max(s.eoat, s.mass), oven: s.oven };
       const maxH = Math.max(...Object.values(hs));
-      for (const k in parts) parts[k].set(hs[k], Math.max(0, (maxH - hs[k]) * 0.8, s.dim), 1);
-      update(progress);
+      for (const k in parts) parts[k].set(hs[k], Math.max(0, (maxH - hs[k]) * 0.7, s.dim), 1);
+      update(t === undefined ? clock(progress) : t);
     },
-    // named objects and pose functions, read by the test harness
-    inspect: () => ({
-      THREE, scene: st.scene, root, parts, CYCLES, T, trayObj, pickPart, gripTcp, toolTcp, fingers, jaws, beam, car, zs, j1, j2, j3, j5, tool,
-      gantryPickTarget, gantryPlaceTarget, robotPickTarget, robotPlaceTarget, nestPose, standPose, carry, pose: () => pose,
-    }),
-    project(name) { const f = anchors[name]; return f ? st.project(f()) : null; },
-    resize: (w, h, isMobile) => st.resize(w, h, isMobile, 0.2),
-    render: () => st.render(),
-    dispose: () => st.dispose(),
+    inspect: () => ({ THREE, scene: h.st.scene, root, parts, PLAN, RT, trayObj, partObj, fingers, zs, car, tool, toolTcp, ped, drawer, door, pusher, update, clock, time: () => now }),
+    project: (n) => (anchors[n] ? h.project(anchors[n]()) : null),
+    resize: (w, hh, m) => h.st.resize(w, hh, m),
+    render: () => h.st.render(),
+    dispose: () => h.st.dispose(),
   };
 }

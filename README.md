@@ -73,13 +73,12 @@ Update the placeholder email/LinkedIn/GitHub/resume links in the footer
 
 ## Previewing locally
 
-No build step needed, just open `index.html` in a browser, or run a local
-server from this folder so relative links behave exactly like they will on
-GitHub Pages:
-```
-python3 -m http.server 8000
-```
-then visit `http://localhost:8000`.
+Double-click `preview.bat` (Windows). It starts a small local server and opens
+the site in Chrome. Close its window to stop.
+
+Do not open `index.html` directly: browsers block JavaScript modules on
+`file://` pages, so the animations stay as still images. On other systems run
+`python3 -m http.server 8000` in this folder and visit `http://localhost:8000`.
 
 ## Deploying to GitHub Pages
 
