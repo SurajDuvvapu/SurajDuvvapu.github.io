@@ -4,13 +4,15 @@ import * as THREE from "../../vendor/three.module.min.js";
 export { THREE };
 
 export const COLORS = {
-  carbon: new THREE.Color("#5b5650"),
-  metal: new THREE.Color("#b9b4ab"),
-  steel: new THREE.Color("#7d7a74"),
-  ghost: new THREE.Color("#d9d3c9"),
-  accent: new THREE.Color("#c9925f"),
-  edge: new THREE.Color("#8a847a"),
-  dim: new THREE.Color("#1c1a18"),
+  // materials as they are on the hardware: carbon composite, machined
+  // aluminium, steel; Illini orange marks the part being discussed
+  carbon: new THREE.Color("#3d4247"),
+  metal: new THREE.Color("#b7bcbf"),
+  steel: new THREE.Color("#80878c"),
+  ghost: new THREE.Color("#d4d7d6"),
+  accent: new THREE.Color("#cc4220"),     // close to Illini orange #e84a27 after tone mapping
+  edge: new THREE.Color("#939ca2"),
+  dim: new THREE.Color("#15191c"),
 };
 
 export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1, fit = 0 } = {}) {
@@ -24,10 +26,10 @@ export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1, fit = 0 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 50);
 
-  // studio light: soft fill from above and below, a warm key, a cool rim
-  scene.add(new THREE.HemisphereLight(0xf4efe6, 0x6a6258, 1.6));
-  const key = new THREE.DirectionalLight(0xfff3e4, 2.4); key.position.set(-3, 4, 3); scene.add(key);
-  const under = new THREE.DirectionalLight(0xe9e3d8, 2.2); under.position.set(-1, -4, 2.5); scene.add(under);
+  // neutral studio light: soft fill from above and below, a key from the front left, a rim
+  scene.add(new THREE.HemisphereLight(0xf1f3f4, 0x4d5358, 1.5));
+  const key = new THREE.DirectionalLight(0xffffff, 2.5); key.position.set(-3, 4, 3); scene.add(key);
+  const under = new THREE.DirectionalLight(0xe6e9eb, 1.9); under.position.set(-1, -4, 2.5); scene.add(under);
   const rim = new THREE.DirectionalLight(0xdfe6f0, 1.4); rim.position.set(3, 1, -4); scene.add(rim);
 
   const stage = {
@@ -115,8 +117,8 @@ export function part(name, base = COLORS.carbon, opts = {}) {
     },
     // h: highlight 0..1, d: dim 0..1, o: opacity, eo: edge opacity (follows o unless given)
     set(h = 0, d = 0, o = 1, eo = o) {
-      mat.color.copy(p.base).lerp(COLORS.dim, d * 0.55).lerp(COLORS.accent, h);
-      mat.emissive.copy(COLORS.accent).multiplyScalar(h * 0.18);
+      mat.color.copy(p.base).lerp(COLORS.dim, d * 0.55).lerp(COLORS.accent, h * 0.78);   // a highlight tints the part, it does not repaint it
+      mat.emissive.copy(COLORS.accent).multiplyScalar(h * 0.05);
       lines.color.copy(COLORS.edge).lerp(COLORS.accent, h);
       lines.opacity = p.baseEdge * (1 - d * 0.6) * eo + h * 0.3 * Math.min(1, o * 4);
       const baseO = opts.opacity ?? 1;
@@ -160,7 +162,7 @@ export function flowTube(points, radius = 0.004, speed = null) {
   geo.setAttribute("phase", new THREE.BufferAttribute(phase, 1));
   const mat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uOffset: { value: 0 }, uRate: { value: speed ? 2.2 : 1 }, uAlpha: { value: 0 }, uColor: { value: new THREE.Color("#efe4d2") } },
+    uniforms: { uOffset: { value: 0 }, uRate: { value: speed ? 2.2 : 1 }, uAlpha: { value: 0 }, uColor: { value: new THREE.Color("#e4e9ec") } },
     vertexShader: "attribute float phase; varying float vS; varying vec2 vUv; void main(){ vUv = uv; vS = phase; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
     fragmentShader: "uniform float uOffset; uniform float uAlpha; uniform float uRate; uniform vec3 uColor; varying float vS; varying vec2 vUv;" +
       "void main(){ float s = fract(vS - uOffset * uRate); float a = smoothstep(0.0, 0.25, s) * (1.0 - smoothstep(0.35, 0.6, s));" +

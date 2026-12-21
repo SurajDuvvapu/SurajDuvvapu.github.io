@@ -7,16 +7,16 @@
 // Exhibits stand far apart, one per chapter. Fog in the page's background colour hides whatever is not the
 // subject; between exhibits it closes for a moment, so the camera never swings
 // through geometry.
-import { THREE, makeStage, V } from "./common.js?v=9e991420";
-import { buildCar } from "./car.js?v=9e991420";
-import { carFlow, road } from "./airflow.js?v=9e991420";
+import { THREE, makeStage, V } from "./common.js?v=13ae29e9";
+import { buildCar } from "./car.js?v=13ae29e9";
+import { carFlow, road } from "./airflow.js?v=13ae29e9";
 
 const Q = new URL(import.meta.url).search;            // keep the page's version stamp on lazy imports
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ez = (t) => t * t * (3 - 2 * t);
 const ramp = (t, a, b) => ez(clamp((t - a) / (b - a)));
-const BG = [16 / 255, 15 / 255, 14 / 255];            // --deep
+const BG = [27 / 255, 31 / 255, 35 / 255];            // graphite stage
 
 export async function create(canvas, { mobile }) {
   const st = makeStage(canvas, { mobile, fov: 30 });

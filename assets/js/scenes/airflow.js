@@ -5,8 +5,8 @@
 // Each path is a list of [x, y, z] points running front (-x) to rear (+x) in
 // the car's own coordinates. Stripes travel at the car's speed in free air and
 // speed up where the passage under the car narrows.
-import { THREE, COLORS, flowTube } from "./common.js?v=9e991420";
-import { UT, roof, outer, diffRoof } from "./car.js?v=9e991420";
+import { THREE, COLORS, flowTube } from "./common.js?v=13ae29e9";
+import { UT, roof, outer, diffRoof } from "./car.js?v=13ae29e9";
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -92,8 +92,8 @@ export function road(root) {
         float dash = line * step(fract(p.x / 1.1), 0.55);
         vec2 q = (vP - vec2(-0.25, 0.0)) / vec2(1.2, 0.5);
         float shadow = 1.0 - smoothstep(0.55, 1.25, length(q));
-        vec3 c = vec3(0.125, 0.117, 0.108) + grain * 0.07;
-        c = mix(c, vec3(0.62, 0.57, 0.5), dash * 0.7) * (1.0 - 0.75 * shadow);
+        vec3 c = vec3(0.15, 0.166, 0.18) + grain * 0.06;
+        c = mix(c, vec3(0.6, 0.62, 0.63), dash * 0.7) * (1.0 - 0.75 * shadow);
         gl_FragColor = vec4(c, fade * uAlpha);
       }`,
   });

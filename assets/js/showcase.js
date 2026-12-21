@@ -10,7 +10,7 @@
 // Static by default, like the scroll stories: without WebGL, without JS or
 // with reduced motion the page shows a still and all four chapters as text.
 // ============================================================
-import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=9e991420";
+import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=13ae29e9";
 
 const DWELL = 6.8, HOLD = 15;     // seconds; with the 1.3 s transition a chapter lasts about 8
 

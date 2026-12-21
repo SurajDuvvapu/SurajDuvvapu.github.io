@@ -15,7 +15,7 @@
 // vertical), so every station it serves sits on the line z = 0. Pick and place
 // heights come from the products' own rest poses, and a carried product keeps
 // the offset from its gripper that it had at the moment of the grasp.
-import { THREE, COLORS, host, part, V } from "./common.js?v=9e991420";
+import { THREE, COLORS, host, part, V } from "./common.js?v=13ae29e9";
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -79,12 +79,12 @@ export async function create(canvas, opts) {
   const h = host(canvas, opts, 30), root = h.root;
   const M = { metalness: 0.55, roughness: 0.4 };
   const frame = part("frame", COLORS.metal, M), gantry = part("gantry", COLORS.metal.clone().offsetHSL(0, 0, 0.05), M);
-  const conveyor = part("conveyor", new THREE.Color("#4a4641"), { metalness: 0.05, roughness: 0.85 });
-  const trays = part("trays", new THREE.Color("#8a847a"), { metalness: 0.2, roughness: 0.6 });
-  const robot = part("robot", new THREE.Color("#d6d0c6"), { metalness: 0.25, roughness: 0.45 });
+  const conveyor = part("conveyor", new THREE.Color("#2c3034"), { metalness: 0.05, roughness: 0.85 });
+  const trays = part("trays", new THREE.Color("#6e767c"), { metalness: 0.2, roughness: 0.6 });
+  const robot = part("robot", new THREE.Color("#d2d5d3"), { metalness: 0.25, roughness: 0.45 });
   const eoat = part("eoat", COLORS.steel, { metalness: 0.7, roughness: 0.3 });
-  const table = part("table", new THREE.Color("#3d3a36"), { metalness: 0.05, roughness: 0.85 });
-  const oven = part("oven", new THREE.Color("#6f6a63"), { metalness: 0.1, roughness: 0.8 });
+  const table = part("table", new THREE.Color("#3a3f43"), { metalness: 0.05, roughness: 0.85 });
+  const oven = part("oven", new THREE.Color("#7d858b"), { metalness: 0.1, roughness: 0.8 });
   const parts = { frame, gantry, conveyor, trays, robot, eoat, table, oven };
   Object.values(parts).forEach((p) => root.add(p.group));
   const add = (p, grp, g) => { grp.add(new THREE.Mesh(g, p.mat)); grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), p.lines)); };
@@ -190,7 +190,7 @@ export async function create(canvas, opts) {
 
   // ---------- products ----------
   const trayObj = [], partObj = [];
-  const cold = new THREE.Color("#d8d2c7"), baked = new THREE.Color("#b98a5a");
+  const cold = new THREE.Color("#d6d9d8"), baked = new THREE.Color("#b98a5a");
   const partGeo = cyl(PART.r, PART.r, PART.h, 20), capGeo = cyl(PART.r * 0.55, PART.r * 0.55, 0.002, 16).translate(0, PART.h / 2, 0);
   for (let k = 0; k < CYCLES; k++) {
     const g = new THREE.Group(); g.name = `tray${k}`; trays.group.add(g); trayObj.push(g);         // origin: centre of its underside

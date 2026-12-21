@@ -5,7 +5,7 @@
 //
 // Axes: x runs front (-) to rear (+), y is up from the ground, z is lateral.
 // Scale: 0.244 scene units per foot.
-import { THREE, COLORS, host, part, surface, V } from "./common.js?v=9e991420";
+import { THREE, COLORS, host, part, surface, V } from "./common.js?v=13ae29e9";
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -108,10 +108,10 @@ export const coverTop = (u) => 0.39 + (COVER.Y1 - 0.39) * smooth(clamp((u - 0.1)
 const slant = (y) => lerp(-0.7, -0.62, (y - 0.345) / (COVER.Y1 - 0.345));        // front face of the hoop section
 
 function buildBody(root) {
-  const mono = part("mono", new THREE.Color("#8d877e"), { metalness: 0.2, roughness: 0.55 });
-  const nose = part("nose", new THREE.Color("#a39c91"), { metalness: 0.2, roughness: 0.42 });
+  const mono = part("mono", new THREE.Color("#5a6066"), { metalness: 0.15, roughness: 0.5 });          // carbon monocoque
+  const nose = part("nose", new THREE.Color("#6b7177"), { metalness: 0.2, roughness: 0.36 });          // two-ply carbon
   const bolts = part("bolts", COLORS.steel, { metalness: 0.8, roughness: 0.3, edgeOpacity: 0.2 });
-  const cover = part("cover", new THREE.Color("#a39c91"), { metalness: 0.2, roughness: 0.42 });
+  const cover = part("cover", new THREE.Color("#6b7177"), { metalness: 0.2, roughness: 0.36 });
 
   // front body: a tub with a flat deck, which the damper cover closes over
   const lower = (x, yb) => [[0, yb], [bodyHalf(x) * 0.82, yb], [bodyHalf(x), yb + 0.05], [bodyHalf(x), shoulder(x)], [bodyHalf(x) - 0.03, shoulder(x)], [0, shoulder(x)]];
@@ -178,11 +178,11 @@ const plate = (pts, t, z) => new THREE.ExtrudeGeometry(new THREE.Shape(pts.map((
 const FA = -0.946, RA = 0.51, WR = 0.163, WZ = 0.445;    // axles, wheel radius, wheel centre plane
 
 function buildRunning(root) {
-  const wheels = part("wheels", new THREE.Color("#35322f"), { metalness: 0.05, roughness: 0.85, edgeOpacity: 0.35 });
+  const wheels = part("wheels", new THREE.Color("#25282b"), { metalness: 0.05, roughness: 0.85, edgeOpacity: 0.35 });
   const rims = part("rims", COLORS.metal, { metalness: 0.5, roughness: 0.4 });
   const susp = part("susp", COLORS.steel, { metalness: 0.6, roughness: 0.35 });
   const hoop = part("hoop", COLORS.steel, { metalness: 0.5, roughness: 0.4 });
-  const driver = part("driver", new THREE.Color("#b9b2a6"), { metalness: 0.1, roughness: 0.5 });
+  const driver = part("driver", new THREE.Color("#c9cdcc"), { metalness: 0.1, roughness: 0.45 });     // helmet
   const dampers = part("dampers", COLORS.steel.clone().offsetHSL(0, 0, 0.06), { metalness: 0.6, roughness: 0.3 });
   const frontWing = part("frontWing", COLORS.carbon), rearWing = part("rearWing", COLORS.carbon);
 

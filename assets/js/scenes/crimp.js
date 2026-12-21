@@ -14,7 +14,7 @@
 // lands on crimpWorld at full stroke, and the hand punch is placed with its
 // point on crimpWorld along the same axis. The actuator pose is identical in
 // the hand-tool beat and at full stroke, so the two methods mark the same spot.
-import { THREE, COLORS, host, part, V } from "./common.js?v=9e991420";
+import { THREE, COLORS, host, part, V } from "./common.js?v=13ae29e9";
 
 const AX = 0.226;         // actuator axis height (body clears the carriage block)
 const R = 0.075;          // actuator body radius
@@ -42,7 +42,7 @@ function cylX(r, len, seg = 40, r2 = r) {
 
 export async function create(canvas, opts) {
   const h0 = host(canvas, opts, 28), st = h0.st, root = h0.root;
-  const alu = COLORS.metal, dark = new THREE.Color("#6d6964");
+  const alu = COLORS.metal, dark = new THREE.Color("#5c6267");
   const M = { metalness: 0.55, roughness: 0.38 };
 
   const rail = part("rail", alu, M), carriage = part("carriage", alu, M), screw = part("screw", COLORS.steel, { metalness: 0.75, roughness: 0.3 });
@@ -98,10 +98,10 @@ export async function create(canvas, opts) {
   addA(cylX(0.045, 0.05).translate(0.335, 0, 0));                 // collar that takes the crimp
   addA(cylX(0.028, 0.18).translate(-0.34, 0, 0));
   addA(new THREE.BoxGeometry(0.05, 0.07, 0.05).translate(-0.45, 0, 0));
-  const ringMat = new THREE.MeshStandardMaterial({ color: COLORS.accent, emissive: COLORS.accent, emissiveIntensity: 0.6, transparent: true, opacity: 0 });
+  const ringMat = new THREE.MeshStandardMaterial({ color: COLORS.accent, emissive: COLORS.accent, emissiveIntensity: 0.35, transparent: true, opacity: 0 });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.046, 0.005, 10, 48).rotateY(Math.PI / 2).translate(CRIMP_LOCAL.x, 0, 0), ringMat); act.add(ring);
   // the indentation left at the crimp point, shown once either method has struck
-  const markMat = new THREE.MeshStandardMaterial({ color: COLORS.accent, emissive: COLORS.accent, emissiveIntensity: 0.5, transparent: true, opacity: 0, side: THREE.DoubleSide });
+  const markMat = new THREE.MeshStandardMaterial({ color: COLORS.accent, emissive: COLORS.accent, emissiveIntensity: 0.3, transparent: true, opacity: 0, side: THREE.DoubleSide });
   const mark = new THREE.Mesh(new THREE.CircleGeometry(0.011, 24).rotateY(Math.PI / 2), markMat);
   mark.position.copy(CRIMP_LOCAL).addScaledVector(CRIMP_NORMAL, 0.0008); act.add(mark);
   const crimpTarget = new THREE.Object3D(); crimpTarget.name = "crimpTarget"; crimpTarget.position.copy(CRIMP_LOCAL); act.add(crimpTarget);

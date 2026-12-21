@@ -35,7 +35,7 @@ There are no original CAD assemblies, meshes or simulation files. Every 3D model
 | `assets/cards/automation-cell.webp` + `.png` | Rendered from `assets/js/scenes/automation.js` (three-quarter view, transparent background) | Tesla card on the landing page, captioned "Illustrative automated manufacturing system; not actual Tesla equipment". Replaces `assets/cutouts/tesla-gantry.png` on the card |
 | `assets/cards/crimping-tool.webp` + `.png` | Rendered from `assets/js/scenes/crimp.js` (three-quarter view, transparent background) | Collins card on the landing page, captioned "Simplified illustrative model of the crimping tool". Replaces the before/after hammer-and-punch panel |
 
-The logos are black artwork, so they sit on a small light plate (the site's `--plate` colour) rather than being recoloured to show on the dark background. Neither logo is placed on any illustrative machinery.
+The logos are black artwork, so they sit on a small light plate (the site's `--plate` colour) rather than being recoloured, so they read on both the paper pages and the graphite stages. Neither logo is placed on any illustrative machinery.
 
 ### Replaced or removed
 

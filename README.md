@@ -1,6 +1,7 @@
 # Engineering Portfolio, Suraj Duvvapu
 
-A static, no-build-step portfolio site (plain HTML/CSS/JS), dark only. The
+A static, no-build-step portfolio site (plain HTML/CSS/JS). Pages are warm
+paper with graphite stages wherever a 3D model runs. The
 homepage leads with professional experience (Tesla, Collins Aerospace), then
 Formula SAE, research, projects grouped by discipline, and About. Figure
 graphics are built from each project's real results; assets/cutouts holds the
@@ -105,9 +106,16 @@ Do not open `index.html` directly: browsers block JavaScript modules on
 
 ## Notes
 
-- Dark mode follows the visitor's OS setting automatically (see the
-  `prefers-color-scheme` block in `styles.css`).
+- Colours and type are CSS variables at the top of `styles.css`: paper
+  `#F2F0E9`, graphite `#20252A`, Illini orange `#E84A27` (with `--accent-ink`
+  `#B8361A` for small orange text), steel `#879198`, deep green `#34443E` for
+  the footer. Barlow Condensed for headings and figures, Source Sans 3 for text,
+  IBM Plex Mono for labels. The graphite scope (`.story, .deck.show,
+  .card-media.render`) redefines the same variables for the 3D stages.
+- 3D materials and the scene accent live in `COLORS` in
+  `assets/js/scenes/common.js`. The scene accent is a deeper orange, because
+  tone mapping lightens it to roughly the page's orange.
 - Motion respects `prefers-reduced-motion`; reveal animations are disabled
   for visitors who've asked for that.
-- The accent color is one CSS variable (`--accent` in `styles.css`); change
-  it there to re-theme the whole site.
+- The page accent is `--accent` in `styles.css`; the 3D accent is
+  `COLORS.accent` in `common.js`. Change both together.
