@@ -19,65 +19,108 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=c8e89c8d" />
+<link rel="stylesheet" href="styles.css?v=d45d1776" />
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav" id="nav">
   <div class="wrap">
     <a href="#top" class="wordmark">Suraj Duvvapu</a>
-    <ul class="nav-links" id="nav-links"><li><a href="#work">Experience</a></li><li><a href="#formula-sae">Formula SAE</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+    <ul class="nav-links" id="nav-links"><li><a href="#experience">Experience</a></li><li><a href="#formula-sae">Formula SAE</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg></button>
   </div>
 </nav>
 <main id="main">
 
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="hero-name">Suraj Duvvapu <span>Aerospace Engineering, University of Illinois Urbana-Champaign</span></p>
-      <h1>From the model to the part</h1>
-      <p class="hero-sub">I design, analyze and build engineering hardware: automated production equipment at Tesla, repair-shop tooling at Collins Aerospace, aero parts for Formula SAE, and composite structures research.</p>
-      <div class="hero-actions">
-        <a href="#work" class="btn btn-primary">See the work</a>
-        <a href="mailto:duvvapu2@illinois.edu" class="btn btn-secondary">Email</a>
+<section class="journey" id="top" data-journey aria-label="Introduction, experience and engineering showcase">
+  <header class="j-hero hero" data-key="0">
+    <div class="wrap j-wrap">
+      <div class="j-copy hero-copy">
+        <p class="hero-name">Suraj Duvvapu <span>Aerospace Engineering, University of Illinois Urbana-Champaign</span></p>
+        <h1>From the model to the part</h1>
+        <p class="hero-sub">I design, analyze and build engineering hardware: aero parts for a Formula SAE car, repair-shop tooling at Collins Aerospace, and automated production equipment at Tesla.</p>
+        <div class="hero-actions">
+          <a href="#experience" class="btn btn-primary">See the work</a>
+          <a href="mailto:duvvapu2@illinois.edu" class="btn btn-secondary">Email</a>
+        </div>
       </div>
-      <dl class="hero-roles">
-        <div><dt>Tesla</dt><dd>Mechanical design engineering intern</dd></div>
-        <div><dt>Collins Aerospace</dt><dd>Manufacturing engineering co-op</dd></div>
-        <div><dt>Illini Electric Motorsports</dt><dd>Aerodynamics project lead</dd></div>
-      </dl>
     </div>
-    <div class="hero-evidence">
-      <figure class="ev ev-main">
-        <img src="assets/formula-sae/venturi-finished-part.jpg" width="1200" height="900" fetchpriority="high" alt="A finished carbon fiber venturi section of the undertray, just out of its mold on a shop table" />
-        <figcaption>Carbon fiber venturi section of the undertray, out of the mold</figcaption>
-      </figure>
-      <figure class="ev cad">
-        <img src="assets/cutouts/fsae-fullcar.png" width="790" height="428" alt="Creo full-car model of the Formula SAE car, with the undertray I designed shown in blue under the chassis" />
-        <figcaption>Full-car model with the undertray in context</figcaption>
-      </figure>
-      <figure class="ev">
-        <img src="assets/baur-research/segmentation-improved.png" width="1066" height="287" alt="X-ray CT slice of an impacted composite laminate segmented into composite, void and artifact classes" />
-        <figcaption>CT void segmentation of an impacted laminate</figcaption>
-      </figure>
-    </div>
-  </div>
-</header>
+  </header>
 
-<section class="deck show" id="showcase" data-showcase aria-label="Engineering showcase">
-  <div class="wrap">
-    <h2 class="story-kicker">Engineering showcase</h2>
-    <div class="story-stage">
-      <picture><source media="(prefers-reduced-motion: no-preference) and (scripting: enabled)" srcset="assets/posters/showcase-car.jpg" /><img class="story-poster" src="assets/posters/showcase.jpg" width="1600" height="800" alt="Three illustrative 3D models on one stage: a Formula SAE car in front, an automated manufacturing cell with a gantry, oven and robot arm behind it, and an actuator crimping tool to the left" /></picture>
-      <canvas class="story-canvas" aria-hidden="true"></canvas>
-      <span class="story-label" data-anchor="tunnel" data-beats="0" aria-hidden="true"><i></i>Undertray tunnels</span><span class="story-label" data-anchor="undertray" data-beats="1" aria-hidden="true"><i></i>Undertray</span><span class="story-label" data-anchor="nose" data-beats="1" aria-hidden="true"><i></i>Nosecone</span><span class="story-label" data-anchor="cover" data-beats="1" aria-hidden="true"><i></i>Front damper cover</span><span class="story-label" data-anchor="cell:gantry" data-beats="2" aria-hidden="true"><i></i>Two-axis gantry</span><span class="story-label" data-anchor="cell:oven" data-beats="2" aria-hidden="true"><i></i>Oven</span><span class="story-label" data-anchor="cell:robot" data-beats="2" aria-hidden="true"><i></i>Six-axis arm</span><span class="story-label" data-anchor="tool:tip" data-beats="3" aria-hidden="true"><i></i>Replaceable punch tip</span><span class="story-label" data-anchor="tool:screw" data-beats="3" aria-hidden="true"><i></i>Screw drive</span>
+  <div class="j-line" id="experience">
+    <article class="j-step j-intro" data-key="1">
+      <div class="wrap j-wrap"><div class="j-copy">
+        <h2>Experience</h2>
+        <p>Two industry placements, with Formula SAE running alongside both since 2023. Composites research overlapped with the first of them, and a new research project started in 2026.</p>
+      </div></div>
+    </article>
+    <article class="j-step j-fsae" data-key="2">
+      <div class="wrap j-wrap"><div class="j-copy">
+        <h3>Formula SAE</h3>
+        <p class="j-role">Aerodynamics project lead, Illini Electric Motorsports</p>
+        <p class="j-dates">August 2023 to present</p>
+        <p>Vehicle aerodynamic development for the team&rsquo;s electric car: parameterized models, CFD and FEA, and carbon fiber parts laid up in the team shop. The three parts I designed:</p>
+        <ul class="j-parts"><li>Undertray</li><li>Nosecone</li><li>Front damper cover</li></ul>
+        <p class="j-links"><a class="story-link" href="experience/formula-sae.html">Formula SAE work</a><a class="j-jump" href="#showcase" data-chapter="1">Open in the showcase</a></p>
+        <p class="beat-note">Simplified illustrative model, not the team&rsquo;s CAD</p>
+      </div></div>
+    </article>
+    <article class="j-step j-collins" data-key="3">
+      <div class="wrap j-wrap"><div class="j-copy">
+        <h3>Collins Aerospace</h3>
+        <p class="j-role">Manufacturing engineering and operations co-op</p>
+        <p class="j-dates">June to December 2025</p>
+        <p>In the Rockford repair shop I designed a crimping tool for C-17 actuators and took it through 8+ prototypes to CNC-machined parts, along with 20+ other tools, fixtures and workbenches.</p>
+        <p class="j-figure"><b>70%</b><span>less time for the C-17 actuator crimping step. The figure is for that step only, not the whole assembly.</span></p>
+        <p class="j-links"><a class="story-link" href="experience/collins-aerospace.html">The crimping tool</a><a class="j-jump" href="#showcase" data-chapter="3">Open in the showcase</a></p>
+        <p class="beat-note">Simplified illustrative model of the crimping tool</p>
+      </div></div>
+    </article>
+    <article class="j-step j-tesla" data-key="4">
+      <div class="wrap j-wrap"><div class="j-copy">
+        <h3>Tesla</h3>
+        <p class="j-role">Mechanical design engineering intern</p>
+        <p class="j-dates">July to December 2026</p>
+        <p>Gantry systems, robotic end-of-arm tooling and conveyance for automated manufacturing lines, designed in SolidWorks, with CAD and drawings released for 20+ parts and assemblies.</p>
+        <p class="j-links"><a class="story-link" href="experience/tesla.html">The automation work</a><a class="j-jump" href="#showcase" data-chapter="2">Open in the showcase</a></p>
+        <p class="beat-note">Illustrative automated manufacturing system, not actual Tesla equipment</p>
+      </div></div>
+    </article>
+  </div>
+
+  <div class="j-show" id="showcase" data-key="5" role="region" aria-label="Engineering showcase">
+    <div class="wrap j-wrap"><div class="j-copy">
+      <h2>Engineering showcase</h2>
+      <div class="deck-tabs" role="group" aria-label="Chapters"><button type="button" class="deck-tab" aria-current="step"><span class="n">00</span>Overview<i></i></button><button type="button" class="deck-tab"><span class="n">01</span>Formula SAE<i></i></button><button type="button" class="deck-tab"><span class="n">02</span>Tesla<i></i></button><button type="button" class="deck-tab"><span class="n">03</span>Collins<span class="long-name"> Aerospace</span><i></i></button></div>
+      <ol class="j-beats" aria-live="off">
+        <li class="j-beat is-on"><h3>Three models, one stage</h3><p>Each has its own chapter. Pick one, or let them run.</p>
+          <ul class="j-index">
+            <li><button type="button" data-chapter="1"><b>Formula SAE car</b><span>Rolling through conceptual airflow, then the undertray, nosecone and front damper cover</span></button></li>
+            <li><button type="button" data-chapter="2"><b>Automation cell</b><span>A gantry takes trays through unpacking and an oven</span></button></li>
+            <li><button type="button" data-chapter="3"><b>C-17 actuator crimping tool</b><span>A screw drives the actuator along a rail into a punch tip</span></button></li>
+          </ul>
+          <p class="beat-note">Simplified illustrative models</p></li>
+        <li class="j-beat"><h3>A complete Formula SAE car</h3><p>The car rolls through conceptual airflow, and partway through the body turns see-through to show the flow in the undertray tunnels. Then the three parts I designed lift off where they mount: the undertray, the nosecone and the front damper cover, each taken from a parameterized model through CFD to a carbon fiber part.</p><p class="deck-more"><a class="story-link" href="experience/formula-sae.html#undertray">See how each one was designed</a></p><p class="beat-note">Simplified illustrative model with conceptual airflow, not the team&rsquo;s CAD or CFD results</p></li>
+        <li class="j-beat"><h3>Automated manufacturing at Tesla</h3><p>One gantry I worked on lifted a tray of product, took the parts out of their packaging, loaded them into an oven and unloaded them once baked. The cell runs that cycle here.</p><p class="deck-more"><a class="story-link" href="experience/tesla.html">See the automation work</a></p><p class="beat-note">Illustrative automated manufacturing system, not actual Tesla equipment</p></li>
+        <li class="j-beat"><h3>A crimping tool for C-17 actuators</h3><p>The actuator sits in a carriage on a guide rail. Turning the screw drives it along the rail into a replaceable punch tip, which makes the crimp in place of a hammer and hand punches. The tool cut the time for that crimping step by 70%.</p><p class="deck-more"><a class="story-link" href="experience/collins-aerospace.html">See the tool in detail</a></p><p class="beat-note">Simplified illustrative model of the crimping tool</p></li>
+      </ol>
+      <div class="deck-bar"><button type="button" class="deck-btn deck-prev" aria-label="Previous chapter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14 6 8 12 14 18"/></svg></button><button type="button" class="deck-btn deck-next" aria-label="Next chapter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 6 16 12 10 18"/></svg></button></div>
+    </div></div>
+  </div>
+
+  <div class="j-stage">
+    <img class="story-poster" src="assets/posters/journey.jpg" width="1440" height="1576" fetchpriority="high" alt="Three illustrative 3D models on one stage: a Formula SAE car in front, an automated manufacturing cell with a gantry and oven behind it, and an actuator crimping tool to the right" />
+    <canvas class="story-canvas" aria-hidden="true"></canvas>
+    <span class="story-label" data-anchor="car" data-beats="t0,t1,c0" aria-hidden="true"><i></i>Formula SAE car</span><span class="story-label" data-anchor="cell:frame" data-beats="t0,t1,c0" aria-hidden="true"><i></i>Automation cell</span><span class="story-label" data-anchor="tool:rail" data-beats="t0,t1,c0" aria-hidden="true"><i></i>Crimping tool</span><span class="story-label" data-anchor="undertray" data-beats="t2,c1b" aria-hidden="true"><i></i>Undertray</span><span class="story-label" data-anchor="nose" data-beats="t2,c1b" aria-hidden="true"><i></i>Nosecone</span><span class="story-label" data-anchor="cover" data-beats="t2,c1b" aria-hidden="true"><i></i>Front damper cover</span><span class="story-label" data-anchor="tunnel" data-beats="c1a" aria-hidden="true"><i></i>Undertray tunnels</span><span class="story-label" data-anchor="tool:tip" data-beats="t3,c3" aria-hidden="true"><i></i>Replaceable punch tip</span><span class="story-label" data-anchor="tool:screw" data-beats="t3,c3" aria-hidden="true"><i></i>Screw drive</span><span class="story-label" data-anchor="tool:actuator" data-beats="c3" aria-hidden="true"><i></i>Actuator</span><span class="story-label" data-anchor="tool:carriage" data-beats="c3" aria-hidden="true"><i></i>Carriage on the guide rail</span><span class="story-label" data-anchor="cell:gantry" data-beats="t4,c2" aria-hidden="true"><i></i>Two-axis gantry</span><span class="story-label" data-anchor="cell:oven" data-beats="t4,c2" aria-hidden="true"><i></i>Oven</span><span class="story-label" data-anchor="cell:tray" data-beats="c2" aria-hidden="true"><i></i>Tray</span>
+    <div class="j-axis" aria-hidden="true">
+      <div class="ax-years"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      <div class="ax-row" data-step="2"><span class="ax-name">Formula SAE</span><span class="ax-track"><i class="open" style="--a:.146;--b:1"></i></span></div>
+      <div class="ax-row" data-step="3"><span class="ax-name">Collins Aerospace</span><span class="ax-track"><i style="--a:.604;--b:.75"></i></span></div>
+      <div class="ax-row" data-step="4"><span class="ax-name">Tesla</span><span class="ax-track"><i style="--a:.875;--b:1"></i></span></div>
+      <div class="ax-row ax-res"><span class="ax-name">Research</span><span class="ax-track"><i style="--a:.396;--b:.604"></i><i class="open" style="--a:.896;--b:1"></i></span></div>
     </div>
-    <div class="deck-tabs" role="group" aria-label="Chapters"><button type="button" class="deck-tab" aria-label="Show Formula SAE" aria-current="step"><i></i><span class="long">Formula SAE</span><span class="short">FSAE car</span></button><button type="button" class="deck-tab" aria-label="Show Aerodynamics"><i></i><span class="long">Aerodynamics</span><span class="short">Aero</span></button><button type="button" class="deck-tab" aria-label="Show Tesla automation"><i></i><span class="long">Tesla automation</span><span class="short">Tesla</span></button><button type="button" class="deck-tab" aria-label="Show Collins Aerospace"><i></i><span class="long">Collins Aerospace</span><span class="short">Collins</span></button></div>
-    <div class="story-copy">
-      <ol class="story-beats" aria-live="off"><li class="story-beat is-on"><h3>A complete Formula SAE car</h3><p>Illini Electric Motorsports builds and races an electric Formula SAE car. I have led aerodynamics projects on it since 2023, including the undertray, which speeds up the air under the car to pull it onto the track.</p><p class="deck-more"><a class="story-link" href="experience/formula-sae.html">See the Formula SAE work</a></p><p class="beat-note">Simplified illustrative model with conceptual airflow, not the team&rsquo;s CAD or CFD results</p></li><li class="story-beat"><h3>Three parts I designed for it</h3><p>The undertray, the nosecone and the front damper cover, each taken from a parameterized model through CFD to a carbon fiber part. Here they are lifted off where they mount.</p><p class="deck-more"><a class="story-link" href="experience/formula-sae.html#undertray">See how each one was designed</a></p><p class="beat-note">Simplified illustrative model, not the team&rsquo;s CAD</p></li><li class="story-beat"><h3>Automated manufacturing at Tesla</h3><p>I designed gantries, end-of-arm tooling and conveyance for automated lines. One gantry lifted a tray of product, took the parts out of their packaging, loaded them into an oven and unloaded them once baked.</p><p class="deck-more"><a class="story-link" href="experience/tesla.html">See the automation work</a></p><p class="beat-note">Illustrative automated manufacturing system, not actual Tesla equipment</p></li><li class="story-beat"><h3>A crimping tool for C-17 actuators</h3><p>A screw drives the actuator along a rail into a replaceable punch tip, in place of a hammer and punches. It cut the time for that crimping step by 70%.</p><p class="deck-more"><a class="story-link" href="experience/collins-aerospace.html">See the tool in detail</a></p><p class="beat-note">Simplified illustrative model of the crimping tool</p></li></ol>
-      <div class="deck-bar"><button type="button" class="deck-btn deck-prev" aria-label="Previous chapter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14 6 8 12 14 18"/></svg></button><button type="button" class="deck-btn deck-play is-playing" aria-label="Pause rotation and motion"><svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12" rx="0.8"/><rect x="13.5" y="6" width="3.5" height="12" rx="0.8"/></svg></button><button type="button" class="deck-btn deck-next" aria-label="Next chapter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 6 16 12 10 18"/></svg></button></div>
-    </div>
+    <p class="j-note">Simplified illustrative models</p>
+    <button type="button" class="deck-btn deck-play is-playing" aria-label="Pause motion"><svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12" rx="0.8"/><rect x="13.5" y="6" width="3.5" height="12" rx="0.8"/></svg></button>
   </div>
 </section>
 
@@ -275,7 +318,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=c8e89c8d"></script>
-<script type="module" src="assets/js/showcase.js?v=c8e89c8d"></script>
+<script src="script.js?v=d45d1776"></script>
+<script type="module" src="assets/js/journey.js?v=d45d1776"></script>
 </body>
 </html>

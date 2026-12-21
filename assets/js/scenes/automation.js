@@ -15,7 +15,7 @@
 // vertical), so every station it serves sits on the line z = 0. Pick and place
 // heights come from the products' own rest poses, and a carried product keeps
 // the offset from its gripper that it had at the moment of the grasp.
-import { THREE, COLORS, host, part, V } from "./common.js?v=c8e89c8d";
+import { THREE, COLORS, host, part, V } from "./common.js?v=d45d1776";
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v) => Math.min(1, Math.max(0, v));

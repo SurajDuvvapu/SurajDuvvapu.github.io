@@ -13,7 +13,7 @@ and link it from the hero actions, the nav and the footer contact list.
 ## Structure
 
 ```
-index.html                 Home page: hero, 3D showcase, experience, research, projects, about
+index.html                 Home page: hero, experience timeline and showcase on one 3D stage, then work, research, projects, about
 styles.css                 Shared design system (colors, type, layout, spec blocks, stories)
 script.js                  Nav, mobile menu, and in-view triggers for the figures
 experience/*.html          Tesla, Collins, Formula SAE, Baur, Midwest NICE (hand-edited)

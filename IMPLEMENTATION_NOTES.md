@@ -8,9 +8,9 @@ The site is still plain HTML, CSS and JavaScript with no build step. The scroll-
 | --- | --- |
 | `assets/js/story.js` | The scroll-story engine. Finds every `[data-story]`, lazy-loads its scene module, pins the stage and drives it from scroll position. |
 | `assets/js/scenes/common.js` | Shared Three.js plumbing: renderer, studio lighting, highlightable part materials, surface and streamline helpers, label projection, disposal. |
-| `assets/js/showcase.js` | The homepage showcase: four chapters on one stage. It advances every 8 s in a loop, and also by arrows, chapter buttons, swipe or arrow keys. |
+| `assets/js/journey.js` | The homepage: hero, experience timeline and showcase over one 3D stage. Scroll drives the hero and timeline; the four showcase chapters advance by themselves and by the chapter list, arrows, swipe or arrow keys. |
 | `assets/js/scenes/airflow.js` | Conceptual airflow paths and the moving road. Shared by the homepage car and the undertray story. |
-| `assets/js/scenes/showcase.js` | The showcase stage. Builds the car and loads the automation and crimping scenes onto the same renderer. |
+| `assets/js/scenes/showcase.js` | The homepage world. Builds the car, puts the automation and crimping scenes on the same renderer, and holds every stage state (`layouts()`). |
 | `assets/js/scenes/car.js` | The shared simplified Formula SAE car, and `partScene()` for animations where one part comes off it. |
 | `assets/js/scenes/undertray.js` | Undertray (Formula SAE page), including the conceptual airflow step. |
 | `assets/js/scenes/nosecone.js`, `dampercover.js` | Nosecone and front damper cover (Formula SAE page). |
@@ -90,12 +90,16 @@ The site is still plain HTML, CSS and JavaScript with no build step. The scroll-
 
 The engine is about 200 lines and does only what these stories need: progress from scroll position, eased state interpolation, beat switching and label projection. GSAP would add a dependency and a licence check without changing what the visitor sees.
 
-## The showcase and the Formula SAE stories
+## The homepage stage and the Formula SAE stories
 
 - **Formula SAE stories.** The undertray (8 beats), nosecone (7) and front damper cover (7) are separate pinned scroll sections, each with its own progress. They sit between the write-ups rather than inside the article column. `data-hold="0.16"` shortens the rest at each beat and adds a slow drift, so the model always answers the scroll. `body.has-subnav` makes room for the section links above the pinned stage.
 - **Rolling car.** One number, the distance travelled, drives the wheels (distance / radius), the road and the air stripes. `flowTube(points, radius, speed)` takes a speed factor along x, so stripes hurry through the venturi throat. The paths are drawn by hand; they are not CFD.
-- **`.is-armed` and `.is-live`.** The showcase takes its final height as soon as the script knows 3D will run (`.is-armed`), so section links do not drift when the scene loads (`.is-live`).
-- **Showcase.** `DWELL` (6.8 s, about 8 s with the transition) and `HOLD` (15 s without interaction before rotation resumes) are at the top of `showcase.js`. It waits while the tab is hidden, the stage is mostly off screen or a link in its text has focus. The pause button stops rotation, motion and rendering. Moving between exhibits goes through a short fade to dark. A slow device first gets a lower resolution, then stops with the pause button showing play. Only the next chapter's exhibit is fetched ahead of time.
+- **One stage for the homepage.** One renderer, camera and world serve the hero, the timeline and the showcase. A state places all three models (screen-relative position, scale, yaw, dim) and the camera; every change is an interpolation from what is on screen, so a new request during a move turns around instead of queueing, and nothing goes dark between chapters. Inactive models step back and dim in the timeline, and walk back into the fog in the showcase.
+- **Scroll mapping.** `journey.js` reads the scroll position against the centres of the hero, the four timeline blocks and the showcase block (keys 0 to 5). Each rest point holds for a while (`0.18` of a step at either end) before the next move. Past key 4 the stage hands over to the showcase chapter that is selected, the overview unless "Open in the showcase" chose another.
+- **Why the old showcase stuttered.** Each exhibit's materials were compiled the first time it was drawn, in the middle of the FSAE to Tesla and Tesla to Collins transitions (70 ms here, several hundred on a laptop GPU), and the whole scene was disposed whenever it scrolled far off screen, so it happened again on every visit. The world is now compiled once before its first frame, including the car's see-through shell, and kept while the page is open.
+- **Fog colour.** Three.js mixes fog before the output colour conversion, so the fog is given as an ordinary sRGB colour (`#1b1f23`). Given raw, fully fogged models came out light grey instead of disappearing into the stage.
+- **`.is-armed` and `.is-live`.** The section switches to its scrolling layout as soon as the script knows 3D will run (`.is-armed`), so nothing moves when the scene arrives (`.is-live`). Without WebGL, with reduced motion or without JS, the hero shows `assets/posters/journey.jpg` and the timeline and chapters read as text.
+- **Showcase timing.** `DWELL` (seconds per chapter), `MOVE` (0.7 s per change), `SPLIT` (when the Formula SAE chapter goes from driving to the separated parts) and `HOLD` (15 s without interaction before rotation resumes) are at the top of `journey.js`. Rotation runs only in the showcase, and waits while the tab is hidden, the stage is mostly off screen or the showcase text has keyboard focus. The pause button stops all motion. A slow device first gets a lower resolution, then stops with the pause button showing play.
 - **Shared stage.** A scene that calls `host()` from `common.js` can run on its own canvas or be placed on another stage by passing `{ stage, parent }`.
 
 ## After changing CSS or JS

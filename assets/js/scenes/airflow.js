@@ -5,8 +5,8 @@
 // Each path is a list of [x, y, z] points running front (-x) to rear (+x) in
 // the car's own coordinates. Stripes travel at the car's speed in free air and
 // speed up where the passage under the car narrows.
-import { THREE, COLORS, flowTube } from "./common.js?v=c8e89c8d";
-import { UT, roof, outer, diffRoof } from "./car.js?v=c8e89c8d";
+import { THREE, COLORS, flowTube } from "./common.js?v=d45d1776";
+import { UT, roof, outer, diffRoof } from "./car.js?v=d45d1776";
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

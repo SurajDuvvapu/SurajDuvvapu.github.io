@@ -41,7 +41,7 @@
 }
 
 /* graphite: every stage a 3D model runs on, and the renders taken from them */
-.story, .deck.show, .card-media.render {
+.story, .j-stage, .card-media.render {
   color-scheme: dark;
   --bg: #1b1f23; --deep: #1b1f23; --card: #252a2f; --raised: #2f353b;
   --text: #ecebe5; --text-2: #b3b8bc; --text-3: #8e969c;
@@ -58,7 +58,7 @@
 }
 
 /* labels: figure numbers, section numbers, dates, dimensions */
-.label, .section-label, .story-kicker, .group-label, .role-title, .breadcrumb, .detail-meta strong, .fig-head .name, .deck-tab, .media-note, .ev figcaption b, .card-media.parts figcaption, .figure-sublabel, .sidebar h3, .meta-row .mono, .detail-org .section-label {
+.label, .section-label, .story-kicker, .group-label, .role-title, .breadcrumb, .detail-meta strong, .fig-head .name, .deck-tab, .media-note, .card-media.parts figcaption, .figure-sublabel, .sidebar h3, .meta-row .mono, .detail-org .section-label {
   font-family: var(--sans); font-weight: 400; letter-spacing: 0;
 }
 .role-title, .sidebar h3, .fig-head .name, .group-label, .story-kicker, .section-label { font-weight: 600; }
@@ -145,28 +145,12 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
    evidence from different disciplines, all above the fold.
    ============================================================ */
 .hero { padding: 64px 0 96px; border-bottom: 1px solid var(--line-strong); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: end; }
 .hero-copy { min-width: 0; }
 .hero-name { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--text); margin-bottom: 32px; padding-top: 12px; border-top: 2px solid var(--text); }
 .hero-name span { display: block; color: var(--text-3); font-weight: 400; font-size: 15px; line-height: 22px; margin-top: 2px; }
 .hero h1 { font-size: 84px; line-height: 0.94; max-width: 9ch; }
 .hero-sub { font-size: 19px; line-height: 30px; color: var(--text-2); max-width: 34rem; margin-top: 20px; }
 .hero-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
-.hero-roles { margin: 48px 0 0; border-top: 1px solid var(--line-strong); }
-.hero-roles div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.hero-roles dt { font-size: 14px; line-height: 20px; color: var(--text); font-weight: 600; }
-.hero-roles dd { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-2); }
-
-.hero-evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; min-width: 0; }
-.ev { margin: 0; display: flex; flex-direction: column; min-width: 0; }
-.ev img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--deep); }
-.ev-main img { object-position: 60% 58%; }
-.ev-main { grid-column: span 2; }
-.ev-main img { aspect-ratio: 16 / 9; }
-.ev.cad img { object-fit: contain; padding: 12px 16px; }
-.ev figcaption { padding: 10px 0 0; border-top: 1px solid var(--line-strong); margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--text-2); }
-
-
 /* ---------- sections ---------- */
 .band { padding: 112px 0; }
 .band + .band { border-top: 1px solid var(--line-strong); }
@@ -446,7 +430,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1040px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+
   .hero h1 { font-size: 72px; }
   .card, .card.flip { grid-template-columns: minmax(0, 1fr); }
   .card.flip .card-media { order: 0; }
@@ -477,8 +461,6 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   .hero { padding: 40px 0 64px; }
   .hero h1 { font-size: 54px; line-height: 0.96; }
   .hero-sub { font-size: 17px; line-height: 26px; }
-  .hero-roles { margin-top: 32px; }
-  .ev-main img { height: 200px; padding: 16px; }
 
   .band { padding: 80px 0; }
   .section-head { margin-bottom: 40px; }
@@ -685,7 +667,6 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   .role-box { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px; }
   .compare-row { grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1fr); }
   .compare-row span { padding: 10px 10px; font-size: 14px; }
-  .hero-roles div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 
 /* Collins card: the process change itself, in place of a stock photo */
@@ -846,88 +827,6 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   .card-media.render .media-note { display: block; left: 20px; right: 20px; bottom: 14px; }
 }
 
-/* ============================================================
-   Homepage showcase (assets/js/showcase.js): a 3D stage that changes chapter by
-   itself and by its own controls, not by the scroll.
-   Static, it shows the poster and every step as text. .is-armed switches to the
-   compact layout as soon as the script knows 3D will run, so nothing moves when
-   the scene loads; .is-live swaps the poster for the canvas.
-   ============================================================ */
-.deck-tabs, .deck-bar { display: none; }
-.deck .story-stage { position: relative; top: auto; order: 0; }
-.deck.is-live .story-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.deck.is-armed .story-stage { touch-action: pan-y; }
-.deck.is-live .story-label {
-  display: flex; align-items: center; gap: 8px; position: absolute; left: 0; top: 0;
-  margin: -12px 0 0 -8px; padding: 2px 10px 2px 4px; border-radius: 0; white-space: nowrap;
-  font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); background: rgba(27, 31, 35, 0.82);
-  opacity: 0; pointer-events: none; transition: opacity 240ms var(--ease);
-}
-.deck.is-live .story-label.is-on { opacity: 1; }
-.story-label.is-flipped { flex-direction: row-reverse; padding: 2px 4px 2px 10px !important; }
-.deck.is-armed .story-beats { display: grid; }
-.deck.is-armed .story-beat {
-  grid-area: 1 / 1; padding: 0; border: 0; opacity: 0; visibility: hidden;
-  transition: opacity 200ms var(--ease), visibility 0s 200ms;
-}
-.deck.is-armed .story-beat.is-on { opacity: 1; visibility: visible; transition: opacity 360ms var(--ease) 160ms, visibility 0s; }
-.deck.is-booting .story-beat { transition: none !important; }
-
-.deck.is-armed .deck-bar { display: flex; align-items: center; gap: 8px; }
-.deck-btn {
-  width: 40px; height: 40px; flex: none; display: grid; place-items: center; padding: 0; cursor: pointer;
-  border: 1px solid var(--line-strong); border-radius: 2px; background: transparent; color: var(--text);
-  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
-}
-.deck-btn:hover { background: var(--card); border-color: var(--text-3); }
-.deck-btn .i-pause, .deck-btn.is-playing .i-play { display: none; }
-.deck-btn.is-playing .i-pause { display: block; }
-
-.deck.is-armed .story-poster { width: 100%; height: 100%; object-fit: contain; }
-.deck.is-live .story-poster { display: none; }
-
-/* homepage showcase */
-.deck.show { padding: 56px 0 72px; background: var(--bg); }
-.deck.show .story-stage { background: transparent; }
-/* the road and the air fade out at the stage's edges instead of being cut */
-.deck.show .story-canvas {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(0deg, transparent, #000 12%); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(0deg, transparent, #000 12%); mask-composite: intersect;
-}
-.deck.show.is-armed .story-stage { height: clamp(320px, calc(100vh - 384px), 640px); border-radius: 0; }
-.deck.show.is-armed .deck-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-.deck-tab { padding: 12px 0; border: 0; background: none; color: var(--text-3); font-size: 15px; line-height: 20px; text-align: left; cursor: pointer; transition: color 160ms var(--ease); }
-.deck-tab i { display: block; height: 2px; border-radius: 0; margin-bottom: 10px; background: var(--line-strong); transition: background-color 200ms var(--ease); }
-.deck-tab:hover { color: var(--text); }
-.deck-tab:hover i { background: var(--text-3); }
-.deck-tab[aria-current="step"] { color: var(--text); }
-/* the line under the current chapter fills as its time runs out, and stays full while held */
-.deck-tab i { overflow: hidden; }
-.deck-tab i::after { content: ""; display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
-.deck-tab[aria-current="step"] i::after { transform: scaleX(var(--p, 1)); }
-.deck-tab .short { display: none; }
-.deck.show.is-armed .story-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: start; margin-top: 16px; }
-.deck.show.is-armed .story-beat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 48px; align-content: start; }
-.deck.show.is-armed .story-beat h3 { font-size: 36px; line-height: 38px; grid-row: 1 / 4; }
-.deck.show .story-beat p { max-width: 38rem; }
-.deck.show.is-armed .story-beat p { margin-top: 0; grid-column: 2; }
-.deck.show.is-armed .story-beat p + p { margin-top: 12px; }
-
-@media (max-width: 760px) {
-  .deck.show { padding: 40px 0 56px; }
-  .deck.show.is-armed .story-stage { height: clamp(260px, 42vh, 400px); margin: 0 calc(var(--pad) * -1); }
-  .deck-tabs { gap: 6px !important; }
-  .deck-tab { font-size: 11px; line-height: 16px; letter-spacing: 0.02em; }
-  .deck-tab .long { display: none; }
-  .deck-tab .short { display: inline; }
-  .deck.show.is-armed .story-copy { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .deck.show.is-armed .story-beat { display: block; }
-  .deck.show.is-armed .story-beat h3 { font-size: 32px; line-height: 32px; }
-  .deck.show.is-armed .story-beat p { margin-top: 10px; font-size: 15px; line-height: 24px; }
-  .deck.show.is-armed .story-beat .beat-note { font-size: 12px; line-height: 18px; }
-  .deck.is-live .story-label { font-size: 12px; }
-}
-
 @media (max-width: 420px) { .fig-head .mono { white-space: normal; text-align: right; } }
 
 /* one lead number with smaller supporting ones */
@@ -1061,3 +960,170 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 .media-gallery.solo { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
 .media-gallery.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; }
 @media (max-width: 860px) { .media-gallery.solo, .media-gallery.pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============================================================
+   Homepage (assets/js/journey.js): hero, experience timeline and engineering
+   showcase over one 3D stage that stays in place while the text scrolls past.
+   Static (no JS, no WebGL, reduced motion): the hero with a still of the three
+   models, then the timeline and the four chapters as plain text.
+   .is-armed switches to the scrolling layout before the scene loads, so nothing
+   moves when it arrives; .is-live swaps the still for the canvas.
+   JS sets --k (1 hero panel, 0 full window), --hx (hero text), --tl (time axis).
+   ============================================================ */
+.journey {
+  --jh: calc(100vh - var(--nav-h)); --jh: calc(100svh - var(--nav-h));
+  --copy-l: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
+  --copy-w: min(440px, 34vw);
+  --k: 1; --hx: 1; --tl: 0;
+  position: relative; display: flex; flex-direction: column; border-bottom: 1px solid var(--line-strong);
+}
+.j-hero, .j-line, .j-show { position: relative; z-index: 1; }
+.journey .j-hero { padding: 56px 0 64px; border: 0; }
+.j-copy { max-width: var(--copy-w); min-width: 0; }
+.journey .hero-copy { max-width: min(480px, 38vw); }
+
+/* the stage */
+.j-stage { position: relative; overflow: hidden; background: var(--bg); }
+.j-stage .story-poster { display: block; width: 100%; height: 100%; object-fit: contain; }
+.j-stage .story-canvas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+.journey.is-live .story-canvas { display: block; }
+.journey.is-live .story-poster { visibility: hidden; }
+.j-stage .story-label, .j-axis, .j-note, .j-stage .deck-play { display: none; }
+.journey.is-live .story-label {
+  display: flex; align-items: center; gap: 8px; position: absolute; left: 0; top: 0; z-index: 2;
+  margin: -12px 0 0 -8px; padding: 2px 10px 2px 4px; white-space: nowrap;
+  font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); background: rgba(27, 31, 35, 0.82);
+  opacity: 0; pointer-events: none; transition: opacity 240ms var(--ease);
+}
+.journey.is-live .story-label.is-on { opacity: 1; }
+.journey.is-live .j-note { display: block; position: absolute; margin: 0; font-size: 12px; line-height: 16px; color: var(--text-3); z-index: 2; }
+.journey.is-armed .j-stage .deck-play { display: grid; position: absolute; z-index: 3; background: rgba(27, 31, 35, 0.6); }
+
+/* time axis: when each role ran, so overlaps read as overlaps */
+.journey.is-live .j-axis { display: block; position: absolute; z-index: 2; opacity: var(--tl); pointer-events: none; font-size: 13px; line-height: 18px; color: var(--text-3); }
+.ax-years, .ax-row { display: grid; grid-template-columns: 136px minmax(0, 1fr); align-items: center; }
+.ax-years { grid-template-columns: 136px repeat(4, minmax(0, 1fr)); margin-bottom: 4px; font-family: var(--mono); font-size: 12px; }
+.ax-years span:first-child { grid-column: 2; }
+.ax-years span { padding-left: 6px; border-left: 1px solid var(--line-strong); }
+.ax-row { height: 20px; }
+.ax-track { position: relative; height: 100%; background: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 25%); }
+.ax-track i { position: absolute; top: 8px; height: 4px; left: calc(var(--a) * 100%); width: calc((var(--b) - var(--a)) * 100%); background: var(--steel); transition: background-color 240ms var(--ease); }
+.ax-track i.open { -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+.ax-res .ax-track i { top: 9px; height: 2px; background: var(--line-strong); }
+.ax-row.is-active i { background: var(--accent); }
+.ax-row.is-active .ax-name { color: var(--text); font-weight: 600; }
+
+/* timeline entries */
+.j-step h3 { font-size: 44px; line-height: 1; }
+.j-intro h2 { font-size: 52px; line-height: 1; }
+.j-step p, .j-show p { font-size: 17px; line-height: 27px; color: var(--text-2); margin-top: 16px; }
+.j-step .j-role { margin-top: 16px; color: var(--text); font-weight: 600; }
+.j-step .j-dates { margin-top: 2px; color: var(--text-3); }
+.j-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
+.j-parts li { padding: 8px 10px 10px; font-size: 15px; line-height: 20px; color: var(--text); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.j-parts li:first-child { border-left: 1px solid var(--line-strong); }
+.j-step .j-figure { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--text); }
+.j-figure b { font-family: var(--display); font-weight: 600; font-size: 56px; line-height: 1; color: var(--accent); }
+.j-figure span { font-size: 15px; line-height: 22px; color: var(--text-2); }
+.j-step .j-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
+.j-jump { color: var(--text-3); border-bottom: 1px solid var(--line-strong); transition: color 160ms var(--ease), border-color 160ms var(--ease); }
+.j-jump:hover { color: var(--text); border-color: var(--accent); }
+.j-step .beat-note, .j-show .beat-note { font-size: 12px; line-height: 18px; color: var(--text-3); margin-top: 16px; }
+.j-step + .j-step { margin-top: 56px; }
+.j-line { padding: 96px 0 0; }
+
+/* showcase chapters */
+.j-show { padding: 96px 0; }
+.j-show h2 { font-size: 40px; line-height: 1; }
+.j-show .deck-tabs, .j-show .deck-bar { display: none; }
+.j-beats { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 40px; }
+.j-beat h3 { font-size: 32px; line-height: 1.05; }
+.j-index { margin: 16px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
+.j-index button { display: grid; gap: 2px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line-strong); background: none; text-align: left; color: var(--text-2); font: inherit; font-size: 15px; line-height: 20px; cursor: pointer; transition: color 160ms var(--ease); }
+.j-index b { color: var(--text); font-weight: 600; }
+.j-index button:hover b { color: var(--accent-ink); }
+.journey:not(.is-armed) .j-index button { cursor: default; pointer-events: none; }
+
+/* ---------- 3D version ---------- */
+.journey.is-armed .j-step + .j-step { margin-top: 0; }
+.journey.is-armed .j-line { padding: 0; }
+.journey.is-armed .j-show .deck-tabs { display: grid; margin-top: 20px; border-top: 2px solid var(--text); }
+.deck-tab { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: baseline; position: relative; padding: 9px 0; border: 0; border-bottom: 1px solid var(--line-strong); background: none; color: var(--text-3); font: inherit; font-size: 15px; line-height: 20px; text-align: left; cursor: pointer; transition: color 160ms var(--ease); }
+.deck-tab .n { font-family: var(--mono); font-size: 12px; }
+.deck-tab:hover, .deck-tab[aria-current="step"] { color: var(--text); }
+.deck-tab[aria-current="step"] { font-weight: 600; }
+.deck-tab i { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
+.deck-tab i::after { content: ""; display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.deck-tab[aria-current="step"] i::after { transform: scaleX(var(--p, 1)); }
+.journey.is-armed .j-beats { display: grid; gap: 0; margin-top: 20px; }
+.journey.is-armed .j-beat { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease), visibility 0s 200ms; }
+.journey.is-armed .j-beat.is-on { opacity: 1; visibility: visible; transition: opacity 320ms var(--ease) 120ms, visibility 0s; }
+.journey.is-armed .j-show .deck-bar { display: flex; gap: 8px; margin-top: 20px; }
+.journey.is-armed .j-beat p { font-size: 16px; line-height: 25px; margin-top: 12px; }
+.journey.is-armed .j-beat .beat-note { font-size: 12px; line-height: 18px; }
+
+@media (min-width: 1000px) {
+  /* the stage sits behind everything; in the hero it is a panel right of the text */
+  .j-stage { order: -1; height: var(--jh); }
+  .j-hero { margin-top: calc(var(--jh) * -1); min-height: var(--jh); display: flex; align-items: center; }
+  .j-hero > .wrap { width: 100%; }
+  .j-stage { clip-path: inset(calc(var(--k) * 24px) calc(var(--k) * var(--pad)) calc(var(--k) * 32px) calc(var(--k) * (var(--copy-l) + min(480px, 38vw) + 56px))); background: var(--graphite); }
+  .journey:not(.is-live) .story-poster { position: absolute; top: 24px; bottom: 32px; right: var(--pad); left: calc(var(--copy-l) + min(480px, 38vw) + 56px); width: auto; height: auto; }
+
+  .journey.is-armed .j-stage { position: sticky; top: var(--nav-h); }
+  .journey.is-armed .j-hero .hero-copy { opacity: var(--hx); }
+  .journey.is-armed .j-step, .journey.is-armed .j-show { min-height: var(--jh); display: flex; align-items: center; padding: 32px 0; pointer-events: none; }
+  .journey.is-armed .j-show { height: var(--jh); padding: 24px 0; }
+  .journey.is-armed .j-show h2 { font-size: 32px; }
+  .journey.is-armed .j-step > .wrap, .journey.is-armed .j-show > .wrap { width: 100%; }
+  .journey.is-armed .j-copy { pointer-events: auto; }
+  /* text beside the stage takes the stage's graphite colours */
+  .journey.is-armed .j-line, .journey.is-armed .j-show {
+    color-scheme: dark; --text: #ecebe5; --text-2: #b3b8bc; --text-3: #8e969c; --card: #252a2f;
+    --line: rgba(236, 235, 229, 0.1); --line-strong: rgba(236, 235, 229, 0.2); --accent-ink: #f26a45; color: var(--text);
+  }
+  .journey.is-armed .j-step .j-copy { opacity: 0.32; transition: opacity 320ms var(--ease); }
+  .journey.is-armed .j-step.is-active .j-copy { opacity: 1; }
+  .journey.is-live .j-axis { left: calc(var(--copy-l) + var(--copy-w) + 72px); right: calc(var(--pad) + 8px); bottom: 28px; }
+  .journey.is-live .j-note { top: calc(20px + var(--k) * 24px); right: calc(68px + var(--k) * var(--pad)); line-height: 40px; }
+  .journey.is-armed .j-stage .deck-play { top: calc(16px + var(--k) * 24px); right: calc(16px + var(--k) * var(--pad)); }
+}
+
+@media (max-width: 999px) {
+  .journey { --copy-w: 100%; }
+  .journey .hero-copy { max-width: 560px; }
+  .j-hero { order: 0; } .j-stage { order: 1; height: clamp(260px, 56vw, 440px); background: var(--graphite); } .j-line { order: 2; } .j-show { order: 3; }
+  .journey .j-hero { padding: 40px 0 40px; }
+  .j-copy { max-width: 600px; }
+
+  /* the stage pins to the bottom of the window and the text scrolls above it */
+  .journey.is-armed .j-stage { order: 9; position: sticky; bottom: 0; z-index: 2; height: 40svh; min-height: 260px; border-top: 1px solid var(--line-strong); }
+  .journey.is-armed .j-step, .journey.is-armed .j-show { min-height: calc(60svh - var(--nav-h)); display: flex; align-items: center; padding: 40px 0; }
+  .journey.is-armed .j-step > .wrap, .journey.is-armed .j-show > .wrap { width: 100%; }
+  .journey.is-armed .j-step .j-copy { opacity: 0.4; transition: opacity 320ms var(--ease); }
+  .journey.is-armed .j-step.is-active .j-copy { opacity: 1; }
+  .journey.is-live .j-axis { top: 12px; left: 16px; right: 16px; font-size: 11px; line-height: 14px; }
+  .journey.is-live .ax-res { display: none; }
+  .ax-years, .ax-row { grid-template-columns: 104px minmax(0, 1fr); }
+  .ax-years { grid-template-columns: 104px repeat(4, minmax(0, 1fr)); font-size: 10px; }
+  .ax-row { height: 16px; }
+  .ax-track i { top: 6px; }
+  .journey.is-live .j-note { left: 16px; bottom: 14px; }
+  .journey.is-armed .j-stage .deck-play { right: 12px; bottom: 8px; }
+  .journey.is-armed .j-show .deck-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; border-top: 0; }
+  .journey.is-armed .deck-tab { grid-template-columns: minmax(0, 1fr); font-size: 13px; line-height: 18px; border-bottom: 2px solid var(--line-strong); padding: 6px 0 8px; }
+  .journey.is-armed .deck-tab i { bottom: -2px; }
+  .j-step h3 { font-size: 36px; }
+  .j-intro h2 { font-size: 40px; }
+  .j-show h2 { font-size: 32px; }
+}
+@media (max-width: 760px) {
+  .journey .j-hero { padding: 20px 0 32px; }
+  .journey .hero h1 { font-size: 44px; }
+  .journey .hero-name { margin-bottom: 16px; }
+  .journey .hero-actions { margin-top: 24px; }
+  .j-step p, .j-show p { font-size: 16px; line-height: 25px; }
+  .j-figure b { font-size: 44px; }
+  .j-parts li { font-size: 14px; padding: 6px 8px 8px; }
+  .deck-tab .long-name { display: none; }
+}

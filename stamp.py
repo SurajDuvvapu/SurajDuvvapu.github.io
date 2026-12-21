@@ -14,7 +14,7 @@ version = hashlib.sha256(b"".join(strip(f.read_bytes()) for f in code)).hexdiges
 
 for f in code + pages:
     old = f.read_bytes()
-    new = re.sub(rb'((?:from |href=|src=)"(?:\.{0,2}/)*[\w./-]*?(?:styles\.css|script\.js|story\.js|showcase\.js|common\.js|car\.js|airflow\.js))(?:\?v=\w+)?"', rb'\1?v=' + version + b'"', old)
+    new = re.sub(rb'((?:from |href=|src=)"(?:\.{0,2}/)*[\w./-]*?(?:styles\.css|script\.js|story\.js|showcase\.js|journey\.js|common\.js|car\.js|airflow\.js))(?:\?v=\w+)?"', rb'\1?v=' + version + b'"', old)
     if new != old:
         f.write_bytes(new); print("stamped", f.relative_to(root))
 print("version", version.decode())
