@@ -1,8 +1,8 @@
 // Front damper cover story: installed, off the car, its shape and seat, the
 // clearance around the dampers, the driver's sightline, and back on.
 // Simplified and illustrative, not the team's CAD; no mounting hardware is shown.
-import { THREE, COLORS, V } from "./common.js?v=13ae29e9";
-import { partScene, COVER } from "./car.js?v=13ae29e9";
+import { THREE, COLORS, V } from "./common.js?v=c8e89c8d";
+import { partScene, COVER } from "./car.js?v=c8e89c8d";
 
 const base = { cam: [-2.0, 1.25, 1.6], tgt: [-0.92, 0.36, 0], fov: 30, hi: 0, dim: 0.5, car: 1, damp: 0, nose: [0, 0], cover: [0, 0], sight: 0, shell: 1, sweep: 0 };
 export const TRAVEL = [[-0.03, 0], [-0.015, 0.012], [0.015, 0.012], [0.03, 0]];   // drawn positions of the damper package, x and y

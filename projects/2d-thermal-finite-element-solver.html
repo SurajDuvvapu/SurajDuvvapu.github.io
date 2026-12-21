@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../styles.css?v=13ae29e9" />
+<link rel="stylesheet" href="../styles.css?v=c8e89c8d" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,15 +38,16 @@
     <div class="breadcrumb">
       <a href="../index.html">Home</a> <span class="sep">/</span> <a href="../index.html#projects">Projects</a> <span class="sep">/</span> Finite Element Analysis
     </div>
-    <p class="section-label">Projects</p>
+    
     <h1 class="detail-title">2D Thermal Finite Element Solver</h1>
     <p class="detail-lede">Built a 2D finite element solver in Python for steady-state and transient heat conduction, verified against Abaqus on both provided test cases and a custom problem built from scratch.</p>
     
     <div class="detail-meta">
-      <span><strong>Organization</strong> &nbsp;Finite Element Analysis</span>
-      <span><strong>Dates</strong> &nbsp;Spring 2026</span>
-      <span><strong>Location</strong> &nbsp;University of Illinois</span>
+      <span><strong>Organization</strong>Finite Element Analysis</span>
+      <span><strong>Dates</strong>Spring 2026</span>
+      <span><strong>Location</strong>University of Illinois</span>
     </div>
+    <div class="spec-head"><dl class="spec" style="--cols:2"><div class="w3"><dt>Question</dt><dd>Does a hand-written finite element solver reproduce Abaqus for steady and transient heat conduction?</dd></div><div class="w3"><dt>Method</dt><dd>2D FE solver in Python; Forward Euler and Crank-Nicolson time integration</dd></div><div class="w3"><dt>Checked against</dt><dd>Abaqus, on four given geometries and one custom arch</dd></div><div class="w3"><dt>Result</dt><dd>Temperature fields matched on all five; Forward Euler went unstable past the critical time step, as theory predicts</dd></div></dl></div>
     <!--model--><div class="detail-model"><img class="zoom-on-scroll" src="../assets/cutouts/thermal-arch.png" width="826" height="586" alt="Abaqus steady-state temperature field on the custom arch geometry" style="max-height:440px" /></div><!--/model-->
   </div>
 </header>
@@ -55,33 +56,13 @@
 
 
 <div class="container">
-  <div class="media-gallery">
-    <figure>
-      <div class="media-thumb">
-        <img src="../assets/fea-final-project/custom-arch-python.png" width="640" height="480" alt="Temperature contour plot of the custom arched-plate problem, solved with the Python FEA solver" loading="lazy" />
-      </div>
-      <figcaption>The custom arched-plate problem, the project&rsquo;s centerpiece result: a geometry designed from scratch and solved entirely with my own code.</figcaption>
-    </figure>
-    <figure>
-      <div class="media-thumb">
-        <img src="../assets/fea-final-project/steady-state-hole-python.png" width="640" height="480" alt="Temperature contour plot of the fine rectangular mesh with a circular hole, solved with the Python FEA solver" loading="lazy" />
-      </div>
-      <figcaption>Steady-state validation on a curved, non-rectangular mesh &mdash; one of four provided test cases matched against Abaqus.</figcaption>
-    </figure>
-    <figure>
-      <div class="media-thumb">
-        <img src="../assets/fea-final-project/forward-euler-1p1-dtcr-unstable.png" width="1280" height="960" alt="Forward Euler temperature history plot showing numerical instability once the critical time step is exceeded" loading="lazy" />
-      </div>
-      <figcaption>The transient solver deliberately pushed past stability: Forward Euler oscillating and diverging once the time step exceeds &Delta;t_cr.</figcaption>
-    </figure>
-  </div>
 
   <div class="detail-grid">
     <article class="prose">
-      <h2>Overview</h2>
+      <h2>The question</h2>
       <p>This project turned a finite element solver I&rsquo;d built earlier in the semester for structural problems into a full two-dimensional thermal analysis tool, covering both steady-state and transient heat conduction. The question driving it was how much of a general FEA framework, equation numbering, assembly, and a partitioned solve, carries over to a completely different physical problem once the right element-level physics and boundary conditions are swapped in. I verified the solver at every stage against Abaqus, including on a thermal problem and mesh I designed myself rather than one that was handed to me.</p>
 
-      <h2>What I did</h2>
+      <h2>Method and checks</h2>
       <p>The reused core of the solver was the FEA infrastructure: equation numbering, the location matrix, partitioned global assembly, and the partitioned solve. On top of that I built the physics for a steady-state thermal problem, (K<sub>k</sub> + K<sub>c</sub>)T = P<sub>Q</sub> + P<sub>q</sub> + P<sub>c</sub>, using the same isoparametric Q4 shape functions, Jacobian, and Gauss quadrature routines from the structural code, but swapping the strain-displacement matrix for a temperature-gradient matrix to form the conduction matrix. The genuinely new part was the boundary conditions: an edge-based applied heat flux, integrated as &int; N<sup>T</sup>q<sup>p</sup>t d&Gamma; over the loaded edge with one-dimensional Gauss quadrature, and edge-based convection, which needed both a convection matrix (row-sum lumped, per the project&rsquo;s requirements) and a convection load vector.</p>
       <p>I validated the steady-state solver against Abaqus on four meshes, coarse and fine rectangles, a distorted rectangular mesh, and a mesh with a circular hole cut into it, comparing temperature contours side by side. All four matched Abaqus closely, including the distorted and curved-hole cases, confirming that the isoparametric mapping and edge integration were working correctly on non-rectangular elements and not just the easy rectangular ones.</p>
       <figure class="report-figure figure-pair">
@@ -128,19 +109,19 @@
       <div class="figure-media"><div><img src="../assets/fea-final-project/custom-arch-python.png" width="640" height="480" alt="Python solution" loading="lazy" /><div class="figure-sublabel">Python solution</div></div><div><img src="../assets/fea-final-project/custom-arch-abaqus.png" width="1682" height="818" alt="Abaqus solution" loading="lazy" /><div class="figure-sublabel">Abaqus solution</div></div></div>
       <figcaption>Temperature contours for the custom arched-plate problem: Python (left) versus Abaqus (right). The two solutions agree closely, including the curved contour bands near the convection boundary at the top.</figcaption>
     </figure>
-      <p>The last extension was time: I added a row-sum lumped capacitance matrix and implemented two time-integration schemes, explicit Forward Euler and implicit Crank-Nicolson, to solve the transient version of the same system. For Forward Euler I computed the critical time step from the largest eigenvalue of the system matrix and deliberately ran the solver at 0.1, 0.9, and 1.1 times that critical step to show its conditional stability directly: the first two settle smoothly toward steady state, and the 1.1&times; case visibly oscillates and diverges, exactly as the stability theory predicts. Crank-Nicolson, run at time steps well beyond Forward Euler&rsquo;s stability limit, stayed stable in every case, though accuracy visibly degraded into oscillation as the time step grew.</p>
+      <p>The last extension was time: I added a row-sum lumped capacitance matrix and implemented two time-integration schemes, explicit Forward Euler and implicit Crank-Nicolson, to solve the transient version of the same system. For Forward Euler I computed the critical time step from the largest eigenvalue of the system matrix and deliberately ran the solver at 0.1, 0.9, and 1.1 times that critical step to show its conditional stability directly: the first two settle smoothly toward steady state, and the 1.1&times; case visibly oscillates and diverges, as the stability theory predicts. Crank-Nicolson, run at time steps well beyond Forward Euler&rsquo;s stability limit, stayed stable in every case, though accuracy visibly degraded into oscillation as the time step grew.</p>
       <figure class="report-figure scrolly" style="--n:3">
-      <div class="scrolly-track"><div class="scrolly-sticky"><div class="scrolly-stage" style="aspect-ratio:1280/960"><div class="scrolly-frame is-on"><img src="../assets/fea-final-project/forward-euler-0p1-dtcr.png" width="1280" height="960" alt="0.1 Δtᴄᵣ — stable" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/fea-final-project/forward-euler-0p9-dtcr.png" width="1280" height="960" alt="0.9 Δtᴄᵣ — stable" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/fea-final-project/forward-euler-1p1-dtcr-unstable.png" width="1280" height="960" alt="1.1 Δtᴄᵣ — unstable" loading="lazy" /></div></div><div class="scrolly-steps"><span class="is-on"><i></i>0.1 Δtᴄᵣ — stable</span><span class=""><i></i>0.9 Δtᴄᵣ — stable</span><span class=""><i></i>1.1 Δtᴄᵣ — unstable</span></div></div></div>
-      <figcaption>Forward Euler temperature histories at increasing fractions of the critical time step, for two nodes in the coarse rectangular mesh. Below the critical step the solution is smooth and converges; above it (1.1 &Delta;t_cr) the response visibly oscillates and diverges, exactly the conditional-stability behavior the theory predicts.</figcaption>
+      <div class="scrolly-track"><div class="scrolly-sticky"><div class="scrolly-stage" style="aspect-ratio:1280/960"><div class="scrolly-frame is-on"><img src="../assets/fea-final-project/forward-euler-0p1-dtcr.png" width="1280" height="960" alt="0.1 Δtᴄᵣ: stable" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/fea-final-project/forward-euler-0p9-dtcr.png" width="1280" height="960" alt="0.9 Δtᴄᵣ: stable" loading="lazy" /></div><div class="scrolly-frame"><img src="../assets/fea-final-project/forward-euler-1p1-dtcr-unstable.png" width="1280" height="960" alt="1.1 Δtᴄᵣ: unstable" loading="lazy" /></div></div><div class="scrolly-steps"><span class="is-on"><i></i>0.1 Δtᴄᵣ: stable</span><span class=""><i></i>0.9 Δtᴄᵣ: stable</span><span class=""><i></i>1.1 Δtᴄᵣ: unstable</span></div></div></div>
+      <figcaption>Forward Euler temperature histories at increasing fractions of the critical time step, for two nodes in the coarse rectangular mesh. Below the critical step the solution is smooth and converges; above it (1.1 &Delta;t_cr) the response visibly oscillates and diverges, the conditional-stability behavior the theory predicts.</figcaption>
     </figure>
       <p>I ran both schemes across two different mesh cases and tracked nodal temperature histories over time as each domain heated from a uniform initial temperature toward its steady-state distribution, covering the full arc from a static conduction solve to a stable, well-behaved transient one.</p>
 
-      <h2>Tools &amp; methods</h2>
+      <h2>Software</h2>
       <p>Wrote the full solver, equation numbering, assembly, boundary conditions, and both time-integration schemes, from scratch in Python with NumPy, building on a structural FEA codebase from earlier in the course. Used Abaqus CAE and Abaqus/Standard, including DC2D4 thermal elements, to build the custom validation geometry and mesh and to independently solve every case for comparison. Used Matplotlib for all temperature contour and transient time-history plots.</p>
 
-      <h2>Outcome</h2>
+      <h2>Result</h2>
       <!--results--><div class="results-inline"><div class="results-grid"><div class="panel two-thirds"><div class="fig" data-fig><div class="fig-head"><span class="name">Forward Euler stability</span><span class="mono">time step against the critical step</span></div><svg class="chart" viewBox="0 0 320 160" role="img" aria-label="Forward Euler stable at 0.1 and 0.9 of the critical time step, unstable at 1.1"><rect x="250" y="40" width="55" height="96" fill="rgba(201,146,95,0.08)"/><line class="axis" x1="30" x2="305" y1="110" y2="110"/><line x1="250" x2="250" y1="40" y2="140" stroke="var(--text-2)" stroke-dasharray="3 3"/><text x="244" y="52" text-anchor="end">critical step</text><circle class="pt n" style="--i:0" cx="52" cy="110" r="5"/><text class="fade" x="52" y="92" text-anchor="middle">0.1×</text><text class="fade" x="52" y="134" text-anchor="middle">stable</text><circle class="pt n" style="--i:1" cx="228" cy="110" r="5"/><text class="fade" x="224" y="92" text-anchor="end">0.9×</text><text class="fade" x="224" y="134" text-anchor="end">stable</text><circle class="pt k" style="--i:2" cx="272" cy="110" r="5"/><text class="fade key" x="276" y="92" text-anchor="start">1.1×</text><text class="fade" x="276" y="134" text-anchor="start">unstable</text><text x="30" y="156">0</text><text x="250" y="156" text-anchor="middle">1.0</text></svg><p class="note">Instability induced and confirmed once the critical time step was exceeded; Crank-Nicolson reproduced its textbook behavior.</p></div></div><div class="panel third"><div class="counts" data-fig style="--cols:1"><div class="count"><b><span data-count="5" data-decimals="0">5</span></b><span>Geometries matched against Abaqus, four given and one custom</span></div></div></div></div></div><!--/results-->
-                                                                  <p>Ended up with a working 2D thermal FEA solver that matched Abaqus temperature fields closely across five independent geometries, four given and one designed from scratch, and that correctly reproduced the textbook stability behavior of Forward Euler and Crank-Nicolson time integration, including inducing and confirming numerical instability once the Forward Euler critical time step was exceeded.</p>
+                                                                  <p>The finished 2D thermal FEA solver matched Abaqus temperature fields closely across five independent geometries, four given and one designed from scratch, and that correctly reproduced the textbook stability behavior of Forward Euler and Crank-Nicolson time integration, including inducing and confirming numerical instability once the Forward Euler critical time step was exceeded.</p>
     </article>
 
     <aside class="sidebar">
@@ -158,9 +139,9 @@
   </div>
 
   <div class="detail-nav">
-    <a href="airfoil-selection-and-3d-wing-design.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Aerodynamics</a>
-    <a href="../index.html#projects" class="link-arrow">Back to all projects</a>
-    <a href="stress-concentration-and-plane-stress-validity-study.html" class="link-arrow">Finite Element Analysis&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <a href="stress-concentration-and-plane-stress-validity-study.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Stress concentration study</a>
+    <a href="../index.html#projects" class="link-arrow">All projects</a>
+    <a href="airfoil-selection-and-3d-wing-design.html" class="link-arrow">Airfoil and wing design&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </div>
 
@@ -169,7 +150,7 @@
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <h2>Get in touch</h2>
+        <h2>Contact</h2>
         <p>Open to roles in mechanical and aerospace engineering.</p>
       </div>
       <div class="contact-list">
@@ -186,6 +167,6 @@
   </div>
 </footer>
 
-<script src="../script.js?v=13ae29e9"></script>
+<script src="../script.js?v=c8e89c8d"></script>
 </body>
 </html>

@@ -153,4 +153,22 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
   }
+  // ---------- in-page links: land on the target even if the page grew on the way ----------
+  // A scroll story further up expands to its full height once its 3D scene starts, which can
+  // leave a smooth scroll short of its target. Once the scroll settles, check and correct.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    var t = document.getElementById(a.getAttribute("href").slice(1));
+    if (!t) return;
+    var tries = 0;
+    function settle() {
+      var want = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+      if (Math.abs(t.getBoundingClientRect().top - want) > 24 && tries++ < 3) {
+        t.scrollIntoView({ behavior: "instant", block: "start" });
+        setTimeout(settle, 400);
+      }
+    }
+    setTimeout(settle, 1200);
+  });
 })();

@@ -5,7 +5,7 @@
 //
 // Axes: x runs front (-) to rear (+), y is up from the ground, z is lateral.
 // Scale: 0.244 scene units per foot.
-import { THREE, COLORS, host, part, surface, V } from "./common.js?v=13ae29e9";
+import { THREE, COLORS, host, part, surface, V } from "./common.js?v=c8e89c8d";
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

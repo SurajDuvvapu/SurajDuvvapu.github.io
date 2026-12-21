@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../styles.css?v=13ae29e9" />
+<link rel="stylesheet" href="../styles.css?v=c8e89c8d" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,15 +38,16 @@
     <div class="breadcrumb">
       <a href="../index.html">Home</a> <span class="sep">/</span> <a href="../index.html#projects">Projects</a> <span class="sep">/</span> Numerical Methods
     </div>
-    <p class="section-label">Projects</p>
+    
     <h1 class="detail-title">A Numerical Simulation and Analysis of UAV Pitch Dynamics</h1>
     <p class="detail-lede">Built a fourth-order Runge-Kutta simulation of UAV pitch dynamics to study how damping, stiffness, and inertia shape the transient response, then compared an open-loop step input against a PD controller and verified the numerical method with a full convergence study.</p>
     
     <div class="detail-meta">
-      <span><strong>Organization</strong> &nbsp;Numerical Methods</span>
-      <span><strong>Dates</strong> &nbsp;Spring 2025</span>
-      <span><strong>Location</strong> &nbsp;University of Illinois</span>
+      <span><strong>Organization</strong>Numerical Methods</span>
+      <span><strong>Dates</strong>Spring 2025</span>
+      <span><strong>Location</strong>University of Illinois</span>
     </div>
+    <div class="spec-head"><dl class="spec" style="--cols:2"><div class="w3"><dt>Question</dt><dd>How do damping, stiffness and inertia shape UAV pitch response, and how does PD control compare with an open-loop step?</dd></div><div class="w3"><dt>Method</dt><dd>RK4 integration; damping sweep; PD controller</dd></div><div class="w3"><dt>Checked against</dt><dd>Convergence study; analytical overshoot formula</dd></div><div class="w3"><dt>Result</dt><dd>Measured order of accuracy 4.02, against 4 expected; PD settles faster with far less overshoot</dd></div></dl></div>
     <!--model--><div class="detail-model"><div class="uav-wrap zoom-on-scroll" data-fig style="width:min(720px,100%)"><svg class="chart uav" viewBox="0 0 320 180" role="img" aria-label="Schematic UAV side view pitching up to a held angle under PD control">
   <line x1="20" x2="300" y1="112" y2="112" stroke="var(--line-strong)" stroke-dasharray="4 4"/>
   <text x="22" y="128">horizon</text>
@@ -68,33 +69,13 @@
 
 
 <div class="container">
-  <div class="media-gallery">
-    <figure>
-      <div class="media-thumb">
-        <img src="../assets/uav-pitch-dynamics/phase-portraits.png" width="1058" height="658" alt="Phase portraits of pitch angle versus pitch rate for under-damped, critically damped, and overdamped cases" loading="lazy" />
-      </div>
-      <figcaption>Phase portraits of pitch angle versus pitch rate for three damping cases: the under-damped case spirals around the origin, the critically damped case cuts straight to it, and the overdamped case creeps in without oscillating.</figcaption>
-    </figure>
-    <figure>
-      <div class="media-thumb">
-        <img src="../assets/uav-pitch-dynamics/step-vs-pd-control.png" width="1038" height="651" alt="Comparison of pitch angle response using an open-loop step input versus a PD controller" loading="lazy" />
-      </div>
-      <figcaption>Step input versus PD control: the PD controller settles the pitch angle faster and with far less overshoot than the open-loop step response.</figcaption>
-    </figure>
-    <figure>
-      <div class="media-thumb">
-        <img src="../assets/uav-pitch-dynamics/convergence-study.png" width="1055" height="778" alt="Log-log plot of absolute error versus time step showing fourth-order convergence with a measured slope of 4.02" loading="lazy" />
-      </div>
-      <figcaption>Error-convergence study for the RK4 implementation: a log-log slope of 4.02 confirms the expected fourth-order global error.</figcaption>
-    </figure>
-  </div>
 
   <div class="detail-grid">
     <article class="prose">
-      <h2>Overview</h2>
+      <h2>The question</h2>
       <p>Pitch is the axis that governs a UAV&rsquo;s climb and descent, and how well a vehicle damps out pitch disturbances is a direct driver of stability, maneuverability, and safety. This project modeled UAV pitch motion as a single second-order ODE in the pitch angle, driven by inertia, aerodynamic stiffness, damping, and an external control moment, and used it to study two questions: how do the physical parameters (inertia, stiffness, and especially damping) shape the transient pitch response, and how much better does an active feedback controller do at rejecting that response than simply forcing a fixed input and waiting it out. Answering both meant building a numerical integrator accurate enough to trust, then using it to sweep across damping regimes and controller types.</p>
 
-      <h2>What I did</h2>
+      <h2>Method and checks</h2>
       <p>I rewrote the second-order pitch equation as a first-order system in the state vector [&theta;, q] (pitch angle and pitch rate) and integrated it with a fourth-order Runge-Kutta (RK4) scheme, which combines four slope evaluations per step to cancel out lower-order error terms and reach a global error of O(&Delta;t&#8308;). Before trusting the integrator on the full problem, I validated it against the closed-form analytical solution of the homogeneous damped oscillator (zero control input, a known initial condition, and the standard underdamped solution in terms of the natural and damped frequencies). Running the same homogeneous case across a range of time steps and plotting the absolute error against &Delta;t on a log-log scale gave a measured slope of 4.02, matching RK4&rsquo;s theoretical fourth-order convergence almost exactly and confirming the implementation was correct rather than just plausible-looking.</p>
       <figure class="report-figure figure-pair">
       <div class="figure-media"><div><img src="../assets/uav-pitch-dynamics/convergence-study.png" width="1055" height="778" alt="Convergence study" loading="lazy" /><div class="figure-sublabel">Convergence study</div></div><div><img src="../assets/uav-pitch-dynamics/numerical-vs-analytical.png" width="1266" height="764" alt="Numerical vs. analytical" loading="lazy" /><div class="figure-sublabel">Numerical vs. analytical</div></div></div>
@@ -110,7 +91,7 @@
       <div class="figure-media"><div><img src="../assets/uav-pitch-dynamics/step-response-damping-cases.png" width="1039" height="656" alt="Pitch-angle response to a step input at t = 2 s for three damping values: pronounced overshoot and oscillation at low damping, a single smooth return at critical damping, and a slower monotonic approach at high damping." loading="lazy" /></div></div>
       <figcaption>Pitch-angle response to a step input at t = 2 s for three damping values: pronounced overshoot and oscillation at low damping, a single smooth return at critical damping, and a slower monotonic approach at high damping.</figcaption>
     </figure>
-      <p>The phase portraits (pitch angle plotted against pitch rate) make the same story visual: the under-damped trajectory spirals around the origin and, in the undamped limit, would circle forever, the critically damped trajectory cuts almost directly to the origin, and the overdamped trajectory creeps in along a slow arc with no oscillation. These are exactly the behaviors a feedback controller has to manage, and they made clear that under-damped response is the regime to actively suppress.</p>
+      <p>The phase portraits (pitch angle plotted against pitch rate) make the same story visual: the under-damped trajectory spirals around the origin and, in the undamped limit, would circle forever, the critically damped trajectory cuts almost directly to the origin, and the overdamped trajectory creeps in along a slow arc with no oscillation. These are the behaviors a feedback controller has to manage, and they made clear that under-damped response is the regime to actively suppress.</p>
       <figure class="report-figure">
       <div class="figure-media"><div><img src="../assets/uav-pitch-dynamics/phase-portraits.png" width="1058" height="658" alt="Phase portraits of pitch angle versus pitch rate for the same three damping cases: the under-damped trajectory spirals repeatedly, the critically damped one heads almost straight to the origin, and the overdamped one creeps in without crossing it." loading="lazy" /></div></div>
       <figcaption>Phase portraits of pitch angle versus pitch rate for the same three damping cases: the under-damped trajectory spirals repeatedly, the critically damped one heads almost straight to the origin, and the overdamped one creeps in without crossing it.</figcaption>
@@ -122,12 +103,12 @@
     </figure>
       <p>Taken together, the results tied a validated fourth-order numerical method to a clear physical story: damping governs the shape of the transient response exactly as the analytical overshoot formula predicts, and active feedback beats an open-loop input at every damping level by directly counteracting the system&rsquo;s motion instead of just exciting it and waiting.</p>
 
-      <h2>Tools &amp; methods</h2>
+      <h2>Software</h2>
       <p>Implemented the RK4 integrator, the step and PD control laws, and the analytical validation case from scratch in Python with NumPy, and used Matplotlib for every time-series plot, phase portrait, and the log-log convergence study.</p>
 
-      <h2>Outcome</h2>
+      <h2>Result</h2>
       <!--results--><div class="results-inline"><div class="results-grid"><div class="panel two-thirds"><div class="fig" data-fig><div class="fig-head"><span class="name">RK4 convergence</span><span class="mono">log-log, error against step size</span></div><svg class="chart" viewBox="0 0 320 190" role="img" aria-label="RK4 convergence: measured order 4.02 against a reference slope of 4"><line class="grid" x1="40" x2="300" y1="60" y2="60"/><line class="grid" x1="40" x2="300" y1="120" y2="120"/><line class="axis" x1="40" x2="300" y1="176" y2="176"/><line class="axis" x1="40" x2="40" y1="10" y2="176"/><line class="draw k" pathLength="1" x1="52" y1="168" x2="272" y2="14"/><path class="draw n fade" pathLength="1" d="M178,94 H238 V52 Z" style="stroke-dashoffset:0"/><text class="fade" x="208" y="108" text-anchor="middle">1</text><text class="fade" x="246" y="77">4</text><text class="key fade" x="58" y="40">measured order 4.02</text><text x="300" y="188" text-anchor="end">log Δt</text><text x="44" y="20">log error</text></svg><p class="note">Schematic of the measured slope; the reference triangle shows a slope of 4.</p></div></div><div class="panel third"><div class="counts" data-fig style="--cols:1"><div class="count"><b><span data-count="4.02" data-decimals="2">4.02</span></b><span>Measured convergence order, theory 4</span></div></div></div></div></div><!--/results-->
-                                                                  <p>Ended up with an RK4 integrator whose measured convergence order (4.02) matched theory almost exactly, a clear demonstration of how the damping ratio moves the pitch response between under-damped, critically damped, and overdamped behavior consistent with the analytical overshoot formula, and a direct, quantified comparison showing the PD controller reaching equilibrium faster and with far less overshoot than an open-loop step input.</p>
+                                                                  <p>The RK4 integrator&rsquo;s measured convergence order (4.02) matched theory almost exactly. The damping sweep showed the damping ratio moving the pitch response between under-damped, critically damped, and overdamped behavior, consistent with the analytical overshoot formula, and a direct, quantified comparison showed the PD controller reaching equilibrium faster and with far less overshoot than an open-loop step input.</p>
     </article>
 
     <aside class="sidebar">
@@ -145,9 +126,9 @@
   </div>
 
   <div class="detail-nav">
-    <a href="reaction-wheel-attitude-control-with-star-tracker.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Aerospace Control Systems</a>
-    <a href="../index.html#projects" class="link-arrow">Back to all projects</a>
-    <a href="airfoil-selection-and-3d-wing-design.html" class="link-arrow">Aerodynamics&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <a href="reaction-wheel-attitude-control-with-star-tracker.html" class="link-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>&nbsp;Reaction-wheel attitude control</a>
+    <a href="../index.html#projects" class="link-arrow">All projects</a>
+    <span></span>
   </div>
 </div>
 
@@ -156,7 +137,7 @@
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <h2>Get in touch</h2>
+        <h2>Contact</h2>
         <p>Open to roles in mechanical and aerospace engineering.</p>
       </div>
       <div class="contact-list">
@@ -173,6 +154,6 @@
   </div>
 </footer>
 
-<script src="../script.js?v=13ae29e9"></script>
+<script src="../script.js?v=c8e89c8d"></script>
 </body>
 </html>

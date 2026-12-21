@@ -7,9 +7,9 @@
 // Exhibits stand far apart, one per chapter. Fog in the page's background colour hides whatever is not the
 // subject; between exhibits it closes for a moment, so the camera never swings
 // through geometry.
-import { THREE, makeStage, V } from "./common.js?v=13ae29e9";
-import { buildCar } from "./car.js?v=13ae29e9";
-import { carFlow, road } from "./airflow.js?v=13ae29e9";
+import { THREE, makeStage, V } from "./common.js?v=c8e89c8d";
+import { buildCar } from "./car.js?v=c8e89c8d";
+import { carFlow, road } from "./airflow.js?v=c8e89c8d";
 
 const Q = new URL(import.meta.url).search;            // keep the page's version stamp on lazy imports
 const lerp = (a, b, t) => a + (b - a) * t;

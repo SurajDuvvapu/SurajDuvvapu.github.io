@@ -13,64 +13,47 @@ and link it from the hero actions, the nav and the footer contact list.
 ## Structure
 
 ```
-index.html                 Home page: bio, experience cards, project cards
-styles.css                 Shared design system (colors, type, layout, animation)
-script.js                  Nav scroll/mobile-menu + scroll-reveal behavior
-experience/*.html          6 experience detail pages
-projects/*.html            5 project detail pages
-generate.py                Regenerates all 11 detail pages from one template + data list
-assets/                    Put your photos/renders/screenshots here
+index.html                 Home page: hero, 3D showcase, experience, research, projects, about
+styles.css                 Shared design system (colors, type, layout, spec blocks, stories)
+script.js                  Nav, mobile menu, and in-view triggers for the figures
+experience/*.html          Tesla, Collins, Formula SAE, Baur, Midwest NICE (hand-edited)
+projects/*.html            Six course and independent projects (hand-edited)
+assets/js/                 3D scenes (Three.js), scroll stories and the homepage showcase
+archive/generate.py        Obsolete page generator, kept for history; do not run it
+stamp.py                   Puts one ?v= version on every CSS/JS reference; run after edits
 ```
 
 ## Editing content
 
-Every page currently has **placeholder text** (in italics) marking what to
-replace: bio, dates, locations, "what I did" write-ups, tools, outcomes, and
-links. Two ways to fill these in:
+Every page is plain HTML: edit the files in `experience/` and `projects/`
+directly. Keep the existing structure (`<h2>` sections inside
+`<article class="prose">`, figures as `<figure class="report-figure">`) so
+the styles still apply. After changing CSS or JS, run `python stamp.py` so
+browsers load the new files.
 
-1. **Fastest for now:** open `generate.py`, edit the `EXPERIENCE` and
-   `PROJECTS` lists near the top (one Python dict per entry, no coding
-   knowledge needed beyond editing the quoted text), then run:
-   ```
-   python3 generate.py
-   ```
-   This regenerates all 11 detail pages from the template so every page stays
-   consistent. Also edit the matching card text directly in `index.html`
-   (the home page cards aren't generated from `generate.py`).
+Figures go next to the text they illustrate:
 
-2. **Direct editing:** once content is finalized, you can also hand-edit the
-   HTML files in `experience/` and `projects/` directly, just keep the same
-   structure (`<h2>` section headers, `<p class="prose">` etc.) so the styling
-   still applies.
+```html
+<figure class="report-figure">
+  <div class="figure-media"><div><img src="../assets/your-image.png" alt="Description" loading="lazy" /></div></div>
+  <figcaption>What the figure shows.</figcaption>
+</figure>
+```
 
-Add real photos/renders/diagrams to `assets/` (organize by page in a
-subfolder, e.g. `assets/tesla/`) and swap them in for the placeholder
-`.media-frame` block on each detail page. Two options:
+Each part, project and research record starts with a spec block, a small
+drawing-style title block. Values are data and are set in mono:
 
-- **Single image:** replace the block with an `<img>`:
-  ```html
-  <img src="../assets/your-image.jpg" alt="Description" style="border-radius:24px;margin-bottom:4rem;">
-  ```
-- **Multiple images (gallery):** use the `.media-gallery` pattern (see
-  `experience/tesla.html` for a working example with three photos):
-  ```html
-  <div class="media-gallery reveal">
-    <figure>
-      <div class="media-thumb"><img src="../assets/tesla/photo.jpg" alt="Description" loading="lazy" /></div>
-      <figcaption>Caption text.</figcaption>
-    </figure>
-    <!-- repeat <figure> for each image -->
-  </div>
-  ```
-  If you're using `generate.py`, set a `media=[(src, alt, caption), ...]` list
-  on that entry instead of hand-editing the HTML; the tesla entry shows the
-  format, and regenerating will keep the gallery instead of resetting to the
-  placeholder frame.
+```html
+<dl class="spec" style="--cols:3">
+  <div><dt>Season</dt><dd>2025&ndash;26</dd></div>
+  <div class="w2"><dt>Mounting</dt><dd>Aluminum brackets and steel cables</dd></div>
+</dl>
+```
 
 (use `assets/...` with no `../` on `index.html` itself, since it's one level up from `experience/`/`projects/`).
 
-Update the placeholder email/LinkedIn/GitHub/resume links in the footer
-(appears on every page) and the hero's "Download resume" button.
+The contact links (email, LinkedIn, GitHub) are repeated in the footer of
+every page; change them in each file.
 
 ## Previewing locally
 
