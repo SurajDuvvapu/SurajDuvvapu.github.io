@@ -28,7 +28,6 @@
   --on-accent: #ffffff;
   --steel: #879198;
   --graphite: #1b1f23;
-  --green: #34443e;
 
   --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --sans: "Source Sans 3", -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -40,20 +39,17 @@
   --nav-h: 56px;
 }
 
-/* graphite: every stage a 3D model runs on, and the renders taken from them */
-.story, .j-stage, .card-media.render {
+/* Two environments only. Paper (warm, light) for reading, graphite (cool,
+   dark) for every place a 3D model runs and for the contact footer; Illini
+   orange is the one accent, complementary to graphite and warm against paper.
+   Graphite always runs full width: a dark area never sits as a small box
+   inside a paper section. */
+.story, .j-stage, .footer {
   color-scheme: dark;
   --bg: #1b1f23; --deep: #1b1f23; --card: #252a2f; --raised: #2f353b;
   --text: #ecebe5; --text-2: #b3b8bc; --text-3: #8e969c;
   --line: rgba(236, 235, 229, 0.1); --line-strong: rgba(236, 235, 229, 0.2);
   --accent-ink: #f26a45;
-  color: var(--text);
-}
-/* deep green: the contact footer */
-.footer {
-  color-scheme: dark;
-  --bg: #34443e; --deep: #34443e; --text: #f0f0ea; --text-2: #c9d0ca; --text-3: #a4aea7;
-  --line: rgba(240, 240, 234, 0.14); --line-strong: rgba(240, 240, 234, 0.28); --accent: #ff7a52; --accent-ink: #ff8a66;
   color: var(--text);
 }
 
@@ -816,8 +812,9 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .detail-org .logo-plate.logo-tesla { width: 36px; padding: 0; }
 .detail-org .logo-plate.logo-tesla img { height: 24px; }
 
-/* ---------- card visuals rendered from the procedural models ---------- */
-.card-media.render { padding: 40px 40px 56px; }
+/* ---------- card visuals rendered from the procedural models ----------
+   on the paper plate like every other card figure, not as a dark tile */
+.card-media.render { padding: 40px 40px 56px; background: var(--deep); }
 .card-media.render picture { display: contents; }
 .card-media.render img { width: 100%; height: auto; max-height: 340px; object-fit: contain; }
 @media (max-width: 760px) {
@@ -1059,6 +1056,14 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 .journey.is-armed .j-beat { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease), visibility 0s 200ms; }
 .journey.is-armed .j-beat.is-on { opacity: 1; visibility: visible; transition: opacity 320ms var(--ease) 120ms, visibility 0s; }
 .journey.is-armed .j-show .deck-bar { display: flex; gap: 8px; margin-top: 20px; }
+.deck-btn {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: 2px; background: transparent; color: var(--text);
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.deck-btn:hover { background: var(--card); border-color: var(--text-3); }
+.deck-btn .i-pause, .deck-btn.is-playing .i-play { display: none; }
+.deck-btn.is-playing .i-pause { display: block; }
 .journey.is-armed .j-beat p { font-size: 16px; line-height: 25px; margin-top: 12px; }
 .journey.is-armed .j-beat .beat-note { font-size: 12px; line-height: 18px; }
 
@@ -1067,8 +1072,9 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
   .j-stage { order: -1; height: var(--jh); }
   .j-hero { margin-top: calc(var(--jh) * -1); min-height: var(--jh); display: flex; align-items: center; }
   .j-hero > .wrap { width: 100%; }
-  .j-stage { clip-path: inset(calc(var(--k) * 24px) calc(var(--k) * var(--pad)) calc(var(--k) * 32px) calc(var(--k) * (var(--copy-l) + min(480px, 38vw) + 56px))); background: var(--graphite); }
-  .journey:not(.is-live) .story-poster { position: absolute; top: 24px; bottom: 32px; right: var(--pad); left: calc(var(--copy-l) + min(480px, 38vw) + 56px); width: auto; height: auto; }
+  /* the panel runs to the window's right and bottom edges: the start of the dark section, not a box */
+  .j-stage { clip-path: inset(0 0 0 calc(var(--k) * (var(--copy-l) + min(480px, 38vw) + 56px))); background: var(--graphite); }
+  .journey:not(.is-live) .story-poster { position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--copy-l) + min(480px, 38vw) + 56px); width: auto; height: auto; }
 
   .journey.is-armed .j-stage { position: sticky; top: var(--nav-h); }
   .journey.is-armed .j-hero .hero-copy { opacity: var(--hx); }
@@ -1085,8 +1091,8 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
   .journey.is-armed .j-step .j-copy { opacity: 0.32; transition: opacity 320ms var(--ease); }
   .journey.is-armed .j-step.is-active .j-copy { opacity: 1; }
   .journey.is-live .j-axis { left: calc(var(--copy-l) + var(--copy-w) + 72px); right: calc(var(--pad) + 8px); bottom: 28px; }
-  .journey.is-live .j-note { top: calc(20px + var(--k) * 24px); right: calc(68px + var(--k) * var(--pad)); line-height: 40px; }
-  .journey.is-armed .j-stage .deck-play { top: calc(16px + var(--k) * 24px); right: calc(16px + var(--k) * var(--pad)); }
+  .journey.is-live .j-note { top: 20px; right: calc(68px + var(--pad)); line-height: 40px; }
+  .journey.is-armed .j-stage .deck-play { top: 20px; right: var(--pad); }
 }
 
 @media (max-width: 999px) {

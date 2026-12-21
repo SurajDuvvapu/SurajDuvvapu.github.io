@@ -15,7 +15,7 @@
 // vertical), so every station it serves sits on the line z = 0. Pick and place
 // heights come from the products' own rest poses, and a carried product keeps
 // the offset from its gripper that it had at the moment of the grasp.
-import { THREE, COLORS, host, part, V } from "./common.js?v=d45d1776";
+import { THREE, COLORS, host, part, V } from "./common.js?v=01d2e457";
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -265,6 +265,40 @@ export async function create(canvas, opts) {
     }
   }
 
+  // ---------- endless loop (homepage) ----------
+  // One full cycle, repeated without a jump. The window starts and ends at the
+  // same point of a cycle (gantry at rest over the first part, arm at home), so
+  // the gantry, drawer, door and arm meet themselves exactly. The tray and parts
+  // of the cycle before then leave the bin and the next station and come back,
+  // faded, as the tray waiting on the infeed: the same picture as the start.
+  const LW = PLAN.cyc[0].unpack + 1.0, LT = PLAN.cyc[1].t0 - PLAN.cyc[0].t0;
+  const fadeMats = new Map();
+  const fade = (obj, v) => obj.traverse((o) => {
+    if (!o.material) { o.visible = v > 0.01; return; }
+    let m = fadeMats.get(o);
+    if (!m) { m = { own: o.material.clone(), base: o.material }; fadeMats.set(o, m); }
+    const use = v < 0.999;
+    if (use) { m.own.color.copy(m.base.color); if (m.own.emissive) m.own.emissive.copy(m.base.emissive); m.own.opacity = (m.base.opacity ?? 1) * v; m.own.transparent = true; m.own.depthWrite = false; }
+    o.material = use ? m.own : m.base;
+    o.visible = v > 0.01;
+  });
+  function loopAt(u) {
+    const e = ((u % LT) + LT) % LT, t = LW + e;
+    fade(trayObj[0], 1); partObj[0].forEach((m) => fade(m, 1));      // update() writes the shared materials
+    update(t);
+    let v = 1;
+    if (t >= LT) {                                       // cycle 0's products are now the previous ones
+      const out = ramp(e, LT - 1.5, LT - 0.9), back = ramp(e, LT - 0.7, LT - 0.1);
+      v = out < 1 ? 1 - out : back;
+      if (out >= 1) {
+        const x = XA - INDEX;
+        trayObj[0].position.set(x, BELT, 0); trayObj[0].rotation.x = 0;
+        partObj[0].forEach((m, i) => { m.position.set(x + slot(i), BELT + TRAY.base + PART.h / 2, 0); m.material.color.copy(cold); });
+      }
+    }
+    fade(trayObj[0], v); partObj[0].forEach((m) => fade(m, v));
+  }
+
   // scroll beat (0 to 8) to clock: each step of the story covers its own part of the cycle
   const [c0, c1] = PLAN.cyc;
   const MAP = [[0, 0.2], [0.5, 1.2], [1.5, c0.unpack], [2.5, c0.bake - 0.4], [3.5, c0.bake + 4.5], [4.5, c0.out + 0.9], [5.5, c0.out + 6.2], [6.6, c1.bake], [8, PLAN.end]];
@@ -290,14 +324,16 @@ export async function create(canvas, opts) {
   };
 
   return {
-    states, duration: PLAN.end, firstCycle: c0.out + 6.2, plan: PLAN,
+    states, duration: PLAN.end, firstCycle: c0.out + 6.2, plan: PLAN, loopLength: LT, loopAt,
+    // the cycle at half way through its fade, so its see-through materials can be compiled ahead
+    warmFade: () => loopAt(LT - 1.2),
     // t overrides the clock (the showcase runs on elapsed time instead of scroll)
-    apply(s, progress, t) {
+    apply(s, progress, t, looped) {
       h.look(s);
       const hs = { table: 0, frame: s.frame, gantry: Math.max(s.gantry, s.mass), conveyor: s.conveyor, trays: s.trays, robot: Math.max(s.robot, s.mass * 0.8), eoat: Math.max(s.eoat, s.mass), oven: s.oven };
       const maxH = Math.max(...Object.values(hs));
       for (const k in parts) parts[k].set(hs[k], Math.max(0, (maxH - hs[k]) * 0.7, s.dim), 1);
-      update(t === undefined ? clock(progress) : t);
+      if (looped) loopAt(t); else update(t === undefined ? clock(progress) : t);
     },
     inspect: () => ({ THREE, scene: h.st.scene, root, parts, PLAN, RT, trayObj, partObj, fingers, zs, car, tool, toolTcp, ped, drawer, door, pusher, update, clock, time: () => now }),
     project: (n) => (anchors[n] ? h.project(anchors[n]()) : null),

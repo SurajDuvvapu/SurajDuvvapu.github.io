@@ -9,9 +9,16 @@
 // Every material is compiled before the first frame. Drawing a model for the
 // first time used to compile its shaders mid-transition, which froze the old
 // showcase for 70-300 ms on the way into Tesla and into Collins.
-import { THREE, makeStage, V } from "./common.js?v=d45d1776";
-import { buildCar } from "./car.js?v=d45d1776";
-import { carFlow, road } from "./airflow.js?v=d45d1776";
+//
+// Motion has two layers that always run together. Ambient: the car rolls with
+// conceptual airflow, the cell repeats its whole cycle, the crimping tool
+// drives its actuator to the tip and back every few seconds. Detailed: a state
+// can weight in a model's fuller sequence (act), the car's see-through pass
+// (xr) or stronger airflow (air); since states blend, so do the two layers, and
+// nothing stops or restarts when a chapter starts or ends.
+import { THREE, makeStage, V } from "./common.js?v=01d2e457";
+import { buildCar } from "./car.js?v=01d2e457";
+import { carFlow, road } from "./airflow.js?v=01d2e457";
 
 const Q = new URL(import.meta.url).search;            // keep the page's version stamp on the other scene modules
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -31,7 +38,9 @@ const view = (r, d, y, dist, h) => { const t = at(r, d, y); return { tgt: t, cam
 
 // frame: [centre x, centre y, width, height] of the part of the canvas the shot is
 // composed for, as fractions; wide: the width/height that shot needs
-const base = { fov: 30, wide: 2, depth: 6, frame: [0.5, 0.5, 1, 1], drive: 0, apart: 0, sway: 0, loop: 0, run: [0, 0] };
+// drive: rolling speed (1 = full); air, road: airflow and road strength; xr: the car's see-through pass;
+// act: weight of the detailed sequence for [cell, tool]
+const base = { fov: 30, wide: 2, depth: 6, frame: [0.5, 0.5, 1, 1], drive: 1, air: 0.8, road: 0.45, xr: 0, apart: 0, sway: 0.1, act: [0, 0] };
 const S = (o) => ({ ...base, ...o });
 
 // Moving between two states. Models that would meet halfway at a similar depth
@@ -61,34 +70,34 @@ export function blend(a, b, t, lerpState) {
 export function layouts(mobile) {
   // desktop: the hero shot sits in the panel right of the intro text, the timeline
   // and the showcase in the space right of their text column
-  const H = mobile ? [0.5, 0.5, 1, 1] : [0.725, 0.5, 0.5, 0.93];
+  const H = mobile ? [0.5, 0.5, 1, 1] : [0.74, 0.5, 0.52, 1];
   const T = mobile ? [0.5, 0.6, 1, 0.75] : [0.71, 0.43, 0.56, 0.8];
   const C = mobile ? [0.5, 0.5, 1, 1] : [0.71, 0.5, 0.56, 0.86];
   const L = {
     // all three together, the car in front
-    hero: S({ ...view(0.15, 0.6, 0.2, 6.2, 2.4), wide: 1.42, depth: 10, frame: H, sway: 0.25,
+    hero: S({ ...view(0.15, 0.6, 0.2, 6.2, 2.4), wide: 1.42, depth: 10, frame: H,
       car: M(-0.4, -0.4), cell: M(1.2, 3.4, 0.92), tool: M(0.95, -2.3, 0.92, 0.25) }),
     intro: S({ ...view(0.25, 0.6, 0.42, 6.0, 1.8), wide: 1.5, depth: 9, frame: T, sway: 0.2,
       car: M(-1.0, 0.1), cell: M(1.5, 1.6, 0.95), tool: M(1.55, -1.2, 0.95, 0.25) }),
     // one at a time: the subject steps forward, the other two step back, up and dim.
     // A model leaving the front goes to the side opposite the one the next subject
     // comes from, so no two models ever travel the same line.
-    fsae: S({ ...view(0.05, 0.8, 0.4, 5.6, 2.0), wide: 1.55, depth: 7, frame: T, apart: 1, sway: 0.25,
+    fsae: S({ ...view(0.05, 0.8, 0.4, 5.6, 2.0), wide: 1.55, depth: 7, frame: T, apart: 1, air: 0.25,
       car: M(-0.15, -0.3), cell: M(2.2, 4.6, 0.75, 0, 0.55), tool: M(2.5, 2.0, 0.8, 0.25, 0.55) }),
-    collins: S({ ...view(0.12, 0.8, 0.34, 4.1, 1.7), wide: 1.5, depth: 7, frame: T, run: [0, 1],
+    collins: S({ ...view(0.12, 0.8, 0.34, 4.1, 1.7), wide: 1.5, depth: 7, frame: T, act: [0, 1],
       car: M(-1.6, 4.8, 0.85, 0, 0.55), cell: M(1.7, 7.0, 0.75, 0, 0.55), tool: M(0.15, 0.3, 1.6, 0.2, 0, 0.12) }),
-    tesla: S({ ...view(0.2, 0.8, 0.6, 5.2, 1.8), wide: 1.55, depth: 7, frame: T, run: [1, 0],
+    tesla: S({ ...view(0.2, 0.8, 0.6, 5.2, 1.8), wide: 1.55, depth: 7, frame: T, act: [1, 0],
       car: M(-1.0, 7.6, 0.85, 0, 0.55), cell: M(0.25, -0.2, 1.1), tool: M(-2.0, 3.9, 0.8, 0.25, 0.55) }),
     // showcase chapters: the other two walk back into the fog
-    ov: S({ ...view(0.2, 0.5, 0.42, 6.0, 1.8), wide: 1.45, depth: 9, frame: C, sway: 0.25,
+    ov: S({ ...view(0.2, 0.5, 0.42, 6.0, 1.8), wide: 1.45, depth: 9, frame: C,
       car: M(-0.75, -0.2), cell: M(1.35, 2.0, 0.92), tool: M(1.45, -1.3, 0.92, 0.25) }),
-    drive: S({ ...view(-0.35, 0.1, 0.36, 3.9, 1.0), wide: 1.9, depth: 4.5, frame: C, drive: 1,
+    drive: S({ ...view(-0.35, 0.1, 0.36, 3.9, 1.0), wide: 1.9, depth: 4.5, frame: C, air: 0.85, road: 1, xr: 1,
       car: M(0, 0), cell: M(2.4, 10, 0.9, 0, 0.6), tool: M(-2.0, 10, 0.9, 0.25, 0.6) }),
-    apart: S({ ...view(-0.4, 0.05, 0.24, 4.5, 1.3), wide: 1.6, depth: 4.5, frame: C, apart: 1, sway: 0.25,
+    apart: S({ ...view(-0.4, 0.05, 0.24, 4.5, 1.3), wide: 1.6, depth: 4.5, frame: C, apart: 1, air: 0.3,
       car: M(0, 0), cell: M(2.4, 10, 0.9, 0, 0.6), tool: M(-2.0, 10, 0.9, 0.25, 0.6) }),
-    cell: S({ ...view(0.15, 0.1, 0.6, 3.35, 1.1), wide: 1.95, depth: 4, frame: C, run: [1, 0], loop: 1,
+    cell: S({ ...view(0.15, 0.1, 0.6, 3.35, 1.1), wide: 1.95, depth: 4, frame: C, act: [1, 0],
       car: M(-2.0, 10, 1, 0, 0.6), cell: M(0, 0), tool: M(2.2, 10, 0.9, 0.25, 0.6) }),
-    tool: S({ ...view(0.02, 0.05, 0.2, 1.95, 0.6), wide: 1.6, depth: 2.4, frame: C, run: [0, 1],
+    tool: S({ ...view(0.02, 0.05, 0.2, 1.95, 0.6), wide: 1.6, depth: 2.4, frame: C, act: [0, 1],
       car: M(-2.0, 8, 1, 0, 0.6), cell: M(2.0, 8.5, 0.9, 0, 0.6), tool: M(0, 0, 1, 0.2) }),
   };
   // a phone stage is nearly square and short: every shot steps back a little
@@ -123,17 +132,22 @@ export async function create(canvas, { mobile }) {
   const FOCUS = ["nose", "bolts", "cover", "inlet", "venturi", "diffuser", "strakes"];
 
   // fixed starting poses, so the first view is the same on every visit
-  const clock = { car: 0, cell: 11.3, tool: 7.05 };
-  const cellEnd = () => cell.firstCycle + 2.5;
+  const clock = { car: 0, cell: 0, tool: 0, toolA: 0 };
 
-  // crimping tool loop: lower the actuator onto the rail, drive it to the tip, hold, return
-  const LOOP = 13;
-  function poseTool(t, dim) {
-    const u = t % LOOP, s = { ...tool.states.tool, dim };
-    s.lift = 1 - ramp(u, 0.2, 1.8) + ramp(u, 11.6, LOOP);
-    s.stroke = ramp(u, 2.2, 6.2) - ramp(u, 8.2, 11.2);
-    s.mark = ramp(u, 6.1, 6.3) * (1 - ramp(u, 11.8, 12.8)); s.ring = ramp(u, 5.8, 6.3) * (1 - ramp(u, 8, 8.6));
-    s.screw = 0.7 * (ramp(u, 2, 2.6) - ramp(u, 6, 6.6)); s.tip = 0.7 * (ramp(u, 5.6, 6.3) - ramp(u, 7.8, 8.6));
+  // Crimping tool. Ambient, 6.2 s: turning the screw drives the carriage and the
+  // actuator along the rail into the punch tip, a short hold, back, a pause.
+  // Detailed, 13 s: the actuator is lowered onto the rail first, and the screw and
+  // the tip are picked out as each does its work. The screw's turn is tied to the
+  // stroke inside crimp.js, so both always move together.
+  const TA = 6.2, TD = 13;
+  const toolAmbient = (t) => { const u = t % TA; return { lift: 0, stroke: ramp(u, 0.4, 2.6) - ramp(u, 3.4, 5.4), mark: ramp(u, 2.5, 2.7) * (1 - ramp(u, 4.6, 5.4)), ring: ramp(u, 2.3, 2.7) * (1 - ramp(u, 3.4, 3.9)), screw: 0, tip: 0 }; };
+  const toolDetail = (t) => { const u = t % TD; return {
+    lift: 1 - ramp(u, 0.2, 1.8) + ramp(u, 11.6, TD), stroke: ramp(u, 2.2, 6.2) - ramp(u, 8.2, 11.2),
+    mark: ramp(u, 6.1, 6.3) * (1 - ramp(u, 11.8, 12.8)), ring: ramp(u, 5.8, 6.3) * (1 - ramp(u, 8, 8.6)),
+    screw: 0.7 * (ramp(u, 2, 2.6) - ramp(u, 6, 6.6)), tip: 0.7 * (ramp(u, 5.6, 6.3) - ramp(u, 7.8, 8.6)) }; };
+  function poseTool(w, dim) {
+    const a = toolAmbient(clock.tool), d = toolDetail(clock.toolA), s = { ...tool.states.tool, dim };
+    for (const k in a) s[k] = lerp(a[k], d[k], w);
     tool.apply(s, 1);
   }
 
@@ -162,32 +176,34 @@ export async function create(canvas, { mobile }) {
     // dt: seconds of motion to add (0 when paused)
     advance(dt, s) {
       clock.car += dt;
-      dist += dt * SPEED * s.drive; pass = s.drive > 0.99 ? pass + dt : 0;
-      clock.cell += dt * 2.4 * s.run[0];
-      // in the showcase the cell loops, through a short dip to dark; elsewhere it holds its last pose
-      if (s.loop > 0.5) { if (clock.cell > cellEnd()) clock.cell = 0; } else clock.cell = Math.min(clock.cell, cellEnd() - 0.8);
-      clock.tool += dt * 1.5 * s.run[1];
+      dist += dt * SPEED * s.drive; pass = s.xr > 0.99 ? pass + dt : 0;
+      // the cell's cycle never stops; it slows a little when it is the subject, to be followed
+      clock.cell += dt * lerp(2.4, 1.6, s.act[0]);
+      clock.tool += dt;
+      // the detailed sequence starts from its beginning each time it is weighted in
+      clock.toolA = s.act[1] < 0.01 ? 0 : clock.toolA + dt * 1.5;
     },
     apply(s) {
       for (const n in groups) { const m = s[n]; groups[n].position.set(m[0], m[1], m[2]); groups[n].scale.setScalar(m[3]); }
       pivot.rotation.y = s.car[4] + s.sway * 0.42 * Math.sin(clock.car * 0.28);
       groups.cell.rotation.y = s.cell[4]; groups.tool.rotation.y = s.tool[4];
-      const a = ez(clamp(s.apart)), drive = ez(clamp(s.drive)), cd = s.car[5];
+      const a = ez(clamp(s.apart)), cd = s.car[5];
+      look(s);
+      // a model fully inside the fog is neither drawn nor posed
+      const f = st.scene.fog, d = st.camera.position.distanceTo(st.target);
+      f.near = d + s.depth * 0.45; f.far = d + s.depth * 1.6;
+      const seen = {};
+      for (const n in groups) { seen[n] = st.camera.position.distanceTo(groups[n].position) - 2.2 * s[n][3] < f.far; groups[n].visible = seen[n]; }
       car.separate(a);
-      let dip = 0;
-      if (s.loop > 0.5) dip = Math.max(ramp(clock.cell, cellEnd() - 0.8, cellEnd()), 1 - ramp(clock.cell, 0, 0.8));
-      xray = xrayAt(pass % PASS) * drive;
+      xray = xrayAt(pass % PASS) * ez(clamp(s.xr));
       for (const n in P) {
         const o = SHELL.includes(n) ? 1 - 0.86 * xray : 1;
         P[n].set(FOCUS.includes(n) ? 0.45 * a * (1 - cd) : 0, Math.max(cd * 0.8, FOCUS.includes(n) ? 0 : 0.75 * a), o, 1 - 0.35 * (1 - o));
       }
       car.roll(dist);
-      air.set(dist, 0.8 * drive * (1 - dip), xray); ground.set(dist, drive * drive * (1 - dip));
-      cell.apply({ ...cell.states.intro, dim: s.cell[5] * 0.8 }, 0, clock.cell);
-      poseTool(clock.tool, s.tool[5] * 0.8);
-      look(s);
-      const d = st.camera.position.distanceTo(st.target), f = st.scene.fog;
-      f.near = lerp(d + s.depth * 0.45, 0, dip); f.far = lerp(d + s.depth * 1.6, 0.01, dip);
+      air.set(dist, seen.car ? s.air * (1 - cd) : 0, xray); ground.set(dist, seen.car ? s.road * (1 - cd) : 0);
+      if (seen.cell) cell.apply({ ...cell.states.intro, dim: s.cell[5] * 0.8 }, 0, clock.cell, true);
+      if (seen.tool) poseTool(clamp(s.act[1]), s.tool[5] * 0.8);
     },
     project(name) {
       if (anchors[name]) { const r = anchors[name](); if (!r) return null; const [o, v] = r; o.updateWorldMatrix(true, false); return st.project(o.localToWorld(v)); }
@@ -205,6 +221,7 @@ export async function create(canvas, { mobile }) {
   // too, since a transparent material is a different shader.
   api.apply(api.layouts.hero);
   st.resize(64, 64, mobile);
+  cell.warmFade();
   const hidden = [];
   st.scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } });
   try {
