@@ -85,12 +85,12 @@ export async function create(canvas, { mobile, zoom = 1 }) {
   for (const x of [-0.05, 0.05]) for (const z of [-0.03, 0.03]) addE(tool, new THREE.CylinderGeometry(0.012, 0.016, 0.03, 12).translate(x, 0.115, z));
 
   const base = { cam: [-1.7, 1.55, 2.3], tgt: [0.15, 0.62, 0], fov: 30, frame: 0, gantry: 0, conveyor: 0, trays: 0, robot: 0, eoat: 0, dim: 0, speed: 1, mass: 0 };
-  const S = (o, k = 1.12) => { const r = Object.assign({}, base, o); r.cam = r.cam.map((c, i) => r.tgt[i] + (c - r.tgt[i]) * k); return r; };
+  const S = (o, k = 1.2) => { const r = Object.assign({}, base, o); r.cam = r.cam.map((c, i) => r.tgt[i] + (c - r.tgt[i]) * k); return r; };
   const states = {
     intro: S({}),
-    gantry: S({ cam: [-0.9, 1.75, 1.45], tgt: [0, 0.95, 0], gantry: 1 }, 1.35),
-    eoat: S({ cam: [0.35, 1.15, 1.35], tgt: [0.85, 0.85, -0.1], robot: 0.5, eoat: 1 }, 1.4),
-    conveyor: S({ cam: [-1.6, 0.95, 1.5], tgt: [0.1, 0.55, 0.1], conveyor: 1, trays: 0.5 }, 1.3),
+    gantry: S({ cam: [-0.9, 1.75, 1.45], tgt: [0, 0.85, 0], gantry: 1 }, 1.7),
+    eoat: S({ cam: [0.35, 1.15, 1.35], tgt: [0.75, 0.8, -0.1], robot: 0.5, eoat: 1 }, 1.8),
+    conveyor: S({ cam: [-1.6, 0.95, 1.5], tgt: [0.1, 0.6, 0.1], conveyor: 1, trays: 0.5 }, 1.65),
     validate: S({ cam: [-1.1, 1.45, 1.7], tgt: [0.3, 0.85, 0], mass: 1, dim: 0.35 }),
     timing: S({ cam: [-1.75, 1.3, 2.0], tgt: [0.15, 0.7, 0], speed: 1 }),
     result: S({ cam: [-1.7, 1.55, 2.3], tgt: [0.15, 0.62, 0] }, 1.08),

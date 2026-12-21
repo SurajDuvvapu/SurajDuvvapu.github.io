@@ -110,8 +110,8 @@ export async function create(canvas, { mobile }) {
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       if (isMobile) box = { x: 20, y: 64, w: w - 40, h: h - 112 };
       else {
-        const left = Math.max(32, (w - 1200) / 2 + 32) + 440;       // clear of the copy column
-        box = { x: left, y: h * 0.16, w: w - left - Math.max(32, (w - 1200) / 2 + 32), h: h * 0.66 };
+        const right = Math.max(32, (window.innerWidth - 1200) / 2 + 32);   // line up with the page margin
+        box = { x: 104, y: h * 0.16, w: Math.max(100, w - right - 104), h: h * 0.66 };   // clear of the canvas edge fade
       }
     },
     render() {},

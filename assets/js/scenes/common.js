@@ -37,13 +37,13 @@ export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1 } = {}) {
       stage.w = w; stage.h = h;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      stage.shift = isMobile ? 0 : shift;
+      stage.shift = 0; void shift;   // the stage sits beside the copy, so the subject stays centred
       if (stage.shift) camera.setViewOffset(w, h, -stage.shift * w, 0, w, h); else camera.clearViewOffset();
       camera.updateProjectionMatrix();
     },
     look(pos, tgt, fovv) {
       // on tall, narrow stages pull back so the subject still fits across
-      const k = zoom * (camera.aspect < 1.2 ? Math.min(1.5, Math.pow(1.2 / camera.aspect, 0.8)) : 1);
+      const k = zoom * (camera.aspect < 1.5 ? Math.min(1.6, Math.pow(1.5 / camera.aspect, 0.8)) : 1);
       camera.position.set(tgt[0] + (pos[0] - tgt[0]) * k, tgt[1] + (pos[1] - tgt[1]) * k, tgt[2] + (pos[2] - tgt[2]) * k);
       stage.target.set(tgt[0], tgt[1], tgt[2]);
       camera.lookAt(stage.target);

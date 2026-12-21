@@ -19,7 +19,7 @@
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // bumped by the page generator so browsers fetch updated scene modules
-const VERSION = "fa61ba68";
+const VERSION = "d9ebde09";
 
 function webglOK() {
   try {
@@ -111,12 +111,13 @@ class Story {
   progress() {
     // test hook: lets automated screenshots pin a story's progress without scrolling
     if (typeof window.__storyForce === "number") return window.__storyForce;
-    return clamp(-this.el.getBoundingClientRect().top / this.span());
+    // hold the first and last beats a little longer at either end of the section
+    return clamp((-this.el.getBoundingClientRect().top / this.span() - 0.03) / 0.87);
   }
 
   goTo(i) {
     const n = this.beats.length;
-    const top = this.el.getBoundingClientRect().top + window.scrollY + this.span() * (i / (n - 1));
+    const top = this.el.getBoundingClientRect().top + window.scrollY + this.span() * (0.03 + 0.87 * (i / (n - 1)));
     window.scrollTo({ top: top + 2, behavior: "smooth" });
   }
 
