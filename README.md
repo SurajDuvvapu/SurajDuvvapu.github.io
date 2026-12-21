@@ -1,9 +1,13 @@
 # Engineering Portfolio, Suraj Duvvapu
 
-A static, no-build-step portfolio site (plain HTML/CSS/JS), dark only, laid out
-like an Apple product page: cut-out CAD models on a warm near-black, a scroll
-scene in the hero, and animated figure graphics built from each project's real
-results (assets/cutouts holds the background-free renders).
+A static, no-build-step portfolio site (plain HTML/CSS/JS), dark only. The
+homepage leads with professional experience (Tesla, Collins Aerospace), then
+Formula SAE, research, projects grouped by discipline, and About. Figure
+graphics are built from each project's real results; assets/cutouts holds the
+background-free renders.
+
+There is no resume on the site yet. To add one, save it as `assets/resume.pdf`
+and link it from the hero actions, the nav and the footer contact list.
 
 ## Structure
 

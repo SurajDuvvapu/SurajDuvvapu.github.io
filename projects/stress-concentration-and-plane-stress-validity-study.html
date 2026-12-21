@@ -7,21 +7,32 @@
 <meta name="theme-color" content="#161513" />
 <title>Stress Concentration and Plane-Stress Validity Study, Finite Element Analysis | Suraj Duvvapu</title>
 <meta name="description" content="Benchmarked FEA stress concentration around a circular hole against classical elasticity theory in Abaqus, then pushed the model through a finite-width parametric study and a 3D extension to find exactly where the plane-stress assumption stops holding." />
+<link rel="canonical" href="https://surajduvvapu.github.io/projects/stress-concentration-and-plane-stress-validity-study.html" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Suraj Duvvapu" />
+<meta property="og:title" content="Stress Concentration and Plane-Stress Validity Study, Finite Element Analysis | Suraj Duvvapu" />
+<meta property="og:description" content="Benchmarked FEA stress concentration around a circular hole against classical elasticity theory in Abaqus, then pushed the model through a finite-width parametric study and a 3D extension to find exactly where the plane-stress assumption stops holding." />
+<meta property="og:url" content="https://surajduvvapu.github.io/projects/stress-concentration-and-plane-stress-validity-study.html" />
+<meta property="og:image" content="https://surajduvvapu.github.io/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" id="nav">
   <div class="wrap">
     <a href="../index.html" class="wordmark">Suraj Duvvapu</a>
-    <ul class="nav-links" id="nav-links"><li><a href="../index.html#about">About</a></li><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#leadership">Leadership</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+    <ul class="nav-links" id="nav-links"><li><a href="../index.html#work">Experience</a></li><li><a href="../index.html#formula-sae">Formula SAE</a></li><li><a href="../index.html#research">Research</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#about">About</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg></button>
   </div>
 </nav>
 
+<main id="main">
 <header class="detail-hero">
   <div class="container">
     <div class="breadcrumb">
@@ -127,7 +138,7 @@
 
       <h2>Outcome</h2>
       <!--results--><div class="results-inline"><div class="results-grid"><div class="panel two-thirds"><div class="fig" data-fig><div class="fig-head"><span class="name">Plane-stress validity</span><span class="mono">by plate thickness, log scale</span></div><svg class="chart" viewBox="0 0 320 160" role="img" aria-label="Plane stress holds at 4 mm, is questionable at 40 mm and invalid at 400 mm"><line class="axis" x1="30" x2="300" y1="110" y2="110"/><rect class="pt k" style="--i:0" x="62.2" y="90.8" width="44" height="19.2" rx="2"/><text class="fade key" x="84.2" y="80.8" text-anchor="middle">t = 4 mm</text><text class="fade" x="84.2" y="132" text-anchor="middle">holds</text><rect class="pt n" style="--i:1" x="152.2" y="68.8" width="44" height="41.2" rx="2"/><text class="fade" x="174.2" y="58.8" text-anchor="middle">t = 40 mm</text><text class="fade" x="174.2" y="132" text-anchor="middle">questionable</text><rect class="pt n" style="--i:2" x="242.2" y="46.8" width="44" height="63.2" rx="2"/><text class="fade" x="264.2" y="36.8" text-anchor="middle">t = 400 mm</text><text class="fade" x="264.2" y="132" text-anchor="middle">invalid</text><line class="axis" x1="30.0" x2="30.0" y1="110" y2="114"/><text x="30.0" y="152" text-anchor="middle">1</text><line class="axis" x1="120.0" x2="120.0" y1="110" y2="114"/><text x="120.0" y="152" text-anchor="middle">10</text><line class="axis" x1="210.0" x2="210.0" y1="110" y2="114"/><text x="210.0" y="152" text-anchor="middle">100</text><line class="axis" x1="300.0" x2="300.0" y1="110" y2="114"/><text x="300.0" y="152" text-anchor="middle">1000</text><text x="300" y="152" text-anchor="end" dx="0" dy="0"></text></svg><p class="note">At t = 400 mm, out-of-plane stress stayed near 1 MPa through most of the interior.</p></div></div><div class="panel third"><div class="counts" data-fig style="--cols:1"><div class="count"><b><span data-count="2" data-decimals="0">2</span><small>%</small></b><span>Finite-width correction against a published curve fit, across four plate widths</span></div></div></div></div></div><!--/results-->
-      <p>Came out of it with a 2D stress-concentration model that matched the infinite-plate theory closely, a finite-width correction that tracked a published curve fit to within 2% across four plate widths, and a concrete, thickness-based answer to when plane stress is (and isn't) a valid assumption: solid at t&nbsp;=&nbsp;4&nbsp;mm, questionable by t&nbsp;=&nbsp;40&nbsp;mm, and clearly invalid by t&nbsp;=&nbsp;400&nbsp;mm, where out-of-plane stress remained near 1&nbsp;MPa through most of the plate's interior.</p>
+                        <p>Came out of it with a 2D stress-concentration model that matched the infinite-plate theory closely, a finite-width correction that tracked a published curve fit to within 2% across four plate widths, and a concrete, thickness-based answer to when plane stress is (and isn't) a valid assumption: solid at t&nbsp;=&nbsp;4&nbsp;mm, questionable by t&nbsp;=&nbsp;40&nbsp;mm, and clearly invalid by t&nbsp;=&nbsp;400&nbsp;mm, where out-of-plane stress remained near 1&nbsp;MPa through most of the plate's interior.</p>
     </article>
 
     <aside class="sidebar">
@@ -150,6 +161,7 @@
   </div>
 </div>
 
+</main>
 <footer class="footer" id="contact">
   <div class="wrap">
     <div class="footer-top">
@@ -161,6 +173,7 @@
         <a href="mailto:duvvapu2@illinois.edu">Email <span class="mono">duvvapu2@illinois.edu</span></a>
         <a href="https://www.linkedin.com/in/suraj-duvvapu-634833288/" target="_blank" rel="noopener">LinkedIn <span class="mono">suraj-duvvapu</span></a>
         <a href="https://github.com/SurajDuvvapu" target="_blank" rel="noopener">GitHub <span class="mono">SurajDuvvapu</span></a>
+        
       </div>
     </div>
     <div class="footer-bottom">

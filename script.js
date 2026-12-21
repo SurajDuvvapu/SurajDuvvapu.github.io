@@ -1,10 +1,9 @@
 // ============================================================
 // Motion for the portfolio. Everything here answers the scroll:
-//  - the hero scene steps the model from full car to undertray
-//    to the five-piece split, and zooms it slightly as you go
 //  - figure graphics draw in once, when they reach the viewport
 //  - numbers count up to their real value
 //  - models on detail pages ease from 90% to full size
+//  - multi-image figures pin and step through their frames
 // Reduced motion: every element is shown in its final state.
 // ============================================================
 (function () {
@@ -85,22 +84,6 @@
 
   if (reduce) return;
 
-  // ---------- hero scroll scene ----------
-  var scene = document.querySelector(".scene");
-  var frames = scene ? scene.querySelectorAll(".hero-frame") : [];
-  var steps = scene ? scene.querySelectorAll(".hero-step") : [];
-  var readout = scene ? scene.querySelector(".hero-readout") : null;
-  var copy = scene ? scene.querySelector(".hero-copy") : null;
-  var current = -1;
-
-  function setFrame(i) {
-    if (i === current) return;
-    current = i;
-    frames.forEach(function (f, n) { f.classList.toggle("is-on", n === i); });
-    steps.forEach(function (s, n) { s.classList.toggle("is-on", n === i); });
-    if (readout && frames[i]) readout.textContent = frames[i].getAttribute("data-readout") || "";
-  }
-
   // ---------- zoom models on detail pages ----------
   var zooms = document.querySelectorAll(".zoom-on-scroll");
 
@@ -137,17 +120,6 @@
   function update() {
     ticking = false;
     var vh = window.innerHeight;
-    if (scene && frames.length && getComputedStyle(scene).height !== "auto" && window.innerWidth > 760) {
-      var r = scene.getBoundingClientRect();
-      var span = Math.max(1, r.height - vh);
-      var p = Math.min(1, Math.max(0, -r.top / span));
-      setFrame(Math.min(frames.length - 1, Math.floor(p * frames.length * 0.999)));
-      scene.style.setProperty("--zoom", (1 + p * 0.08).toFixed(4));
-      if (copy) {
-        copy.style.opacity = String(Math.max(0.35, 1 - p * 1.6));
-        copy.style.transform = "translateY(" + (-p * 24).toFixed(1) + "px)";
-      }
-    }
     scrollies.forEach(function (sc) { updateScrolly(sc, vh); });
     zooms.forEach(function (el) {
       var b = el.getBoundingClientRect();
@@ -158,8 +130,7 @@
   function onScroll() {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }
-  if (scene || zooms.length || scrollies.length) {
-    if (frames.length) setFrame(0);
+  if (zooms.length || scrollies.length) {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
