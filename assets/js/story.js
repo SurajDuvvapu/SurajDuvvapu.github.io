@@ -19,7 +19,7 @@
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // bumped by the page generator so browsers fetch updated scene modules
-const VERSION = "d9ebde09";
+const VERSION = "946c5366";
 
 function webglOK() {
   try {
