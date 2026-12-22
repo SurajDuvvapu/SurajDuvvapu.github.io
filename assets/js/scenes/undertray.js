@@ -2,9 +2,9 @@
 // (car.js) with a ghosted car for context, plus a conceptual airflow layer.
 // Simplified and illustrative, not the team's CAD; the airflow is drawn by
 // hand and is not CFD output.
-import { THREE, COLORS, host, flowTube, V } from "./common.js?v=76c4d50f";
-import { buildCar } from "./car.js?v=76c4d50f";
-import { tunnelPath, floorPath } from "./airflow.js?v=76c4d50f";
+import { THREE, COLORS, host, flowTube, V } from "./common.js?v=c4123884";
+import { buildCar } from "./car.js?v=c4123884";
+import { tunnelPath, floorPath } from "./airflow.js?v=c4123884";
 
 export async function create(canvas, opts) {
   const h = host(canvas, opts, 30), root = h.root, car = buildCar(root), P = car.parts;

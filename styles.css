@@ -4,30 +4,41 @@
    3D model runs, real figures left in their own colours. Barlow
    Condensed for headings, Source Sans 3 for everything read,
    IBM Plex Mono only for data: dimensions, units, figure values.
-   Illini orange marks the one part or number that matters.
    Signature detail: the spec block, a drawing-style title block at
    the head of each part, project or research record.
    ============================================================ */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --bg: #f2f0e9;             /* paper */
-  --deep: #e8e5dc;           /* plate behind figures */
-  --card: #e8e5dc;
-  --raised: #dcd8cd;
-  --plate: #faf9f5;          /* light plate for white-background plots */
-  --text: #20252a;           /* graphite */
-  --text-2: #4a5157;
-  --text-3: #5a6269;
-  --line: rgba(32, 37, 42, 0.12);
-  --line-strong: rgba(32, 37, 42, 0.26);
-  --accent: #e84a27;         /* Illini orange: marks, bars, large figures */
-  --accent-ink: #b8361a;     /* the same orange where it is small text */
-  --accent-deep: #c63c1d;    /* bars that carry white text */
-  --on-accent: #ffffff;
-  --steel: #879198;
-  --graphite: #1b1f23;
+  /* Aerospace palette: blue-grey family (analogous) with one signal-orange accent.
+     Surfaces step from deep shadow to steel; text is titanium and silver, never white. */
+  --navy: #182632;           /* midnight navy: primary dark background */
+  --blue-graphite: #293B47;  /* deep blue graphite: secondary surface */
+  --aero-steel: #536B78;     /* aerospace steel: strong dividers, inactive marks */
+  --titanium: #C1BDB1;       /* primary text; light plate behind white-background figures */
+  --signal: #D87943;         /* signal orange: the one accent */
+  --silver: #9BA9AE;         /* muted silver: secondary text, annotations */
+  --dark-steel: #35444D;     /* borders, subtle divisions, raised surfaces */
+  --shadow: #111B23;         /* deep shadow: darkest surface, CT and scan plates, footer */
+
+  --bg: var(--navy);
+  --deep: var(--blue-graphite);   /* plate behind figures, spec blocks */
+  --card: var(--blue-graphite);
+  --raised: var(--dark-steel);
+  --plate: var(--titanium);       /* only behind figures that have their own white background */
+  --on-plate: var(--navy);
+  --text: var(--titanium);
+  --text-2: var(--silver);
+  --text-3: var(--silver);
+  --line: var(--dark-steel);
+  --line-strong: var(--aero-steel);
+  --accent: var(--signal);        /* marks, bars, large figures, active states */
+  --accent-ink: #E89A6C;          /* a tint of signal orange for small text on any of the surfaces */
+  --accent-deep: var(--signal);   /* bars that carry text */
+  --on-accent: var(--navy);
+  --steel: var(--aero-steel);
+  --graphite: var(--shadow);
 
   --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --sans: "Source Sans 3", -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -39,19 +50,13 @@
   --nav-h: 56px;
 }
 
-/* Two environments only. Paper (warm, light) for reading, graphite (cool,
-   dark) for every place a 3D model runs and for the contact footer; Illini
-   orange is the one accent, complementary to graphite and warm against paper.
-   Graphite always runs full width: a dark area never sits as a small box
-   inside a paper section. */
-.story, .j-stage, .footer {
-  color-scheme: dark;
-  --bg: #1b1f23; --deep: #1b1f23; --card: #252a2f; --raised: #2f353b;
-  --text: #ecebe5; --text-2: #b3b8bc; --text-3: #8e969c;
-  --line: rgba(236, 235, 229, 0.1); --line-strong: rgba(236, 235, 229, 0.2);
-  --accent-ink: #f26a45;
-  color: var(--text);
-}
+/* Surfaces: midnight navy is the environment (the homepage, the experience
+   pages, every 3D stage, so a model never sits in a box of another colour);
+   the research record and the course projects read on the lighter blue
+   graphite, with navy plates; the footer drops to deep shadow. */
+.story, .j-stage { color: var(--text); }
+.footer { --bg: var(--shadow); --deep: var(--navy); color: var(--text); }
+body.steel { --bg: var(--blue-graphite); --deep: var(--navy); --card: var(--navy); }
 
 /* labels: figure numbers, section numbers, dates, dimensions */
 .label, .section-label, .story-kicker, .group-label, .role-title, .breadcrumb, .detail-meta strong, .fig-head .name, .deck-tab, .media-note, .card-media.parts figcaption, .figure-sublabel, .sidebar h3, .meta-row .mono, .detail-org .section-label {
@@ -112,7 +117,7 @@ sub, sup { font-size: 0.72em; line-height: 0; }
 }
 .btn:active { transform: scale(0.98); }
 .btn-primary { background: var(--text); color: var(--bg); }
-.btn-primary:hover { background: #0e1114; }
+.btn-primary:hover { background: #d6d3c9; }
 .btn-secondary { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .btn-secondary:hover { box-shadow: inset 0 0 0 1px var(--text); }
 
@@ -134,7 +139,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 }
 .dim::before, .dim::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: 0.7; }
 .dim span { font-family: var(--mono); font-size: 12px; line-height: 16px; white-space: nowrap; }
-.dim.key { color: var(--accent); }
+.dim.key { color: var(--accent-ink); }
 
 /* ============================================================
    Hero: who, what kind of engineer, where, and three pieces of
@@ -223,7 +228,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .fig-head .mono { color: var(--text-3); white-space: nowrap; }
 .fig-value { font-size: 44px; line-height: 1; margin-top: 16px; }
 .fig-value small { font-size: 15px; font-weight: 400; color: var(--text-3); letter-spacing: 0; margin-left: 4px; }
-.fig-value .key { color: var(--accent); }
+.fig-value .key { color: var(--accent-ink); }
 
 /* comparison bars: before (neutral) and after (accent), each ends in a dimension tick */
 .cmp { display: flex; flex-direction: column; gap: 10px; }
@@ -237,7 +242,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   transition: transform 1100ms var(--ease);
   display: flex; align-items: center; justify-content: flex-end; padding-right: 10px;
 }
-.cmp-bar span { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--text-2); opacity: 0; transition: opacity 400ms var(--ease) 700ms; white-space: nowrap; }
+.cmp-bar span { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--text); opacity: 0; transition: opacity 400ms var(--ease) 700ms; white-space: nowrap; }
 .cmp-row.after .cmp-bar { background: var(--accent-deep); }
 .cmp-row.after .cmp-bar span { color: var(--on-accent); }
 .is-in .cmp-bar { transform: scaleX(1); }
@@ -304,7 +309,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .chart .pt { opacity: 0; transition: opacity 400ms var(--ease); transition-delay: calc(var(--i, 0) * 200ms + 600ms); }
 .chart .pt.k { fill: var(--accent); }
 .chart .pt.n { fill: var(--text-3); }
-.chart .shape { fill: rgba(232, 74, 39, 0.12); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1600ms var(--ease), fill-opacity 600ms var(--ease) 1200ms; fill-opacity: 0; }
+.chart .shape { fill: rgba(216, 121, 67, 0.14); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1600ms var(--ease), fill-opacity 600ms var(--ease) 1200ms; fill-opacity: 0; }
 .chart .dimln { stroke: var(--text-3); stroke-width: 1; }
 .is-in .chart .draw { stroke-dashoffset: 0; }
 .is-in .chart .draw.dash { opacity: 1; }
@@ -360,7 +365,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 /* gallery and inline figures */
 .media-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 96px 0; }
 .media-gallery figure { margin: 0; display: flex; flex-direction: column; }
-.media-gallery .media-thumb { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: var(--plate); padding: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.media-gallery .media-thumb { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: var(--deep); padding: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
 .media-gallery img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .media-gallery figcaption { font-family: var(--sans); font-size: 14px; line-height: 20px; color: var(--text-2); padding: 10px 0 0; margin-top: 8px; border-top: 1px solid var(--line-strong); }
 .media-frame { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: var(--card); border-radius: 0; color: var(--text-3); margin: 64px 0; padding: 16px; text-align: center; }
@@ -378,7 +383,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .prose figure.report-figure .figure-media { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; background: var(--line-strong); border: 1px solid var(--line-strong); }
 .prose figure.report-figure.figure-pair .figure-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .prose figure.report-figure.figure-triple .figure-media { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.prose figure.report-figure .figure-media > div { display: flex; flex-direction: column; justify-content: space-between; background: var(--plate); padding: 12px; }
+.prose figure.report-figure .figure-media > div { display: flex; flex-direction: column; justify-content: space-between; background: var(--deep); padding: 12px; }
 .prose figure.report-figure img { width: 100%; height: auto; display: block; }
 .prose figure.report-figure .figure-media svg { width: 100%; height: auto; display: block; padding: 16px; }
 .prose figure.report-figure .figure-sublabel { font-size: 13px; line-height: 18px; color: var(--text-3); padding: 8px 0 0; text-align: left; }
@@ -559,7 +564,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .prose figure.report-figure.scrolly { overflow: visible; background: transparent; box-shadow: none; border-radius: 0; }
 .scrolly-track { height: calc(var(--n, 3) * 70vh); position: relative; }
 .scrolly-sticky { position: sticky; top: calc(var(--nav-h) + 32px); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-strong); overflow: hidden; }
-.scrolly-stage { position: relative; background: var(--plate); max-height: 62vh; width: 100%; }
+.scrolly-stage { position: relative; background: var(--deep); max-height: 62vh; width: 100%; }
 .scrolly-frame { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; transform: scale(0.985); transition: opacity 500ms var(--ease), transform 700ms var(--ease); }
 .scrolly-frame.is-on { opacity: 1; transform: none; }
 .scrolly-frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
@@ -583,7 +588,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   .scrolly-track { height: auto; }
   .scrolly-sticky { position: relative; top: 0; }
   .scrolly-stage { aspect-ratio: auto !important; max-height: none; display: flex; flex-direction: column; gap: 1px; background: var(--line); }
-  .scrolly-frame { position: relative; inset: auto; opacity: 1; transform: none; background: var(--plate); }
+  .scrolly-frame { position: relative; inset: auto; opacity: 1; transform: none; background: var(--deep); }
   .scrolly-steps { display: none; }
   .results-inline .results-grid { grid-template-columns: minmax(0, 1fr); }
   .results-inline .panel, .results-inline .panel.wide, .results-inline .panel.two-thirds { grid-column: span 1; }
@@ -594,7 +599,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   .scrolly-track { height: auto; }
   .scrolly-sticky { position: relative; top: 0; }
   .scrolly-stage { aspect-ratio: auto !important; max-height: none; display: flex; flex-direction: column; gap: 1px; background: var(--line); }
-  .scrolly-frame { position: relative; inset: auto; opacity: 1; transform: none; background: var(--plate); }
+  .scrolly-frame { position: relative; inset: auto; opacity: 1; transform: none; background: var(--deep); }
   .scrolly-steps { display: none; }
 }
 
@@ -650,7 +655,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .compare-row span:last-child { color: var(--text); }
 .compare-head span { font-size: 13px !important; line-height: 20px; font-weight: 600; color: var(--text-3) !important; }
 
-.prose-fig { margin: 8px 0 40px; max-width: 42rem; padding: 24px; background: var(--plate); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.prose-fig { margin: 8px 0 40px; max-width: 42rem; padding: 24px; background: var(--deep); box-shadow: inset 0 0 0 1px var(--line-strong); }
 
 @media (max-width: 1040px) {
   .proj-grid.three { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
@@ -694,7 +699,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
    ============================================================ */
 .story { position: relative; padding: 96px 0; background: var(--bg); }
 .story-sticky { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
-.story-stage { position: sticky; top: calc(var(--nav-h) + 24px); order: 2; border-radius: 0; overflow: hidden; background: #15191c; }
+.story-stage { position: sticky; top: calc(var(--nav-h) + 24px); order: 2; border-radius: 0; overflow: hidden; background: var(--bg); }
 .story-poster { display: block; width: 100%; height: auto; }
 .story-canvas, .story-label, .story-nav { display: none; }
 .story-note { margin: 0; padding: 12px 16px 14px; font-size: 12px; line-height: 16px; color: var(--text-3); }
@@ -719,7 +724,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .story.is-live { padding: 0; height: calc(var(--beats) * 72vh + 100vh); }
 .story.is-live .story-sticky {
   position: sticky; top: calc(var(--nav-h) + var(--sub-h, 0px)); height: calc(100vh - var(--nav-h) - var(--sub-h, 0px)); max-width: none; padding: 0;
-  display: block; overflow: hidden; background: var(--deep);
+  display: block; overflow: hidden; background: var(--navy);   /* every 3D stage is midnight navy */
 }
 .story.is-live .story-sticky {
   --copy-l: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
@@ -734,7 +739,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   /* parts that swing past the left edge of the stage fade out instead of being cut off */
   .story.is-live .story-canvas { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 96px); mask-image: linear-gradient(90deg, transparent 0, #000 96px); }
 }
-.story.is-live .story-note { position: absolute; padding: 2px 8px; border-radius: 0; background: rgba(27, 31, 35, 0.8); font-size: 12px; text-align: right; max-width: 80%; right: var(--copy-l); bottom: 24px; }
+.story.is-live .story-note { position: absolute; padding: 2px 8px; border-radius: 0; background: rgba(24, 38, 50, 0.82); font-size: 12px; text-align: right; max-width: 80%; right: var(--copy-l); bottom: 24px; }
 .story.is-live .story-copy {
   position: absolute; top: 50%; transform: translateY(-50%);
   left: var(--copy-l); width: var(--copy-w);
@@ -761,7 +766,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   display: flex; align-items: center; gap: 8px; position: absolute; left: 0; top: 0;
   margin: -10px 0 0 -4px; padding: 2px 10px 2px 4px; border-radius: 0;
   font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); white-space: nowrap;
-  background: rgba(27, 31, 35, 0.82); opacity: 0; transition: opacity 300ms var(--ease); pointer-events: none;
+  background: rgba(24, 38, 50, 0.82); opacity: 0; transition: opacity 300ms var(--ease); pointer-events: none;
 }
 /* callout marker: a small square on the point, like a drawing balloon */
 .story-label i { width: 7px; height: 7px; border-radius: 0; background: var(--accent); flex: none; }
@@ -906,7 +911,7 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
    Signature: the spec block, a drawing title block at the head of
    each part, project and research record. Values are data, so mono.
    ============================================================ */
-.spec { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); margin: 8px 0 40px; max-width: 42rem; border-top: 2px solid var(--text); border-left: 1px solid var(--line-strong); background: var(--plate); }
+.spec { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); margin: 8px 0 40px; max-width: 42rem; border-top: 2px solid var(--text); border-left: 1px solid var(--line-strong); background: var(--deep); }
 .spec > div { min-width: 0; padding: 10px 14px 12px; border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
 .spec .w2 { grid-column: span 2; }
 .spec .w3 { grid-column: 1 / -1; }
@@ -989,12 +994,12 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 .journey.is-live .story-label {
   display: flex; align-items: center; gap: 8px; position: absolute; left: 0; top: 0; z-index: 2;
   margin: -12px 0 0 -8px; padding: 2px 10px 2px 4px; white-space: nowrap;
-  font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); background: rgba(27, 31, 35, 0.82);
+  font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); background: rgba(24, 38, 50, 0.82);
   opacity: 0; pointer-events: none; transition: opacity 240ms var(--ease);
 }
 .journey.is-live .story-label.is-on { opacity: 1; }
 .journey.is-live .j-note { display: block; position: absolute; margin: 0; font-size: 12px; line-height: 16px; color: var(--text-3); z-index: 2; }
-.journey.is-armed .j-stage .deck-play { display: grid; position: absolute; z-index: 3; background: rgba(27, 31, 35, 0.6); }
+.journey.is-armed .j-stage .deck-play { display: grid; position: absolute; z-index: 3; background: rgba(24, 38, 50, 0.6); }
 
 /* time axis: when each role ran, so overlaps read as overlaps */
 .journey.is-live .j-axis { display: block; position: absolute; z-index: 2; opacity: var(--tl); pointer-events: none; font-size: 13px; line-height: 18px; color: var(--text-3); }
@@ -1074,7 +1079,7 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
   .j-stage { order: -1; height: var(--jh); }
   .j-hero { margin-top: calc(var(--jh) * -1); min-height: var(--jh); display: flex; align-items: center; }
   .j-hero > .wrap { width: 100%; }
-  .j-stage { background: var(--graphite); }
+  .j-stage { background: var(--bg); }
   /* the still (no WebGL, reduced motion, loading) fills the same region the models use */
   .journey:not(.is-live) .story-poster { position: absolute; top: 0; left: calc(var(--copy-l) + var(--copy-w) + 48px); width: calc(100% - var(--copy-l) - var(--copy-w) - 48px); height: 100%; object-fit: contain; }
 
@@ -1084,12 +1089,6 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
   .journey.is-armed .j-show h2 { font-size: 32px; }
   .journey.is-armed .j-step > .wrap, .journey.is-armed .j-show > .wrap { width: 100%; }
   .journey.is-armed .j-copy { pointer-events: auto; }
-  /* text beside the stage takes the stage's graphite colours */
-  .journey .j-hero, .journey.is-armed .j-line, .journey.is-armed .j-show {
-    color-scheme: dark; --bg: #1b1f23; --text: #ecebe5; --text-2: #b3b8bc; --text-3: #8e969c; --card: #252a2f;
-    --line: rgba(236, 235, 229, 0.1); --line-strong: rgba(236, 235, 229, 0.2); --accent-ink: #f26a45; color: var(--text);
-  }
-  .journey .j-hero .btn-primary:hover { background: #ffffff; }
   .journey.is-armed .j-step .j-copy { opacity: 0.32; transition: opacity 320ms var(--ease); }
   .journey.is-armed .j-step.is-active .j-copy { opacity: 1; }
   .journey.is-live .j-axis { left: calc(var(--copy-l) + var(--copy-w) + 72px); right: calc(var(--pad) + 8px); bottom: 28px; }
@@ -1100,7 +1099,7 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 @media (max-width: 999px) {
   .journey { --copy-w: 100%; }
   .journey .hero-copy { max-width: 560px; }
-  .j-hero { order: 0; } .j-stage { order: 1; height: clamp(260px, 56vw, 440px); background: var(--graphite); } .j-line { order: 2; } .j-show { order: 3; }
+  .j-hero { order: 0; } .j-stage { order: 1; height: clamp(260px, 56vw, 440px); background: var(--bg); } .j-line { order: 2; } .j-show { order: 3; }
   .journey .j-hero { padding: 40px 0 40px; }
   .j-copy { max-width: 600px; }
 

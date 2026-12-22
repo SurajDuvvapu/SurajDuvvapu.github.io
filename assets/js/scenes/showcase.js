@@ -24,9 +24,9 @@
 // can weight in a model's fuller sequence (act), the car's see-through pass
 // (xr) or stronger airflow (air); since states blend, so do the two layers, and
 // nothing stops or restarts when a chapter starts or ends.
-import { THREE, makeStage, V } from "./common.js?v=76c4d50f";
-import { buildCar } from "./car.js?v=76c4d50f";
-import { carFlow, road } from "./airflow.js?v=76c4d50f";
+import { THREE, makeStage, V } from "./common.js?v=c4123884";
+import { buildCar } from "./car.js?v=c4123884";
+import { carFlow, road } from "./airflow.js?v=c4123884";
 
 const Q = new URL(import.meta.url).search;            // keep the page's version stamp on the other scene modules
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -119,7 +119,7 @@ export async function create(canvas, { mobile }) {
   st.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   // fog is mixed before the output colour conversion, so it is given as a normal
   // (sRGB) colour; fully fogged parts then match the graphite behind the canvas exactly
-  st.scene.fog = new THREE.Fog(new THREE.Color(0x1b1f23), 1, 100);
+  st.scene.fog = new THREE.Fog(new THREE.Color(0x182632), 1, 100);   // midnight navy, the stage colour
 
   const groups = { car: new THREE.Group(), cell: new THREE.Group(), tool: new THREE.Group() };
   Object.values(groups).forEach((g) => st.scene.add(g));
