@@ -6,13 +6,13 @@ export { THREE };
 export const COLORS = {
   // materials as they are on the hardware: carbon composite, machined
   // aluminium, steel; Illini orange marks the part being discussed
-  carbon: new THREE.Color("#34393c"),     // warm carbon, a step above the stage so dark parts keep their edges
+  carbon: new THREE.Color("#262726"),     // dark carbon: a silhouette against the graphite viewer, picked out by the rim
   metal: new THREE.Color("#b7bcbf"),
   steel: new THREE.Color("#80878c"),
   ghost: new THREE.Color("#d4d7d6"),
   accent: new THREE.Color("#a85a37"),     // close to copper #B66A45 after tone mapping
   edge: new THREE.Color("#939ca2"),
-  dim: new THREE.Color("#171c1f"),       // shadow: what a dimmed part fades toward, just under the carbon stage
+  dim: new THREE.Color("#2a2b29"),       // what a dimmed part fades toward, just under the graphite viewer
 };
 
 // A product-photography studio, prefiltered once per renderer, for the models to

@@ -13,7 +13,7 @@
 // Static by default: without WebGL, without JS or with reduced motion the
 // section shows a still of the three models and all its text.
 // ============================================================
-import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=97e6d128";
+import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=ccc024c8";
 
 const MOVE = 0.7;                 // seconds for a chapter change
 const DWELL = [7, 12, 9, 9];      // seconds on each chapter before moving on
@@ -151,11 +151,13 @@ class Journey {
     if (!w || !h) return;
     const rel = (e) => { const r = e.getBoundingClientRect(); return { l: r.left - st.left, r: r.right - st.left, t: r.top - st.top, b: r.bottom - st.top }; };
     const axis = rel(this.el.querySelector(".j-axis")), play = rel(this.btn), note = rel(this.el.querySelector(".j-note"));
+    // the models stay inside the graphite viewer panel, clear of its edges and controls
+    const vw = rel(this.el.querySelector(".j-viewer"));
     if (!this.mobile) {
       const col = rel(this.el.querySelector(".j-copy"));
-      this.zone = { l: (col.r + 48) / w, r: (w - 64) / w, t: (play.b + 12) / h, b: (h - 20) / h, bAxis: (axis.t - 16) / h, tAxis: null };
+      this.zone = { l: Math.max(col.r + 48, vw.l + 24) / w, r: (vw.r - 40) / w, t: Math.max(play.b + 12, vw.t + 20) / h, b: (vw.b - 24) / h, bAxis: (axis.t - 16) / h, tAxis: null };
     } else {
-      this.zone = { l: 12 / w, r: (w - 12) / w, t: 12 / h, b: (Math.min(play.t, note.t) - 8) / h, tAxis: (axis.b + 10) / h, bAxis: null };
+      this.zone = { l: (vw.l + 12) / w, r: (vw.r - 12) / w, t: (vw.t + 12) / h, b: (Math.min(play.t, note.t, vw.b) - 8) / h, tAxis: (axis.b + 10) / h, bAxis: null };
     }
   }
   safeAt(tl) {

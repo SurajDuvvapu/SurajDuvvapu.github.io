@@ -1,7 +1,7 @@
 /* ============================================================
    Suraj Duvvapu, portfolio design system
-   A project archive: neutral paper pages, graphite stages where a
-   3D model runs, real figures left in their own colours. Barlow
+   A project archive on warm ivory paper, with graphite viewers where
+   a 3D model runs and real figures left in their own colours. Barlow
    Condensed for headings, Source Sans 3 for everything read,
    IBM Plex Mono only for data: dimensions, units, figure values.
    Signature detail: the spec block, a drawing-style title block at
@@ -9,48 +9,57 @@
    ============================================================ */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* A2 warm graphite: carbon and graphite surfaces, industrial steel for
-     structure, titanium text, copper as the one accent. Every other colour
-     here is a mix of these six. */
-  --carbon: #202629;         /* primary dark environment */
-  --warm-graphite: #303538;  /* secondary surfaces */
-  --industrial-steel: #657176; /* timeline lines, dividers, secondary controls */
-  --copper: #B66A45;         /* the one accent */
-  --titanium: #C6BBA9;       /* primary text, headings */
-  --shadow: #171C1F;         /* deepest surface: footer, scan plates, model grounding */
+  /* Warm editorial paper for the page, graphite viewers for the models.
+     Page: ivory, off-white and stone surfaces, graphite ink, one copper
+     accent and a little sage for secondary marks. Viewer: graphite and
+     charcoal with warm-neutral text, so a lit model stands out without the
+     page itself going dark. In-between values are stated mixes. */
+  --ivory-bg: #F7F6F2;       /* main background */
+  --off-white: #EFEEE9;      /* secondary background */
+  --stone: #E4E1D9;          /* tertiary surface: footer, tracks */
+  --ink: #292A27;            /* deep graphite: headings, primary text */
+  --warm-gray: #62615B;      /* secondary text */
+  --copper: #B66A45;         /* the one accent: marks, bars, active states */
+  --sage: #829087;           /* secondary marks */
+  --hairline: #DAD7CF;       /* light borders */
 
-  --bg: var(--carbon);
-  --deep: var(--warm-graphite);   /* plate behind figures, spec blocks */
-  --card: var(--warm-graphite);
-  --raised: #3D4448;              /* graphite 75% / steel 25%: tracks, hover */
-  --plate: var(--titanium);       /* only behind brand logos, which need a light ground */
-  --text: var(--titanium);
-  --ivory: #DED7CB;               /* titanium 45% / light 55%: display headings only */
-  --carbon-deep: #1C2225;         /* carbon 60% / shadow 40%: the nav and the top of the stage */
-  --text-2: #AEA89C;              /* titanium 75% / steel 25% */
-  --text-3: #A4A197;              /* titanium 65% / steel 35% */
-  --line: #454D51;                /* graphite 60% / steel 40% */
-  --line-strong: var(--industrial-steel);
-  --accent: var(--copper);        /* marks, bars, active periods, selected parts */
-  --accent-ink: #C09B81;          /* copper 40% / titanium 60%: small copper text on any surface */
-  --accent-fill: #B87451;         /* copper lifted 12% toward titanium: filled buttons and bars that carry text */
-  --accent-deep: var(--accent-fill);
-  --on-accent: var(--shadow);
-  --steel: var(--industrial-steel);
-  --graphite: var(--shadow);
-  /* the light on a 3D stage: carbon lifting halfway to graphite toward the upper right, one tone, no hue */
-  /* the light on a 3D stage, all neutral: darker under the nav, a lifted floor where the
-     models stand, and one soft diagonal of light from the upper right */
-  /* a drafting grid on every 3D stage: 1px titanium lines every 64px, at 2.5% */
+  --viewer: #30312F;         /* model viewer background */
+  --viewer-2: #393A37;       /* viewer secondary surface */
+  --viewer-edge: #50514D;    /* viewer edges and hairlines */
+  --viewer-text: #C5C1B7;    /* text and marks inside a viewer */
+
+  --bg: var(--ivory-bg);
+  --deep: var(--off-white);       /* plate behind figures, spec blocks */
+  --card: var(--off-white);
+  --raised: var(--stone);         /* tracks, hover */
+  --plate: var(--off-white);      /* behind brand logos */
+  --text: var(--ink);
+  --heading: var(--ink);
+  --text-2: #575650;              /* warm gray 85% / ink 15% */
+  --text-3: var(--warm-gray);
+  --line: var(--hairline);
+  --line-strong: #A9A59B;         /* hairline 55% / warm gray 45%: rules that carry structure */
+  --accent: var(--copper);
+  --accent-ink: #8C573C;          /* copper 70% / ink 30%: copper as small text (5.1:1 on off-white) */
+  --accent-fill: var(--ink);      /* the primary button is graphite; copper stays a mark */
+  --accent-deep: var(--accent-ink);
+  --on-accent: var(--ivory-bg);
+  --sage-ink: #636C65;            /* sage 65% / ink 35%: sage as text */
+  --steel: var(--sage);
+  --graphite: var(--viewer);
+
+  /* inside a viewer: a drafting grid (1px warm lines every 64px at 3%), a lifted
+     floor where the models stand and one soft diagonal of light, all neutral */
   --stage-grid:
-    linear-gradient(rgba(198, 187, 169, 0.025) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(90deg, rgba(198, 187, 169, 0.025) 1px, transparent 1px) 0 0 / 64px 64px;
+    linear-gradient(rgba(197, 193, 183, 0.03) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(197, 193, 183, 0.03) 1px, transparent 1px) 0 0 / 64px 64px;
   --stage-light:
-    linear-gradient(118deg, transparent 64%, rgba(198, 187, 169, 0.035) 72%, transparent 80%),
-    radial-gradient(46% 38% at 64% 70%, #272D30 0%, transparent 100%),
-    linear-gradient(180deg, var(--carbon-deep) 0%, var(--carbon) 32%, var(--carbon) 78%, #1C2225 100%);
+    linear-gradient(118deg, transparent 64%, rgba(197, 193, 183, 0.04) 72%, transparent 80%),
+    radial-gradient(50% 42% at 62% 68%, #393A37 0%, transparent 100%),
+    linear-gradient(180deg, #2B2C2A 0%, var(--viewer) 34%, var(--viewer) 80%, #2B2C2A 100%);
+  --viewer-r: 14px;
 
   --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --sans: "Source Sans 3", -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -62,13 +71,18 @@
   --nav-h: 56px;
 }
 
-/* Surfaces: carbon is the environment (the homepage, the experience pages
-   and every 3D stage, so the nav, the hero and the stage are one surface); the
-   research record and the course projects read on warm graphite with carbon
-   plates; the footer drops to shadow. */
-.story, .j-stage { color: var(--text); }
-.footer { --bg: var(--shadow); --deep: var(--carbon); color: var(--text); }
-body.steel { --bg: var(--warm-graphite); --deep: var(--carbon); --card: var(--carbon); }
+/* Surfaces: ivory is the page everywhere; the research record and the course
+   projects sit one step down on off-white with ivory plates; the footer on stone.
+   The one dark thing is a viewer: every 3D stage and model render sits in a
+   graphite panel, and inside it the text roles turn warm-light. */
+.footer { --bg: var(--stone); --deep: var(--off-white); color: var(--text); }
+body.steel { --bg: var(--off-white); --deep: var(--ivory-bg); --card: var(--ivory-bg); --plate: var(--ivory-bg); }
+.j-stage, .story-stage, .card-media.render, .viewer,
+.prose figure.report-figure .figure-media > div.dark, .media-gallery .media-thumb.dark {
+  --text: var(--viewer-text); --heading: var(--viewer-text); --text-2: #A29F97; --text-3: #A29F97;
+  --line: var(--viewer-edge); --line-strong: #6B6C67; --card: var(--viewer-2); --raised: var(--viewer-2);
+  --accent-ink: #BD9178; color: var(--text);
+}
 
 /* labels: figure numbers, section numbers, dates, dimensions */
 .label, .section-label, .story-kicker, .group-label, .role-title, .breadcrumb, .detail-meta strong, .fig-head .name, .deck-tab, .media-note, .card-media.parts figcaption, .figure-sublabel, .sidebar h3, .meta-row .mono, .detail-org .section-label {
@@ -96,7 +110,7 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4, p { margin: 0; }
-h1, h2 { color: var(--ivory); }
+h1, h2 { color: var(--heading); }
 sub, sup { font-size: 0.72em; line-height: 0; }
 .wrap, .container { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 .mono { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: 0.02em; }
@@ -105,18 +119,18 @@ sub, sup { font-size: 0.72em; line-height: 0; }
 /* ---------- navigation ---------- */
 .nav {
   position: sticky; top: 0; z-index: 30;
-  background: var(--carbon-deep);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
   transition: border-color 200ms var(--ease);
 }
 .nav.scrolled { border-bottom-color: var(--line-strong); }
 .nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.wordmark { color: var(--ivory); font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1; letter-spacing: 0.01em; }
+.wordmark { color: var(--heading); font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1; letter-spacing: 0.01em; }
 .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { font-size: 14px; line-height: 20px; color: var(--text-2); transition: color 160ms var(--ease); }
 .nav-links a:hover { color: var(--text); }
 .nav-links a { position: relative; }
-.nav-links a[aria-current] { color: var(--ivory); }
+.nav-links a[aria-current] { color: var(--heading); }
 .nav-links a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 2px; background: var(--accent); }
 .nav-toggle {
   display: none; width: 36px; height: 36px; padding: 0;
@@ -133,11 +147,11 @@ sub, sup { font-size: 0.72em; line-height: 0; }
 }
 .btn:active { transform: scale(0.98); }
 .btn-primary { background: var(--accent-fill); color: var(--on-accent); }
-.btn-primary:hover { background: #C08463; }   /* copper 75% / titanium 25% */
+.btn-primary:hover { background: #3E3F3B; }   /* ink lifted toward warm gray */
 .btn-secondary { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .btn-secondary:hover { box-shadow: inset 0 0 0 1px var(--text); }
 .btn-text { padding: 0 8px; background: transparent; color: var(--text); font-weight: 400; }
-.btn-text:hover { color: var(--ivory); }
+.btn-text:hover { color: var(--heading); }
 .btn .arr { margin-left: 10px; font-weight: 400; transition: transform 160ms var(--ease); }
 .btn:hover .arr { transform: translateX(2px); }
 
@@ -169,7 +183,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .hero-copy { min-width: 0; }
 .hero-name { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--text); margin-bottom: 32px; padding-top: 12px; border-top: 1px solid var(--line-strong); }
 .hero-name span { display: block; color: var(--text-3); font-weight: 400; font-size: 15px; line-height: 22px; margin-top: 2px; }
-.hero h1 { font-size: 84px; line-height: 0.94; max-width: 9ch; color: var(--ivory); }
+.hero h1 { font-size: 84px; line-height: 0.94; max-width: 9ch; color: var(--heading); }
 .hero-sub { font-size: 19px; line-height: 30px; color: var(--text-2); max-width: 34rem; margin-top: 20px; }
 .hero-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
 /* ---------- sections ---------- */
@@ -719,7 +733,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
    ============================================================ */
 .story { position: relative; padding: 96px 0; background: var(--bg); }
 .story-sticky { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
-.story-stage { position: sticky; top: calc(var(--nav-h) + 24px); order: 2; border-radius: 0; overflow: hidden; background: var(--bg); }
+.story-stage { position: sticky; top: calc(var(--nav-h) + 24px); order: 2; border-radius: var(--viewer-r); overflow: hidden; background: var(--viewer); }
 .story-poster { display: block; width: 100%; height: auto; }
 .story-canvas, .story-label, .story-nav { display: none; }
 .story-note { margin: 0; padding: 12px 16px 14px; font-size: 12px; line-height: 16px; color: var(--text-3); }
@@ -736,7 +750,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .story-figure .arrow { color: var(--text-3); }
 .story-link { color: var(--text); border-bottom: 1px solid var(--line-strong); transition: border-color 160ms var(--ease); white-space: nowrap; }
 .story-link:hover { border-color: var(--accent); }
-.story-foot { margin-top: 24px; display: flex; align-items: center; gap: 24px; }
+.story-foot { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .story-skip { white-space: nowrap; font-size: 13px; line-height: 20px; color: var(--text-3); transition: color 160ms var(--ease); }
 .story-skip:hover { color: var(--text); }
 
@@ -744,14 +758,15 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .story.is-live { padding: 0; height: calc(var(--beats) * 72vh + 100vh); }
 .story.is-live .story-sticky {
   position: sticky; top: calc(var(--nav-h) + var(--sub-h, 0px)); height: calc(100vh - var(--nav-h) - var(--sub-h, 0px)); max-width: none; padding: 0;
-  display: block; overflow: hidden; background: var(--stage-grid), var(--stage-light); background-color: var(--carbon);   /* every 3D stage is carbon */
+  display: block; overflow: hidden; background: var(--bg);
 }
 .story.is-live .story-sticky {
   --copy-l: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
   --copy-w: min(400px, 34vw);
 }
 /* the model gets its own area to the right of the copy, so it never passes behind the text */
-.story.is-live .story-stage { position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--copy-l) + var(--copy-w) + 24px); border-radius: 0; background: transparent; }
+/* the viewer: a graphite panel on the model side, inset from the page edges */
+.story.is-live .story-stage { position: absolute; top: 16px; bottom: 16px; right: max(16px, calc(var(--copy-l) - 96px)); left: calc(var(--copy-l) + var(--copy-w) + 24px); border-radius: var(--viewer-r); background: var(--stage-grid), var(--stage-light); background-color: var(--viewer); box-shadow: inset 0 0 0 1px rgba(80, 81, 77, 0.6); }
 .story.is-live .story-copy { z-index: 2; }
 .story.is-live .story-poster { display: none; }
 .story.is-live .story-canvas { display: block; width: 100%; height: 100%; }
@@ -759,7 +774,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   /* parts that swing past the left edge of the stage fade out instead of being cut off */
   .story.is-live .story-canvas { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 96px); mask-image: linear-gradient(90deg, transparent 0, #000 96px); }
 }
-.story.is-live .story-note { position: absolute; padding: 2px 8px; border-radius: 0; background: rgba(32, 38, 41, 0.82); font-size: 12px; text-align: right; max-width: 80%; right: var(--copy-l); bottom: 24px; }
+.story.is-live .story-note { position: absolute; padding: 2px 8px; border-radius: 0; background: rgba(48, 49, 47, 0.85); font-size: 12px; text-align: right; max-width: 80%; right: 16px; bottom: 14px; }
 .story.is-live .story-copy {
   position: absolute; top: 50%; transform: translateY(-50%);
   left: var(--copy-l); width: var(--copy-w);
@@ -786,7 +801,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   display: flex; align-items: center; gap: 8px; position: absolute; left: 0; top: 0;
   margin: -10px 0 0 -4px; padding: 2px 10px 2px 4px; border-radius: 0;
   font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); white-space: nowrap;
-  background: rgba(32, 38, 41, 0.82); opacity: 0; transition: opacity 300ms var(--ease); pointer-events: none;
+  background: rgba(48, 49, 47, 0.85); opacity: 0; transition: opacity 300ms var(--ease); pointer-events: none;
 }
 /* callout marker: a small square on the point, like a drawing balloon */
 .story-label i { width: 7px; height: 7px; border-radius: 0; background: var(--accent); flex: none; }
@@ -839,7 +854,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 
 /* ---------- card visuals rendered from the procedural models ----------
    on the paper plate like every other card figure, not as a dark tile */
-.card-media.render { padding: 40px 40px 56px; background: var(--deep); }
+.card-media.render { padding: 40px 40px 56px; background: var(--stage-grid), var(--stage-light); background-color: var(--viewer); border-radius: var(--viewer-r); }
 .card-media.render picture { display: contents; }
 .card-media.render img { width: 100%; height: auto; max-height: 340px; object-fit: contain; }
 @media (max-width: 760px) {
@@ -1009,7 +1024,13 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 .journey .hero-copy { max-width: var(--copy-w); }
 
 /* the stage */
-.j-stage { position: relative; overflow: hidden; background: var(--bg); }
+.j-stage { position: relative; overflow: hidden; background: var(--bg);
+  --vt: 16px; --vb: 16px; --vr: max(16px, calc(var(--copy-l) - 96px)); --vl: calc(var(--copy-l) + var(--copy-w) + 24px); }
+/* the viewer: a graphite panel on the model side; the canvas is clipped to it, and the
+   models are kept inside it (journey.js measures it) */
+.j-viewer { position: absolute; top: var(--vt); bottom: var(--vb); left: var(--vl); right: var(--vr); border-radius: var(--viewer-r);
+  background: var(--stage-grid), var(--stage-light); background-color: var(--viewer); box-shadow: inset 0 0 0 1px rgba(80, 81, 77, 0.6); }
+.journey.is-live .j-stage .story-canvas { clip-path: inset(var(--vt) var(--vr) var(--vb) var(--vl) round var(--viewer-r)); }
 .j-stage .story-poster { display: block; width: 100%; height: 100%; object-fit: contain; }
 .j-stage .story-canvas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
 .journey.is-live .story-canvas { display: block; }
@@ -1018,12 +1039,12 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 .journey.is-live .story-label {
   display: flex; align-items: center; gap: 8px; position: absolute; left: 0; top: 0; z-index: 2;
   margin: -12px 0 0 -8px; padding: 2px 10px 2px 4px; white-space: nowrap;
-  font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); background: rgba(32, 38, 41, 0.82);
+  font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); background: rgba(48, 49, 47, 0.85);
   opacity: 0; pointer-events: none; transition: opacity 240ms var(--ease);
 }
 .journey.is-live .story-label.is-on { opacity: 1; }
 .journey.is-live .j-note { display: block; position: absolute; margin: 0; font-size: 12px; line-height: 16px; color: var(--text-3); z-index: 2; }
-.journey.is-armed .j-stage .deck-play { display: grid; position: absolute; z-index: 3; background: rgba(32, 38, 41, 0.6); }
+.journey.is-armed .j-stage .deck-play { display: grid; position: absolute; z-index: 3; background: rgba(48, 49, 47, 0.7); }
 
 /* time axis: when each role ran, so overlaps read as overlaps */
 .journey.is-live .j-axis { display: block; position: absolute; z-index: 2; opacity: var(--tl); pointer-events: none; font-size: 13px; line-height: 18px; color: var(--text-3); }
@@ -1040,7 +1061,7 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 .ax-row.is-active .ax-name { color: var(--text); font-weight: 600; }
 
 /* timeline entries */
-.j-step h3 { font-family: var(--display); font-weight: 600; font-size: 60px; line-height: 0.95; color: var(--ivory); }
+.j-step h3 { font-family: var(--display); font-weight: 600; font-size: 60px; line-height: 0.95; color: var(--heading); }
 .j-intro h2 { font-size: 52px; line-height: 1; }
 .j-step p, .j-show p { font-size: 17px; line-height: 27px; color: var(--text-2); margin-top: 16px; }
 .j-step .j-role { margin-top: 16px; color: var(--text); font-weight: 600; }
@@ -1062,10 +1083,10 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 
 /* showcase chapters */
 .j-show { padding: 96px 0; }
-.j-show h2 { font-size: 40px; line-height: 1; color: var(--ivory); }
+.j-show h2 { font-size: 40px; line-height: 1; color: var(--heading); }
 .j-show .deck-tabs, .j-show .deck-bar { display: none; }
 .j-beats { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 40px; }
-.j-beat h3 { font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1; color: var(--ivory); }
+.j-beat h3 { font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1; color: var(--heading); }
 .j-index { margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
 .j-index button { display: grid; gap: 2px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line-strong); background: none; text-align: left; color: var(--text-2); font: inherit; font-size: 15px; line-height: 20px; cursor: pointer; transition: color 160ms var(--ease); }
 .j-index b { color: var(--text); font-weight: 600; }
@@ -1107,9 +1128,8 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
   .j-stage { order: -1; height: var(--jh); }
   .j-hero { margin-top: calc(var(--jh) * -1); min-height: var(--jh); display: flex; align-items: center; }
   .j-hero > .wrap { width: 100%; }
-  .j-stage { background: var(--stage-grid), var(--stage-light); background-color: var(--carbon); }
   /* the still (no WebGL, reduced motion, loading) fills the same region the models use */
-  .journey:not(.is-live) .story-poster { position: absolute; top: 0; left: calc(var(--copy-l) + var(--copy-w) + 48px); width: calc(100% - var(--copy-l) - var(--copy-w) - 48px); height: 100%; object-fit: contain; }
+  .journey:not(.is-live) .story-poster { position: absolute; top: var(--vt); bottom: var(--vb); left: var(--vl); width: calc(100% - var(--vl) - var(--vr)); height: calc(100% - var(--vt) - var(--vb)); max-width: none; object-fit: cover; object-position: 50% 50%; border-radius: var(--viewer-r); }
 
   .journey.is-armed .j-stage { position: sticky; top: var(--nav-h); }
   .journey.is-armed .j-step, .journey.is-armed .j-show { min-height: var(--jh); display: flex; align-items: center; padding: 32px 0; pointer-events: none; }
@@ -1119,32 +1139,32 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
   .journey.is-armed .j-copy { pointer-events: auto; }
   .journey.is-armed .j-step .j-copy { opacity: 0.32; transition: opacity 320ms var(--ease); }
   .journey.is-armed .j-step.is-active .j-copy { opacity: 1; }
-  .journey.is-live .j-axis { left: calc(var(--copy-l) + var(--copy-w) + 72px); right: calc(var(--pad) + 8px); bottom: 28px; }
-  .journey.is-live .j-note { top: 20px; right: calc(68px + var(--pad)); line-height: 40px; }
-  .journey.is-armed .j-stage .deck-play { top: 20px; right: var(--pad); }
+  .journey.is-live .j-axis { left: calc(var(--vl) + 32px); right: calc(var(--vr) + 24px); bottom: 36px; }
+  .journey.is-live .j-note { top: 32px; right: calc(var(--vr) + 72px); line-height: 40px; }
+  .journey.is-armed .j-stage .deck-play { top: 32px; right: calc(var(--vr) + 16px); }
 }
 
 @media (max-width: 999px) {
   .journey { --copy-w: 100%; }
   .journey .hero-copy { max-width: 560px; }
-  .j-hero { order: 0; } .j-stage { order: 1; height: clamp(260px, 56vw, 440px); background: var(--bg); } .j-line { order: 2; } .j-show { order: 3; }
+  .j-hero { order: 0; } .j-stage { order: 1; height: clamp(260px, 56vw, 440px); --vt: 8px; --vb: 8px; --vl: var(--pad); --vr: var(--pad); } .j-line { order: 2; } .j-show { order: 3; }
   .journey .j-hero { padding: 40px 0 40px; }
   .j-copy { max-width: 600px; }
 
   /* the stage pins to the bottom of the window and the text scrolls above it */
-  .journey.is-armed .j-stage { order: 9; position: sticky; bottom: 0; z-index: 2; height: 40svh; min-height: 260px; border-top: 1px solid var(--line-strong); }
+  .journey.is-armed .j-stage { order: 9; position: sticky; bottom: 0; z-index: 2; height: 40svh; min-height: 260px; --vl: 8px; --vr: 8px; }
   .journey.is-armed .j-step, .journey.is-armed .j-show { min-height: calc(60svh - var(--nav-h)); display: flex; align-items: center; padding: 40px 0; }
   .journey.is-armed .j-step > .wrap, .journey.is-armed .j-show > .wrap { width: 100%; }
   .journey.is-armed .j-step .j-copy { opacity: 0.4; transition: opacity 320ms var(--ease); }
   .journey.is-armed .j-step.is-active .j-copy { opacity: 1; }
-  .journey.is-live .j-axis { top: 12px; left: 16px; right: 16px; font-size: 11px; line-height: 14px; }
+  .journey.is-live .j-axis { top: 20px; left: 20px; right: 20px; font-size: 11px; line-height: 14px; }
   .journey.is-live .ax-res { display: none; }
   .ax-years, .ax-row { grid-template-columns: 104px minmax(0, 1fr); }
   .ax-years { grid-template-columns: 104px repeat(4, minmax(0, 1fr)); font-size: 10px; }
   .ax-row { height: 16px; }
   .ax-track i { top: 6px; }
-  .journey.is-live .j-note { left: 16px; bottom: 14px; }
-  .journey.is-armed .j-stage .deck-play { right: 12px; bottom: 8px; }
+  .journey.is-live .j-note { left: 20px; right: 72px; bottom: 20px; }
+  .journey.is-armed .j-stage .deck-play { right: 16px; bottom: 16px; }
   .journey.is-armed .j-show .deck-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; border-top: 0; }
   .journey.is-armed .deck-tab { grid-template-columns: minmax(0, 1fr); font-size: 13px; line-height: 18px; border-bottom: 2px solid var(--line-strong); padding: 6px 0 8px; }
   .journey.is-armed .deck-tab i { bottom: -2px; }

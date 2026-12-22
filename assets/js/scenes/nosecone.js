@@ -1,7 +1,7 @@
 // Nosecone story: installed, off the car, its size, the tip-height comparison,
 // how it mounts, and back on. Simplified and illustrative, not the team's CAD.
-import { THREE, COLORS, part, V } from "./common.js?v=97e6d128";
-import { partScene, NOSE } from "./car.js?v=97e6d128";
+import { THREE, COLORS, part, V } from "./common.js?v=ccc024c8";
+import { partScene, NOSE } from "./car.js?v=ccc024c8";
 
 const base = { cam: [-2.75, 0.95, 1.75], tgt: [-1.0, 0.24, 0], fov: 30, hi: 0, dim: 0.5, car: 1, damp: 0, nose: [0, 0], cover: [0, 0], turn: 0, bolt: 0, ghost: 0, size: 0 };
 const OFF = [-0.42, 0.02];
