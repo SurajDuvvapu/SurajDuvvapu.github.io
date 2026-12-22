@@ -11,34 +11,42 @@
 :root {
   color-scheme: dark;
 
-  /* Aerospace palette: blue-grey family (analogous) with one signal-orange accent.
-     Surfaces step from deep shadow to steel; text is titanium and silver, never white. */
-  --navy: #182632;           /* midnight navy: primary dark background */
-  --blue-graphite: #293B47;  /* deep blue graphite: secondary surface */
-  --aero-steel: #536B78;     /* aerospace steel: strong dividers, inactive marks */
-  --titanium: #C1BDB1;       /* primary text; light plate behind white-background figures */
-  --signal: #D87943;         /* signal orange: the one accent */
-  --silver: #9BA9AE;         /* muted silver: secondary text, annotations */
-  --dark-steel: #35444D;     /* borders, subtle divisions, raised surfaces */
-  --shadow: #111B23;         /* deep shadow: darkest surface, CT and scan plates, footer */
+  /* A2 warm graphite: carbon and graphite surfaces, industrial steel for
+     structure, titanium text, copper as the one accent. Every other colour
+     here is a mix of these six. */
+  --carbon: #202629;         /* primary dark environment */
+  --warm-graphite: #303538;  /* secondary surfaces */
+  --industrial-steel: #657176; /* timeline lines, dividers, secondary controls */
+  --copper: #B66A45;         /* the one accent */
+  --titanium: #C6BBA9;       /* primary text, headings */
+  --shadow: #171C1F;         /* deepest surface: footer, scan plates, model grounding */
 
-  --bg: var(--navy);
-  --deep: var(--blue-graphite);   /* plate behind figures, spec blocks */
-  --card: var(--blue-graphite);
-  --raised: var(--dark-steel);
-  --plate: var(--titanium);       /* only behind figures that have their own white background */
-  --on-plate: var(--navy);
+  --bg: var(--carbon);
+  --deep: var(--warm-graphite);   /* plate behind figures, spec blocks */
+  --card: var(--warm-graphite);
+  --raised: #3D4448;              /* graphite 75% / steel 25%: tracks, hover */
+  --plate: var(--titanium);       /* only behind brand logos, which need a light ground */
   --text: var(--titanium);
-  --text-2: var(--silver);
-  --text-3: var(--silver);
-  --line: var(--dark-steel);
-  --line-strong: var(--aero-steel);
-  --accent: var(--signal);        /* marks, bars, large figures, active states */
-  --accent-ink: #E89A6C;          /* a tint of signal orange for small text on any of the surfaces */
-  --accent-deep: var(--signal);   /* bars that carry text */
-  --on-accent: var(--navy);
-  --steel: var(--aero-steel);
+  --ivory: #DED7CB;               /* titanium 45% / light 55%: display headings only */
+  --carbon-deep: #1C2225;         /* carbon 60% / shadow 40%: the nav and the top of the stage */
+  --text-2: #AEA89C;              /* titanium 75% / steel 25% */
+  --text-3: #A4A197;              /* titanium 65% / steel 35% */
+  --line: #454D51;                /* graphite 60% / steel 40% */
+  --line-strong: var(--industrial-steel);
+  --accent: var(--copper);        /* marks, bars, active periods, selected parts */
+  --accent-ink: #C09B81;          /* copper 40% / titanium 60%: small copper text on any surface */
+  --accent-fill: #B87451;         /* copper lifted 12% toward titanium: filled buttons and bars that carry text */
+  --accent-deep: var(--accent-fill);
+  --on-accent: var(--shadow);
+  --steel: var(--industrial-steel);
   --graphite: var(--shadow);
+  /* the light on a 3D stage: carbon lifting halfway to graphite toward the upper right, one tone, no hue */
+  /* the light on a 3D stage, all neutral: darker under the nav, a lifted floor where the
+     models stand, and one soft diagonal of light from the upper right */
+  --stage-light:
+    linear-gradient(118deg, transparent 64%, rgba(198, 187, 169, 0.035) 72%, transparent 80%),
+    radial-gradient(46% 38% at 64% 70%, #272D30 0%, transparent 100%),
+    linear-gradient(180deg, var(--carbon-deep) 0%, var(--carbon) 32%, var(--carbon) 78%, #1C2225 100%);
 
   --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --sans: "Source Sans 3", -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -50,13 +58,13 @@
   --nav-h: 56px;
 }
 
-/* Surfaces: midnight navy is the environment (the homepage, the experience
-   pages, every 3D stage, so a model never sits in a box of another colour);
-   the research record and the course projects read on the lighter blue
-   graphite, with navy plates; the footer drops to deep shadow. */
+/* Surfaces: carbon is the environment (the homepage, the experience pages
+   and every 3D stage, so the nav, the hero and the stage are one surface); the
+   research record and the course projects read on warm graphite with carbon
+   plates; the footer drops to shadow. */
 .story, .j-stage { color: var(--text); }
-.footer { --bg: var(--shadow); --deep: var(--navy); color: var(--text); }
-body.steel { --bg: var(--blue-graphite); --deep: var(--navy); --card: var(--navy); }
+.footer { --bg: var(--shadow); --deep: var(--carbon); color: var(--text); }
+body.steel { --bg: var(--warm-graphite); --deep: var(--carbon); --card: var(--carbon); }
 
 /* labels: figure numbers, section numbers, dates, dimensions */
 .label, .section-label, .story-kicker, .group-label, .role-title, .breadcrumb, .detail-meta strong, .fig-head .name, .deck-tab, .media-note, .card-media.parts figcaption, .figure-sublabel, .sidebar h3, .meta-row .mono, .detail-org .section-label {
@@ -84,6 +92,7 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4, p { margin: 0; }
+h1, h2 { color: var(--ivory); }
 sub, sup { font-size: 0.72em; line-height: 0; }
 .wrap, .container { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 .mono { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: 0.02em; }
@@ -92,16 +101,19 @@ sub, sup { font-size: 0.72em; line-height: 0; }
 /* ---------- navigation ---------- */
 .nav {
   position: sticky; top: 0; z-index: 30;
-  background: var(--bg);
-  border-bottom: 1px solid transparent;
+  background: var(--carbon-deep);
+  border-bottom: 1px solid var(--line);
   transition: border-color 200ms var(--ease);
 }
 .nav.scrolled { border-bottom-color: var(--line-strong); }
 .nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.wordmark { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1; letter-spacing: 0.01em; }
+.wordmark { color: var(--ivory); font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1; letter-spacing: 0.01em; }
 .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { font-size: 14px; line-height: 20px; color: var(--text-2); transition: color 160ms var(--ease); }
 .nav-links a:hover { color: var(--text); }
+.nav-links a { position: relative; }
+.nav-links a[aria-current] { color: var(--ivory); }
+.nav-links a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 2px; background: var(--accent); }
 .nav-toggle {
   display: none; width: 36px; height: 36px; padding: 0;
   border: 0; border-radius: 2px; background: transparent; color: var(--text);
@@ -116,10 +128,14 @@ sub, sup { font-size: 0.72em; line-height: 0; }
   transition: background-color 160ms var(--ease), transform 120ms var(--ease);
 }
 .btn:active { transform: scale(0.98); }
-.btn-primary { background: var(--text); color: var(--bg); }
-.btn-primary:hover { background: #d6d3c9; }
+.btn-primary { background: var(--accent-fill); color: var(--on-accent); }
+.btn-primary:hover { background: #C08463; }   /* copper 75% / titanium 25% */
 .btn-secondary { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .btn-secondary:hover { box-shadow: inset 0 0 0 1px var(--text); }
+.btn-text { padding: 0 8px; background: transparent; color: var(--text); font-weight: 400; }
+.btn-text:hover { color: var(--ivory); }
+.btn .arr { margin-left: 10px; font-weight: 400; transition: transform 160ms var(--ease); }
+.btn:hover .arr { transform: translateX(2px); }
 
 .read-more {
   display: inline-flex; align-items: center; gap: 8px;
@@ -147,9 +163,9 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
    ============================================================ */
 .hero { padding: 64px 0 96px; border-bottom: 1px solid var(--line-strong); }
 .hero-copy { min-width: 0; }
-.hero-name { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--text); margin-bottom: 32px; padding-top: 12px; border-top: 2px solid var(--text); }
+.hero-name { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--text); margin-bottom: 32px; padding-top: 12px; border-top: 1px solid var(--line-strong); }
 .hero-name span { display: block; color: var(--text-3); font-weight: 400; font-size: 15px; line-height: 22px; margin-top: 2px; }
-.hero h1 { font-size: 84px; line-height: 0.94; max-width: 9ch; }
+.hero h1 { font-size: 84px; line-height: 0.94; max-width: 9ch; color: var(--ivory); }
 .hero-sub { font-size: 19px; line-height: 30px; color: var(--text-2); max-width: 34rem; margin-top: 20px; }
 .hero-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
 /* ---------- sections ---------- */
@@ -309,7 +325,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .chart .pt { opacity: 0; transition: opacity 400ms var(--ease); transition-delay: calc(var(--i, 0) * 200ms + 600ms); }
 .chart .pt.k { fill: var(--accent); }
 .chart .pt.n { fill: var(--text-3); }
-.chart .shape { fill: rgba(216, 121, 67, 0.14); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1600ms var(--ease), fill-opacity 600ms var(--ease) 1200ms; fill-opacity: 0; }
+.chart .shape { fill: rgba(182, 106, 69, 0.16); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1600ms var(--ease), fill-opacity 600ms var(--ease) 1200ms; fill-opacity: 0; }
 .chart .dimln { stroke: var(--text-3); stroke-width: 1; }
 .is-in .chart .draw { stroke-dashoffset: 0; }
 .is-in .chart .draw.dash { opacity: 1; }
@@ -724,7 +740,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .story.is-live { padding: 0; height: calc(var(--beats) * 72vh + 100vh); }
 .story.is-live .story-sticky {
   position: sticky; top: calc(var(--nav-h) + var(--sub-h, 0px)); height: calc(100vh - var(--nav-h) - var(--sub-h, 0px)); max-width: none; padding: 0;
-  display: block; overflow: hidden; background: var(--navy);   /* every 3D stage is midnight navy */
+  display: block; overflow: hidden; background-color: var(--carbon); background-image: var(--stage-light);   /* every 3D stage is carbon */
 }
 .story.is-live .story-sticky {
   --copy-l: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
@@ -739,7 +755,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   /* parts that swing past the left edge of the stage fade out instead of being cut off */
   .story.is-live .story-canvas { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 96px); mask-image: linear-gradient(90deg, transparent 0, #000 96px); }
 }
-.story.is-live .story-note { position: absolute; padding: 2px 8px; border-radius: 0; background: rgba(24, 38, 50, 0.82); font-size: 12px; text-align: right; max-width: 80%; right: var(--copy-l); bottom: 24px; }
+.story.is-live .story-note { position: absolute; padding: 2px 8px; border-radius: 0; background: rgba(32, 38, 41, 0.82); font-size: 12px; text-align: right; max-width: 80%; right: var(--copy-l); bottom: 24px; }
 .story.is-live .story-copy {
   position: absolute; top: 50%; transform: translateY(-50%);
   left: var(--copy-l); width: var(--copy-w);
@@ -766,7 +782,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
   display: flex; align-items: center; gap: 8px; position: absolute; left: 0; top: 0;
   margin: -10px 0 0 -4px; padding: 2px 10px 2px 4px; border-radius: 0;
   font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); white-space: nowrap;
-  background: rgba(24, 38, 50, 0.82); opacity: 0; transition: opacity 300ms var(--ease); pointer-events: none;
+  background: rgba(32, 38, 41, 0.82); opacity: 0; transition: opacity 300ms var(--ease); pointer-events: none;
 }
 /* callout marker: a small square on the point, like a drawing balloon */
 .story-label i { width: 7px; height: 7px; border-radius: 0; background: var(--accent); flex: none; }
@@ -994,17 +1010,17 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 .journey.is-live .story-label {
   display: flex; align-items: center; gap: 8px; position: absolute; left: 0; top: 0; z-index: 2;
   margin: -12px 0 0 -8px; padding: 2px 10px 2px 4px; white-space: nowrap;
-  font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); background: rgba(24, 38, 50, 0.82);
+  font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); background: rgba(32, 38, 41, 0.82);
   opacity: 0; pointer-events: none; transition: opacity 240ms var(--ease);
 }
 .journey.is-live .story-label.is-on { opacity: 1; }
 .journey.is-live .j-note { display: block; position: absolute; margin: 0; font-size: 12px; line-height: 16px; color: var(--text-3); z-index: 2; }
-.journey.is-armed .j-stage .deck-play { display: grid; position: absolute; z-index: 3; background: rgba(24, 38, 50, 0.6); }
+.journey.is-armed .j-stage .deck-play { display: grid; position: absolute; z-index: 3; background: rgba(32, 38, 41, 0.6); }
 
 /* time axis: when each role ran, so overlaps read as overlaps */
 .journey.is-live .j-axis { display: block; position: absolute; z-index: 2; opacity: var(--tl); pointer-events: none; font-size: 13px; line-height: 18px; color: var(--text-3); }
 .ax-years, .ax-row { display: grid; grid-template-columns: 136px minmax(0, 1fr); align-items: center; }
-.ax-years { grid-template-columns: 136px repeat(4, minmax(0, 1fr)); margin-bottom: 4px; font-family: var(--mono); font-size: 12px; }
+.ax-years { grid-template-columns: 136px repeat(4, minmax(0, 1fr)); margin-bottom: 4px; font-size: 13px; }
 .ax-years span:first-child { grid-column: 2; }
 .ax-years span { padding-left: 6px; border-left: 1px solid var(--line-strong); }
 .ax-row { height: 20px; }
@@ -1016,18 +1032,20 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 .ax-row.is-active .ax-name { color: var(--text); font-weight: 600; }
 
 /* timeline entries */
-.j-step h3 { font-size: 44px; line-height: 1; }
+.j-step h3 { font-family: var(--display); font-weight: 600; font-size: 60px; line-height: 0.95; color: var(--ivory); }
 .j-intro h2 { font-size: 52px; line-height: 1; }
 .j-step p, .j-show p { font-size: 17px; line-height: 27px; color: var(--text-2); margin-top: 16px; }
 .j-step .j-role { margin-top: 16px; color: var(--text); font-weight: 600; }
 .j-step .j-dates { margin-top: 2px; color: var(--text-3); }
-.j-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
+.j-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
 .j-parts li { padding: 8px 10px 10px; font-size: 15px; line-height: 20px; color: var(--text); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.j-parts li { display: flex; gap: 8px; }
+.j-parts li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 7px; background: var(--accent); }
 .j-parts li:first-child { border-left: 1px solid var(--line-strong); }
-.j-step .j-figure { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--text); }
+.j-step .j-figure { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-strong); }
 .j-figure b { font-family: var(--display); font-weight: 600; font-size: 56px; line-height: 1; color: var(--accent); }
 .j-figure span { font-size: 15px; line-height: 22px; color: var(--text-2); }
-.j-step .j-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
+.j-step .j-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; padding-top: 20px; background: linear-gradient(var(--accent), var(--accent)) 0 0 / 40px 2px no-repeat; }
 .j-jump { color: var(--text-3); border-bottom: 1px solid var(--line-strong); transition: color 160ms var(--ease), border-color 160ms var(--ease); }
 .j-jump:hover { color: var(--text); border-color: var(--accent); }
 .j-step .beat-note, .j-show .beat-note { font-size: 12px; line-height: 18px; color: var(--text-3); margin-top: 16px; }
@@ -1036,20 +1054,22 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 
 /* showcase chapters */
 .j-show { padding: 96px 0; }
-.j-show h2 { font-size: 40px; line-height: 1; }
+.j-show h2 { font-size: 40px; line-height: 1; color: var(--ivory); }
 .j-show .deck-tabs, .j-show .deck-bar { display: none; }
 .j-beats { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 40px; }
-.j-beat h3 { font-size: 32px; line-height: 1.05; }
-.j-index { margin: 16px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--text); }
+.j-beat h3 { font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1; color: var(--ivory); }
+.j-index { margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
 .j-index button { display: grid; gap: 2px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line-strong); background: none; text-align: left; color: var(--text-2); font: inherit; font-size: 15px; line-height: 20px; cursor: pointer; transition: color 160ms var(--ease); }
 .j-index b { color: var(--text); font-weight: 600; }
+.j-index b::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; vertical-align: 2px; background: var(--accent); }
+.j-index span { padding-left: 17px; }
 .j-index button:hover b { color: var(--accent-ink); }
 .journey:not(.is-armed) .j-index button { cursor: default; pointer-events: none; }
 
 /* ---------- 3D version ---------- */
 .journey.is-armed .j-step + .j-step { margin-top: 0; }
 .journey.is-armed .j-line { padding: 0; }
-.journey.is-armed .j-show .deck-tabs { display: grid; margin-top: 20px; border-top: 2px solid var(--text); }
+.journey.is-armed .j-show .deck-tabs { display: grid; margin-top: 20px; border-top: 1px solid var(--line-strong); }
 .deck-tab { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: baseline; position: relative; padding: 9px 0; border: 0; border-bottom: 1px solid var(--line-strong); background: none; color: var(--text-3); font: inherit; font-size: 15px; line-height: 20px; text-align: left; cursor: pointer; transition: color 160ms var(--ease); }
 .deck-tab .n { font-family: var(--mono); font-size: 12px; }
 .deck-tab:hover, .deck-tab[aria-current="step"] { color: var(--text); }
@@ -1079,7 +1099,7 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
   .j-stage { order: -1; height: var(--jh); }
   .j-hero { margin-top: calc(var(--jh) * -1); min-height: var(--jh); display: flex; align-items: center; }
   .j-hero > .wrap { width: 100%; }
-  .j-stage { background: var(--bg); }
+  .j-stage { background-color: var(--carbon); background-image: var(--stage-light); }
   /* the still (no WebGL, reduced motion, loading) fills the same region the models use */
   .journey:not(.is-live) .story-poster { position: absolute; top: 0; left: calc(var(--copy-l) + var(--copy-w) + 48px); width: calc(100% - var(--copy-l) - var(--copy-w) - 48px); height: 100%; object-fit: contain; }
 

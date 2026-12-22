@@ -13,7 +13,7 @@
 // Static by default: without WebGL, without JS or with reduced motion the
 // section shows a still of the three models and all its text.
 // ============================================================
-import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=c4123884";
+import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=8b1a4cd1";
 
 const MOVE = 0.7;                 // seconds for a chapter change
 const DWELL = [7, 12, 9, 9];      // seconds on each chapter before moving on

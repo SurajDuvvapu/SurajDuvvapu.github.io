@@ -14,7 +14,7 @@
 // lands on crimpWorld at full stroke, and the hand punch is placed with its
 // point on crimpWorld along the same axis. The actuator pose is identical in
 // the hand-tool beat and at full stroke, so the two methods mark the same spot.
-import { THREE, COLORS, host, part, V } from "./common.js?v=c4123884";
+import { THREE, COLORS, host, part, V } from "./common.js?v=8b1a4cd1";
 
 const AX = 0.226;         // actuator axis height (body clears the carriage block)
 const R = 0.075;          // actuator body radius

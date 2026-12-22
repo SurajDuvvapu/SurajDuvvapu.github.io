@@ -24,9 +24,9 @@
 // can weight in a model's fuller sequence (act), the car's see-through pass
 // (xr) or stronger airflow (air); since states blend, so do the two layers, and
 // nothing stops or restarts when a chapter starts or ends.
-import { THREE, makeStage, V } from "./common.js?v=c4123884";
-import { buildCar } from "./car.js?v=c4123884";
-import { carFlow, road } from "./airflow.js?v=c4123884";
+import { THREE, makeStage, V } from "./common.js?v=8b1a4cd1";
+import { buildCar } from "./car.js?v=8b1a4cd1";
+import { carFlow, road } from "./airflow.js?v=8b1a4cd1";
 
 const Q = new URL(import.meta.url).search;            // keep the page's version stamp on the other scene modules
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -83,7 +83,7 @@ export function layouts(mobile) {
   const C = mobile ? [0.5, 0.5, 1, 1] : [0.71, 0.5, 0.56, 0.86];
   const L = {
     // all three together, the car in front
-    hero: S({ ...view(0.15, 0.6, 0.2, 6.2, 2.4), wide: 1.6, depth: 10, frame: H,
+    hero: S({ ...view(0.15, 0.6, 0.2, 6.2, 2.4), wide: 1.3, depth: 10, frame: H,
       car: M(-0.05, -0.4), cell: M(1.9, 4.7, 0.95), tool: M(1.4, -2.5, 0.9, 0.25) }),
     intro: S({ ...view(0.25, 0.6, 0.42, 6.0, 1.8), wide: 1.65, depth: 9, frame: T, sway: 0.2,
       car: M(-0.2, 0.1), cell: M(1.85, 2.4, 0.92), tool: M(1.6, -1.45, 0.9, 0.25) }),
@@ -97,7 +97,7 @@ export function layouts(mobile) {
     tesla: S({ ...view(0.2, 0.8, 0.6, 5.2, 1.8), wide: 1.55, depth: 7, frame: T, act: [1, 0],
       car: M(-1.0, 7.6, 0.85, 0, 0.55), cell: M(0.25, -0.2, 1.1), tool: M(-2.0, 3.9, 0.8, 0.25, 0.55) }),
     // showcase chapters: the other two walk back into the fog
-    ov: S({ ...view(0.2, 0.5, 0.42, 6.0, 1.8), wide: 1.65, depth: 9, frame: C,
+    ov: S({ ...view(0.2, 0.5, 0.42, 6.0, 1.8), wide: 1.4, depth: 9, frame: C,
       car: M(-0.05, -0.2), cell: M(1.85, 2.8, 0.92), tool: M(1.6, -1.5, 0.9, 0.25) }),
     drive: S({ ...view(-0.35, 0.1, 0.36, 3.9, 1.0), wide: 1.9, depth: 4.5, frame: C, air: 0.85, road: 1, xr: 1,
       car: M(0, 0), cell: M(2.4, 10, 0.9, 0, 0.6), tool: M(-2.0, 10, 0.9, 0.25, 0.6) }),
@@ -119,7 +119,7 @@ export async function create(canvas, { mobile }) {
   st.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   // fog is mixed before the output colour conversion, so it is given as a normal
   // (sRGB) colour; fully fogged parts then match the graphite behind the canvas exactly
-  st.scene.fog = new THREE.Fog(new THREE.Color(0x182632), 1, 100);   // midnight navy, the stage colour
+  st.scene.fog = new THREE.Fog(new THREE.Color(0x202629), 1, 100);   // carbon, the stage colour
 
   const groups = { car: new THREE.Group(), cell: new THREE.Group(), tool: new THREE.Group() };
   Object.values(groups).forEach((g) => st.scene.add(g));

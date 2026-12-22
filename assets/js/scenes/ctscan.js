@@ -6,7 +6,7 @@ const SRC = {
   raw: "ct-slice-raw.png", proc: "ct-slice-processed.png", three: "segmentation-artifacts.png",
   four: "segmentation-improved.png", final: "final-segmentation-slice.png", vol: "delamination-3d.png",
 };
-const ACCENT = "#D87943";               // signal orange
+const ACCENT = "#B66A45";               // copper
 
 function load(src) {
   return new Promise((res, rej) => { const im = new Image(); im.decoding = "async"; im.onload = () => res(im); im.onerror = rej; im.src = src; });
@@ -47,7 +47,7 @@ export async function create(canvas, { mobile }) {
     draw(under, a, rr);
     if (t > 0.002) {
       ctx.save(); ctx.beginPath(); ctx.rect(rr.x, rr.y - 40, rr.w * t, rr.h + 80); ctx.clip();
-      ctx.fillStyle = "#111b23"; ctx.globalAlpha = a; ctx.fillRect(rt.x, Math.min(rr.y, rt.y), rr.w, Math.max(rr.h, rt.h)); ctx.globalAlpha = 1;
+      ctx.fillStyle = "#171c1f"; ctx.globalAlpha = a; ctx.fillRect(rt.x, Math.min(rr.y, rt.y), rr.w, Math.max(rr.h, rt.h)); ctx.globalAlpha = 1;
       draw(top, a, rt); ctx.restore();
       if (t < 0.998) { ctx.globalAlpha = a; ctx.fillStyle = ACCENT; ctx.fillRect(rr.x + rr.w * t - 1, rr.y - 16, 2, rr.h + 32); ctx.globalAlpha = 1; }
     }

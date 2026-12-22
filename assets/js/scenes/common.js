@@ -6,13 +6,13 @@ export { THREE };
 export const COLORS = {
   // materials as they are on the hardware: carbon composite, machined
   // aluminium, steel; Illini orange marks the part being discussed
-  carbon: new THREE.Color("#3d4247"),
+  carbon: new THREE.Color("#2c3032"),     // warm dark carbon: reads as carbon against the graphite stage
   metal: new THREE.Color("#b7bcbf"),
   steel: new THREE.Color("#80878c"),
   ghost: new THREE.Color("#d4d7d6"),
-  accent: new THREE.Color("#c4672f"),     // close to signal orange #D87943 after tone mapping
+  accent: new THREE.Color("#a85a37"),     // close to copper #B66A45 after tone mapping
   edge: new THREE.Color("#939ca2"),
-  dim: new THREE.Color("#111b23"),       // deep shadow: what a dimmed part fades toward, just under the navy stage
+  dim: new THREE.Color("#171c1f"),       // shadow: what a dimmed part fades toward, just under the carbon stage
 };
 
 export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1, fit = 0 } = {}) {
@@ -27,7 +27,7 @@ export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1, fit = 0 
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 50);
 
   // neutral studio light: soft fill from above and below, a key from the front left, a rim
-  scene.add(new THREE.HemisphereLight(0xf1f3f4, 0x45535d, 1.5));
+  scene.add(new THREE.HemisphereLight(0xf1f3f4, 0x4b5052, 1.5));
   const key = new THREE.DirectionalLight(0xffffff, 2.5); key.position.set(-3, 4, 3); scene.add(key);
   const under = new THREE.DirectionalLight(0xe6e9eb, 1.9); under.position.set(-1, -4, 2.5); scene.add(under);
   const rim = new THREE.DirectionalLight(0xdfe6f0, 1.4); rim.position.set(3, 1, -4); scene.add(rim);
@@ -162,7 +162,7 @@ export function flowTube(points, radius = 0.004, speed = null) {
   geo.setAttribute("phase", new THREE.BufferAttribute(phase, 1));
   const mat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uOffset: { value: 0 }, uRate: { value: speed ? 2.2 : 1 }, uAlpha: { value: 0 }, uColor: { value: new THREE.Color("#d9d6cd") } },
+    uniforms: { uOffset: { value: 0 }, uRate: { value: speed ? 2.2 : 1 }, uAlpha: { value: 0 }, uColor: { value: new THREE.Color("#b4bab9") } },
     vertexShader: "attribute float phase; varying float vS; varying vec2 vUv; void main(){ vUv = uv; vS = phase; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
     fragmentShader: "uniform float uOffset; uniform float uAlpha; uniform float uRate; uniform vec3 uColor; varying float vS; varying vec2 vUv;" +
       "void main(){ float s = fract(vS - uOffset * uRate); float a = smoothstep(0.0, 0.25, s) * (1.0 - smoothstep(0.35, 0.6, s));" +

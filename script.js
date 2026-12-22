@@ -73,6 +73,34 @@
     markSection();
   }
 
+  // ---------- main navigation: a copper mark on the section you are in ----------
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var navFor = function (id) { return navLinks.filter(function (a) { return a.getAttribute("href").split("#")[1] === id; })[0]; };
+  if (document.body.classList.contains("home")) {
+    // on the homepage it follows the scroll; the industry cards below the timeline still count as Experience
+    var spots = [["experience", "experience"], ["work", "experience"], ["formula-sae", "formula-sae"], ["research", "research"], ["projects", "projects"], ["about", "about"], ["contact", "contact"]]
+      .map(function (p) { return [document.getElementById(p[0]), navFor(p[1])]; }).filter(function (p) { return p[0] && p[1]; });
+    var navQueued = false, navLit = null;
+    var markNav = function () {
+      navQueued = false;
+      var now = null;
+      spots.forEach(function (p) { if (p[0].getBoundingClientRect().top < window.innerHeight * 0.4) now = p[1]; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) now = navFor("contact") || now;
+      if (now === navLit) return;
+      if (navLit) navLit.removeAttribute("aria-current");
+      if (now) now.setAttribute("aria-current", "true");
+      navLit = now;
+    };
+    window.addEventListener("scroll", function () { if (!navQueued) { navQueued = true; requestAnimationFrame(markNav); } }, { passive: true });
+    markNav();
+  } else {
+    // on a detail page it marks the homepage section the page belongs to
+    var path = location.pathname;
+    var owner = /formula-sae/.test(path) ? "formula-sae" : /baur-research/.test(path) ? "research" : /\/projects\//.test(path) ? "projects" : /\/experience\//.test(path) ? "work" : null;
+    var own = owner && navFor(owner);
+    if (own) own.setAttribute("aria-current", "true");
+  }
+
   // ---------- reveal + graphics on entering the viewport ----------
   var autoReveal = [
     ".section-head", ".about-grid", ".card", ".proj", ".footer-top",

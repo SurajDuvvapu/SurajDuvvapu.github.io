@@ -5,8 +5,8 @@
 // Each path is a list of [x, y, z] points running front (-x) to rear (+x) in
 // the car's own coordinates. Stripes travel at the car's speed in free air and
 // speed up where the passage under the car narrows.
-import { THREE, COLORS, flowTube } from "./common.js?v=c4123884";
-import { UT, roof, outer, diffRoof } from "./car.js?v=c4123884";
+import { THREE, COLORS, flowTube } from "./common.js?v=8b1a4cd1";
+import { UT, roof, outer, diffRoof } from "./car.js?v=8b1a4cd1";
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -60,9 +60,12 @@ export const carPaths = () => {
 
 export function carFlow(root) {
   const group = new THREE.Group(); root.add(group);
+  let body = 0;
   const tubes = carPaths().map((p) => {
     const t = flowTube(p.pts, p.under ? 0.0042 : 0.0036, p.under ? under : () => 1);
-    if (p.under) t.material.uniforms.uColor.value.copy(COLORS.accent).lerp(new THREE.Color("#e6e3da"), 0.35);
+    // copper under the car; around the body every third streak is copper, the rest light steel
+    if (p.under) t.material.uniforms.uColor.value.copy(COLORS.accent).lerp(new THREE.Color("#c6bba9"), 0.25);
+    else if (body++ % 3 === 1) t.material.uniforms.uColor.value.copy(COLORS.accent).lerp(new THREE.Color("#c6bba9"), 0.15);
     t.renderOrder = 3; group.add(t); return { t, under: p.under };
   });
   return {
@@ -92,8 +95,8 @@ export function road(root) {
         float dash = line * step(fract(p.x / 1.1), 0.55);
         vec2 q = (vP - vec2(-0.25, 0.0)) / vec2(1.2, 0.5);
         float shadow = 1.0 - smoothstep(0.55, 1.25, length(q));
-        vec3 c = vec3(0.12, 0.175, 0.22) + grain * 0.06;          // a step lighter than the navy stage
-        c = mix(c, vec3(0.56, 0.61, 0.63), dash * 0.7) * (1.0 - 0.75 * shadow);
+        vec3 c = vec3(0.15, 0.17, 0.18) + grain * 0.06;           // a step lighter than the carbon stage
+        c = mix(c, vec3(0.5, 0.54, 0.55), dash * 0.7) * (1.0 - 0.8 * shadow);
         gl_FragColor = vec4(c, fade * uAlpha);
       }`,
   });
