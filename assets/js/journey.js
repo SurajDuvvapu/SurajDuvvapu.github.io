@@ -13,7 +13,7 @@
 // Static by default: without WebGL, without JS or with reduced motion the
 // section shows a still of the three models and all its text.
 // ============================================================
-import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=8b1a4cd1";
+import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=4b0c1755";
 
 const MOVE = 0.7;                 // seconds for a chapter change
 const DWELL = [7, 12, 9, 9];      // seconds on each chapter before moving on
@@ -153,7 +153,7 @@ class Journey {
     const axis = rel(this.el.querySelector(".j-axis")), play = rel(this.btn), note = rel(this.el.querySelector(".j-note"));
     if (!this.mobile) {
       const col = rel(this.el.querySelector(".j-copy"));
-      this.zone = { l: (col.r + 48) / w, r: (w - 24) / w, t: (play.b + 12) / h, b: (h - 20) / h, bAxis: (axis.t - 16) / h, tAxis: null };
+      this.zone = { l: (col.r + 48) / w, r: (w - 64) / w, t: (play.b + 12) / h, b: (h - 20) / h, bAxis: (axis.t - 16) / h, tAxis: null };
     } else {
       this.zone = { l: 12 / w, r: (w - 12) / w, t: 12 / h, b: (Math.min(play.t, note.t) - 8) / h, tAxis: (axis.b + 10) / h, bAxis: null };
     }

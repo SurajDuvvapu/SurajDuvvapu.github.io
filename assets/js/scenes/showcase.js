@@ -24,9 +24,9 @@
 // can weight in a model's fuller sequence (act), the car's see-through pass
 // (xr) or stronger airflow (air); since states blend, so do the two layers, and
 // nothing stops or restarts when a chapter starts or ends.
-import { THREE, makeStage, V } from "./common.js?v=8b1a4cd1";
-import { buildCar } from "./car.js?v=8b1a4cd1";
-import { carFlow, road } from "./airflow.js?v=8b1a4cd1";
+import { THREE, makeStage, V } from "./common.js?v=4b0c1755";
+import { buildCar } from "./car.js?v=4b0c1755";
+import { carFlow, carPaths, road } from "./airflow.js?v=4b0c1755";
 
 const Q = new URL(import.meta.url).search;            // keep the page's version stamp on the other scene modules
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -84,7 +84,7 @@ export function layouts(mobile) {
   const L = {
     // all three together, the car in front
     hero: S({ ...view(0.15, 0.6, 0.2, 6.2, 2.4), wide: 1.3, depth: 10, frame: H,
-      car: M(-0.05, -0.4), cell: M(1.9, 4.7, 0.95), tool: M(1.4, -2.5, 0.9, 0.25) }),
+      car: M(-0.05, -0.4, 1.12), cell: M(2.3, 5.8, 0.95), tool: M(1.3, -2.25, 0.9, 0.25) }),
     intro: S({ ...view(0.25, 0.6, 0.42, 6.0, 1.8), wide: 1.65, depth: 9, frame: T, sway: 0.2,
       car: M(-0.2, 0.1), cell: M(1.85, 2.4, 0.92), tool: M(1.6, -1.45, 0.9, 0.25) }),
     // one at a time: the subject steps forward, the other two step back, up and dim.
@@ -188,7 +188,7 @@ export async function create(canvas, { mobile }) {
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert(), m = new THREE.Matrix4(), v = V();
     root.traverse((o) => {
-      if (!o.isMesh || !shown(o, root)) return;
+      if (!o.isMesh || !shown(o, root) || o.material.uniforms?.uOffset) return;   // airflow streaks: sampled along their length instead
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
       const bb = o.geometry.boundingBox; m.multiplyMatrices(inv, o.matrixWorld);
       for (let i = 0; i < 8; i++) {
@@ -215,6 +215,12 @@ export async function create(canvas, { mobile }) {
     // the car's extent takes in its airflow, which runs ahead of the nose and past the tail; not the road
     air.set(0, 1); ground.set(0, 0);
     const pc = new Map(); for (const a of [0, 1]) { car.separate(a); extent(body, pc); } car.separate(0);
+    // a streak's box is far wider than the curve itself; take points along each one,
+    // leaving out the ends where the shader has faded it to nothing
+    for (const p of carPaths()) {
+      const c = new THREE.CatmullRomCurve3(p.pts.map((q) => V(...q)));
+      for (let u = 0.06; u <= 0.941; u += 0.02) { const q = c.getPointAt(u); pc.set(`a${pc.size}`, q); }
+    }
     const pl = new Map(); for (let i = 0; i < 16; i++) { cell.loopAt((i / 16) * cell.loopLength); extent(groups.cell, pl); }
     const pt = new Map(); for (const lift of [0, 1]) for (const stroke of [0, 1]) { tool.apply({ ...tool.states.tool, lift, stroke }, 1); extent(groups.tool, pt); }
     bounds.car = [body, hull(pc)]; bounds.cell = [groups.cell, hull(pl)]; bounds.tool = [groups.tool, hull(pt)];
