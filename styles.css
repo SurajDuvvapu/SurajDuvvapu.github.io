@@ -43,6 +43,10 @@
   /* the light on a 3D stage: carbon lifting halfway to graphite toward the upper right, one tone, no hue */
   /* the light on a 3D stage, all neutral: darker under the nav, a lifted floor where the
      models stand, and one soft diagonal of light from the upper right */
+  /* a drafting grid on every 3D stage: 1px titanium lines every 64px, at 2.5% */
+  --stage-grid:
+    linear-gradient(rgba(198, 187, 169, 0.025) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(198, 187, 169, 0.025) 1px, transparent 1px) 0 0 / 64px 64px;
   --stage-light:
     linear-gradient(118deg, transparent 64%, rgba(198, 187, 169, 0.035) 72%, transparent 80%),
     radial-gradient(46% 38% at 64% 70%, #272D30 0%, transparent 100%),
@@ -740,7 +744,7 @@ a:hover .read-more svg, .read-more:hover svg { transform: translateX(3px); }
 .story.is-live { padding: 0; height: calc(var(--beats) * 72vh + 100vh); }
 .story.is-live .story-sticky {
   position: sticky; top: calc(var(--nav-h) + var(--sub-h, 0px)); height: calc(100vh - var(--nav-h) - var(--sub-h, 0px)); max-width: none; padding: 0;
-  display: block; overflow: hidden; background-color: var(--carbon); background-image: var(--stage-light);   /* every 3D stage is carbon */
+  display: block; overflow: hidden; background: var(--stage-grid), var(--stage-light); background-color: var(--carbon);   /* every 3D stage is carbon */
 }
 .story.is-live .story-sticky {
   --copy-l: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
@@ -938,6 +942,10 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 .spec-head .spec { margin: 0; }
 .status-done { color: var(--text); }
 .status-open { color: var(--accent-ink); }
+/* completed work: a filled steel square; open work: an outlined copper one */
+.status-done::before, .status-open::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; vertical-align: 1px; box-sizing: border-box; }
+.status-done::before { background: var(--steel); }
+.status-open::before { border: 1.5px solid var(--accent); }
 @media (max-width: 760px) {
   .spec { --cols: 2 !important; }
   .spec .w2, .spec .w3 { grid-column: 1 / -1; }
@@ -1099,7 +1107,7 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
   .j-stage { order: -1; height: var(--jh); }
   .j-hero { margin-top: calc(var(--jh) * -1); min-height: var(--jh); display: flex; align-items: center; }
   .j-hero > .wrap { width: 100%; }
-  .j-stage { background-color: var(--carbon); background-image: var(--stage-light); }
+  .j-stage { background: var(--stage-grid), var(--stage-light); background-color: var(--carbon); }
   /* the still (no WebGL, reduced motion, loading) fills the same region the models use */
   .journey:not(.is-live) .story-poster { position: absolute; top: 0; left: calc(var(--copy-l) + var(--copy-w) + 48px); width: calc(100% - var(--copy-l) - var(--copy-w) - 48px); height: 100%; object-fit: contain; }
 

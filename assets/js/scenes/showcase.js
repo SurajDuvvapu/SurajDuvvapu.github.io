@@ -24,9 +24,9 @@
 // can weight in a model's fuller sequence (act), the car's see-through pass
 // (xr) or stronger airflow (air); since states blend, so do the two layers, and
 // nothing stops or restarts when a chapter starts or ends.
-import { THREE, makeStage, V } from "./common.js?v=4b0c1755";
-import { buildCar } from "./car.js?v=4b0c1755";
-import { carFlow, carPaths, road } from "./airflow.js?v=4b0c1755";
+import { THREE, makeStage, V, contactShadow } from "./common.js?v=97e6d128";
+import { buildCar } from "./car.js?v=97e6d128";
+import { carFlow, carPaths, road } from "./airflow.js?v=97e6d128";
 
 const Q = new URL(import.meta.url).search;            // keep the page's version stamp on the other scene modules
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -129,6 +129,11 @@ export async function create(canvas, { mobile }) {
   const [cm, tm] = await Promise.all([import(`./automation.js${Q}`), import(`./crimp.js${Q}`)]);
   const cell = await cm.create(null, { stage: st, parent: groups.cell });
   const tool = await tm.create(null, { stage: st, parent: groups.tool });
+  // the gantry and the tool stand on nothing, so each gets a soft contact shadow sized to its footprint
+  for (const g of [groups.cell, groups.tool]) {
+    const b = new THREE.Box3().setFromObject(g), sz = b.getSize(V()), c = b.getCenter(V());
+    const sh = contactShadow(sz.x * 1.3, sz.z * 1.6, b.min.y + 0.003); sh.position.x = c.x; sh.position.z = c.z; g.add(sh);
+  }
 
   // Rolling: distance travelled drives the wheels, the road and the air together.
   // Partway through each pass the body turns see-through for a few seconds, so
@@ -188,7 +193,7 @@ export async function create(canvas, { mobile }) {
     root.updateMatrixWorld(true);
     const inv = root.matrixWorld.clone().invert(), m = new THREE.Matrix4(), v = V();
     root.traverse((o) => {
-      if (!o.isMesh || !shown(o, root) || o.material.uniforms?.uOffset) return;   // airflow streaks: sampled along their length instead
+      if (!o.isMesh || o.userData.flat || !shown(o, root) || o.material.uniforms?.uOffset) return;   // airflow streaks: sampled along their length instead
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
       const bb = o.geometry.boundingBox; m.multiplyMatrices(inv, o.matrixWorld);
       for (let i = 0; i < 8; i++) {

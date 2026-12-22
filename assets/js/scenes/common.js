@@ -6,7 +6,7 @@ export { THREE };
 export const COLORS = {
   // materials as they are on the hardware: carbon composite, machined
   // aluminium, steel; Illini orange marks the part being discussed
-  carbon: new THREE.Color("#2c3032"),     // warm dark carbon: reads as carbon against the graphite stage
+  carbon: new THREE.Color("#34393c"),     // warm carbon, a step above the stage so dark parts keep their edges
   metal: new THREE.Color("#b7bcbf"),
   steel: new THREE.Color("#80878c"),
   ghost: new THREE.Color("#d4d7d6"),
@@ -14,6 +14,49 @@ export const COLORS = {
   edge: new THREE.Color("#939ca2"),
   dim: new THREE.Color("#171c1f"),       // shadow: what a dimmed part fades toward, just under the carbon stage
 };
+
+// A product-photography studio, prefiltered once per renderer, for the models to
+// reflect: a dark floor, a mid-grey cyclorama, a large softbox front-left (on the key
+// light's side), a strip light behind for the rim and a soft panel overhead. It gives
+// metal, carbon and painted parts a surface response that flat lights alone cannot.
+const envs = new WeakMap();
+function studioEnv(renderer) {
+  if (envs.has(renderer)) return envs.get(renderer);
+  const s = new THREE.Scene();
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "varying vec3 vP; void main(){ vec3 c = mix(vec3(0.035, 0.038, 0.04), vec3(0.26, 0.26, 0.25), smoothstep(-0.15, 0.55, vP.y)); gl_FragColor = vec4(c, 1.0); }",
+  })));
+  const panel = (w, h, i, pos) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(i, i, i), side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(0, 0, 0); s.add(m);
+  };
+  panel(5, 3.2, 2.4, [-4.5, 4.5, 4.5]);   // key softbox
+  panel(9, 1.0, 1.4, [4, 1.8, -6.5]);     // rim strip
+  panel(5, 5, 0.7, [0, 8, 0]);            // overhead
+  const pm = new THREE.PMREMGenerator(renderer);
+  const tex = pm.fromScene(s, 0.04).texture; pm.dispose();
+  s.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
+  envs.set(renderer, tex); return tex;
+}
+
+// A soft contact shadow for a model that stands on nothing: a radial falloff on a
+// flat plane, w by d in the model's own units, laid at height y. It does not count
+// toward a model's extent (userData.flat).
+let shadowTex = null;
+export function contactShadow(w, d, y = 0, opacity = 0.55) {
+  if (!shadowTex) {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d"), grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0, "rgba(0,0,0,1)"); grad.addColorStop(0.45, "rgba(0,0,0,0.55)"); grad.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+    shadowTex = new THREE.CanvasTexture(c);
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: shadowTex, color: 0x000000, transparent: true, opacity, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = y; m.renderOrder = -1; m.userData.flat = true;
+  return m;
+}
 
 export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1, fit = 0 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -26,11 +69,13 @@ export function makeStage(canvas, { mobile = false, fov = 30, zoom = 1, fit = 0 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 50);
 
-  // neutral studio light: soft fill from above and below, a key from the front left, a rim
-  scene.add(new THREE.HemisphereLight(0xf1f3f4, 0x4b5052, 1.5));
+  // neutral studio light: the studio's reflections, soft fill from above and below,
+  // a key from the front left, a rim
+  scene.environment = studioEnv(renderer);
+  scene.add(new THREE.HemisphereLight(0xf1f3f4, 0x4b5052, 1.0));
   const key = new THREE.DirectionalLight(0xffffff, 2.5); key.position.set(-3, 4, 3); scene.add(key);
   const under = new THREE.DirectionalLight(0xe6e9eb, 1.9); under.position.set(-1, -4, 2.5); scene.add(under);
-  const rim = new THREE.DirectionalLight(0xdfe6f0, 1.4); rim.position.set(3, 1, -4); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0xdfe6f0, 2.2); rim.position.set(3, 1.5, -4); scene.add(rim);
 
   const stage = {
     renderer, scene, camera, w: 1, h: 1, shift: 0, target: new THREE.Vector3(),
