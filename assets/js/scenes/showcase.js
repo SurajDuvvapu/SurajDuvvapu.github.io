@@ -10,15 +10,23 @@
 // first time used to compile its shaders mid-transition, which froze the old
 // showcase for 70-300 ms on the way into Tesla and into Collins.
 //
+// Containment: the page gives the scene a safe region (the part of the canvas
+// clear of the text column, the time axis and the controls). Every frame each
+// model's whole extent (its bounding box over every pose it takes: parts
+// apart, gantry and arm at every point of the cycle, actuator raised) is
+// projected through the camera; a model that would cross the region's edge is
+// moved back along the screen, or scaled down if it is wider than the region.
+// The correction is a continuous function of the state, so it never jumps.
+//
 // Motion has two layers that always run together. Ambient: the car rolls with
 // conceptual airflow, the cell repeats its whole cycle, the crimping tool
 // drives its actuator to the tip and back every few seconds. Detailed: a state
 // can weight in a model's fuller sequence (act), the car's see-through pass
 // (xr) or stronger airflow (air); since states blend, so do the two layers, and
 // nothing stops or restarts when a chapter starts or ends.
-import { THREE, makeStage, V } from "./common.js?v=01d2e457";
-import { buildCar } from "./car.js?v=01d2e457";
-import { carFlow, road } from "./airflow.js?v=01d2e457";
+import { THREE, makeStage, V } from "./common.js?v=76c4d50f";
+import { buildCar } from "./car.js?v=76c4d50f";
+import { carFlow, road } from "./airflow.js?v=76c4d50f";
 
 const Q = new URL(import.meta.url).search;            // keep the page's version stamp on the other scene modules
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -75,29 +83,29 @@ export function layouts(mobile) {
   const C = mobile ? [0.5, 0.5, 1, 1] : [0.71, 0.5, 0.56, 0.86];
   const L = {
     // all three together, the car in front
-    hero: S({ ...view(0.15, 0.6, 0.2, 6.2, 2.4), wide: 1.42, depth: 10, frame: H,
-      car: M(-0.4, -0.4), cell: M(1.2, 3.4, 0.92), tool: M(0.95, -2.3, 0.92, 0.25) }),
-    intro: S({ ...view(0.25, 0.6, 0.42, 6.0, 1.8), wide: 1.5, depth: 9, frame: T, sway: 0.2,
-      car: M(-1.0, 0.1), cell: M(1.5, 1.6, 0.95), tool: M(1.55, -1.2, 0.95, 0.25) }),
+    hero: S({ ...view(0.15, 0.6, 0.2, 6.2, 2.4), wide: 1.6, depth: 10, frame: H,
+      car: M(-0.05, -0.4), cell: M(1.9, 4.7, 0.95), tool: M(1.4, -2.5, 0.9, 0.25) }),
+    intro: S({ ...view(0.25, 0.6, 0.42, 6.0, 1.8), wide: 1.65, depth: 9, frame: T, sway: 0.2,
+      car: M(-0.2, 0.1), cell: M(1.85, 2.4, 0.92), tool: M(1.6, -1.45, 0.9, 0.25) }),
     // one at a time: the subject steps forward, the other two step back, up and dim.
     // A model leaving the front goes to the side opposite the one the next subject
     // comes from, so no two models ever travel the same line.
-    fsae: S({ ...view(0.05, 0.8, 0.4, 5.6, 2.0), wide: 1.55, depth: 7, frame: T, apart: 1, air: 0.25,
+    fsae: S({ ...view(0.05, 0.8, 0.4, 5.6, 2.0), wide: 1.65, depth: 7, frame: T, apart: 1, air: 0.25,
       car: M(-0.15, -0.3), cell: M(2.2, 4.6, 0.75, 0, 0.55), tool: M(2.5, 2.0, 0.8, 0.25, 0.55) }),
-    collins: S({ ...view(0.12, 0.8, 0.34, 4.1, 1.7), wide: 1.5, depth: 7, frame: T, act: [0, 1],
-      car: M(-1.6, 4.8, 0.85, 0, 0.55), cell: M(1.7, 7.0, 0.75, 0, 0.55), tool: M(0.15, 0.3, 1.6, 0.2, 0, 0.12) }),
+    collins: S({ ...view(0.12, 0.8, 0.5, 4.1, 1.7), wide: 1.5, depth: 7, frame: T, act: [0, 1],
+      car: M(-0.6, 4.4, 0.8, 0, 0.55), cell: M(2.0, 6.2, 0.7, 0, 0.55), tool: M(0.15, 0.3, 1.5, 0.2, 0, 0.12) }),
     tesla: S({ ...view(0.2, 0.8, 0.6, 5.2, 1.8), wide: 1.55, depth: 7, frame: T, act: [1, 0],
       car: M(-1.0, 7.6, 0.85, 0, 0.55), cell: M(0.25, -0.2, 1.1), tool: M(-2.0, 3.9, 0.8, 0.25, 0.55) }),
     // showcase chapters: the other two walk back into the fog
-    ov: S({ ...view(0.2, 0.5, 0.42, 6.0, 1.8), wide: 1.45, depth: 9, frame: C,
-      car: M(-0.75, -0.2), cell: M(1.35, 2.0, 0.92), tool: M(1.45, -1.3, 0.92, 0.25) }),
+    ov: S({ ...view(0.2, 0.5, 0.42, 6.0, 1.8), wide: 1.65, depth: 9, frame: C,
+      car: M(-0.05, -0.2), cell: M(1.85, 2.8, 0.92), tool: M(1.6, -1.5, 0.9, 0.25) }),
     drive: S({ ...view(-0.35, 0.1, 0.36, 3.9, 1.0), wide: 1.9, depth: 4.5, frame: C, air: 0.85, road: 1, xr: 1,
       car: M(0, 0), cell: M(2.4, 10, 0.9, 0, 0.6), tool: M(-2.0, 10, 0.9, 0.25, 0.6) }),
     apart: S({ ...view(-0.4, 0.05, 0.24, 4.5, 1.3), wide: 1.6, depth: 4.5, frame: C, apart: 1, air: 0.3,
       car: M(0, 0), cell: M(2.4, 10, 0.9, 0, 0.6), tool: M(-2.0, 10, 0.9, 0.25, 0.6) }),
     cell: S({ ...view(0.15, 0.1, 0.6, 3.35, 1.1), wide: 1.95, depth: 4, frame: C, act: [1, 0],
       car: M(-2.0, 10, 1, 0, 0.6), cell: M(0, 0), tool: M(2.2, 10, 0.9, 0.25, 0.6) }),
-    tool: S({ ...view(0.02, 0.05, 0.2, 1.95, 0.6), wide: 1.6, depth: 2.4, frame: C, act: [0, 1],
+    tool: S({ ...view(0.02, 0.05, 0.2, 1.95, 0.6), wide: 1.8, depth: 2.4, frame: C, act: [0, 1],
       car: M(-2.0, 8, 1, 0, 0.6), cell: M(2.0, 8.5, 0.9, 0, 0.6), tool: M(0, 0, 1, 0.2) }),
   };
   // a phone stage is nearly square and short: every shot steps back a little
@@ -131,8 +139,11 @@ export async function create(canvas, { mobile }) {
   const SHELL = ["mono", "nose", "cover", "inlet", "venturi", "diffuser", "floor", "bolts", "dampers"];
   const FOCUS = ["nose", "bolts", "cover", "inlet", "venturi", "diffuser", "strakes"];
 
-  // fixed starting poses, so the first view is the same on every visit
-  const clock = { car: 0, cell: 0, tool: 0, toolA: 0 };
+  // fixed starting poses, so the first view is the same on every visit. The cell
+  // starts with the first part already gripped and lifting off the tray, so its
+  // first movement is the carry across to the oven drawer, readable at once.
+  const CELL0 = 0.55;
+  const clock = { car: 0, cell: CELL0, tool: 0, toolA: 0 };
 
   // Crimping tool. Ambient, 6.2 s: turning the screw drives the carriage and the
   // actuator along the rail into the punch tip, a short hold, back, a pause.
@@ -152,7 +163,10 @@ export async function create(canvas, { mobile }) {
   }
 
   function look(s) {
-    const cam = st.camera, W = st.w, Hh = st.h, [cx, cy, fw, fh] = s.frame;
+    const cam = st.camera, W = st.w, Hh = st.h;
+    let [cx, cy, fw, fh] = s.frame;
+    // on desktop every shot is composed for the space right of the text column
+    if (safe && !mobile) { cx = (safe.l + safe.r) / 2; fw = safe.r - safe.l; }
     const k = (1 / fh) * Math.max(1, s.wide / ((fw * W) / (fh * Hh)));
     cam.position.set(...s.tgt.map((t, i) => t + (s.cam[i] - t) * k));
     st.target.set(...s.tgt); cam.lookAt(st.target);
@@ -160,6 +174,86 @@ export async function create(canvas, { mobile }) {
     // put the target at the frame's centre instead of the canvas centre
     cam.setViewOffset(W, Hh, (0.5 - cx) * W, (0.5 - cy) * Hh, W, Hh);
     cam.updateProjectionMatrix();
+    cam.updateMatrixWorld();
+  }
+
+  // ---------- containment ----------
+  let safe = null;
+  const shown = (o, root) => { for (let q = o; q && q !== root.parent; q = q.parent) if (!q.visible) return false; return true; };
+  // a model's extent as points in its own frame: the corners of every part's box,
+  // over every pose it takes, thinned to one point per few centimetres. Much
+  // tighter than one box round the whole model, and fixed, so the correction
+  // does not wobble with the pose.
+  function extent(root, pts) {
+    root.updateMatrixWorld(true);
+    const inv = root.matrixWorld.clone().invert(), m = new THREE.Matrix4(), v = V();
+    root.traverse((o) => {
+      if (!o.isMesh || !shown(o, root)) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const bb = o.geometry.boundingBox; m.multiplyMatrices(inv, o.matrixWorld);
+      for (let i = 0; i < 8; i++) {
+        v.set(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z).applyMatrix4(m);
+        const key = [v.x, v.y, v.z].map((c) => Math.round(c / 0.04)).join(",");
+        if (!pts.has(key)) pts.set(key, v.clone());
+      }
+    });
+  }
+  const hull = (pts) => {                              // keep only the outermost points: what can set the screen box
+    const a = [...pts.values()], out = new Set();
+    for (let k = 0; k < 48; k++) {                       // extremes along 288 directions round the model
+      const th = (k / 48) * Math.PI * 2;
+      for (const ph of [-1.2, -0.7, -0.25, 0.25, 0.7, 1.2]) {
+        const d = V(Math.cos(th) * Math.cos(ph), Math.sin(ph), Math.sin(th) * Math.cos(ph));
+        let best = null, bv = -1e9; for (const p of a) { const q = p.dot(d); if (q > bv) { bv = q; best = p; } }
+        out.add(best);
+      }
+    }
+    return [...out];
+  };
+  const bounds = { car: null, cell: null, tool: null };
+  function measureBounds() {
+    // the car's extent takes in its airflow, which runs ahead of the nose and past the tail; not the road
+    air.set(0, 1); ground.set(0, 0);
+    const pc = new Map(); for (const a of [0, 1]) { car.separate(a); extent(body, pc); } car.separate(0);
+    const pl = new Map(); for (let i = 0; i < 16; i++) { cell.loopAt((i / 16) * cell.loopLength); extent(groups.cell, pl); }
+    const pt = new Map(); for (const lift of [0, 1]) for (const stroke of [0, 1]) { tool.apply({ ...tool.states.tool, lift, stroke }, 1); extent(groups.tool, pt); }
+    bounds.car = [body, hull(pc)]; bounds.cell = [groups.cell, hull(pl)]; bounds.tool = [groups.tool, hull(pt)];
+  }
+  const pv = V(), RW = V(R[0], 0, R[1]), UPW = V(0, 1, 0);
+  function screenBox(n) {
+    const [root, pts] = bounds[n]; root.updateWorldMatrix(true, false);      // parents too: the car's body sits two levels down
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const c of pts) {
+      pv.copy(c).applyMatrix4(root.matrixWorld).project(st.camera);
+      const x = (pv.x + 1) / 2, y = (1 - pv.y) / 2;
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    return [x0, x1, y0, y1];
+  }
+  // screen fraction moved per world unit along a direction, at the model's place
+  function rate(g, dir, axis) {
+    const a = pv.copy(g.position).project(st.camera)[axis];
+    const b = pv.copy(g.position).addScaledVector(dir, 0.1).project(st.camera)[axis];
+    return ((b - a) / 0.1) * (axis === "x" ? 0.5 : -0.5);
+  }
+  const lastFix = { car: 0, cell: 0, tool: 0 };
+  function contain(n) {
+    const g = groups[n]; let moved = 0;
+    if (!safe || !bounds[n]) return 0;
+    const w = safe.r - safe.l, h = safe.b - safe.t;
+    let [x0, x1, y0, y1] = screenBox(n);
+    const f = Math.min(1, (w * 0.98) / (x1 - x0), (h * 0.98) / (y1 - y0));
+    if (f < 0.999) { g.scale.multiplyScalar(f); moved += 1 - f; }
+    for (let i = 0; i < 8; i++) {
+      [x0, x1, y0, y1] = screenBox(n);
+      const dx = x0 < safe.l ? safe.l - x0 : x1 > safe.r ? safe.r - x1 : 0;
+      const dy = y0 < safe.t ? safe.t - y0 : y1 > safe.b ? safe.b - y1 : 0;
+      if (Math.abs(dx) < 2e-4 && Math.abs(dy) < 2e-4) break;
+      if (dx) g.position.addScaledVector(RW, (dx * 1.02) / rate(g, RW, "x"));
+      if (dy) g.position.addScaledVector(UPW, (dy * 1.02) / rate(g, UPW, "y"));
+      moved += Math.abs(dx) + Math.abs(dy);
+    }
+    return moved;
   }
 
   const anchors = {
@@ -194,6 +288,7 @@ export async function create(canvas, { mobile }) {
       f.near = d + s.depth * 0.45; f.far = d + s.depth * 1.6;
       const seen = {};
       for (const n in groups) { seen[n] = st.camera.position.distanceTo(groups[n].position) - 2.2 * s[n][3] < f.far; groups[n].visible = seen[n]; }
+      for (const n in groups) lastFix[n] = seen[n] ? contain(n) : 0;
       car.separate(a);
       xray = xrayAt(pass % PASS) * ez(clamp(s.xr));
       for (const n in P) {
@@ -211,7 +306,10 @@ export async function create(canvas, { mobile }) {
       return (who === "cell" ? cell : tool).project(n);
     },
     slower() { st.renderer.setPixelRatio(1); },
-    inspect: () => ({ THREE, st, groups, car, cell, tool, clock, body, parts: P, air, get dist() { return dist; }, get xray() { return xray; } }),
+    // the region of the canvas the models must stay inside: {l, r, t, b} as fractions
+    setSafe(z) { safe = z; },
+    fixes: () => ({ ...lastFix }),
+    inspect: () => ({ bounds, screenBox, safe: () => safe, THREE, st, groups, car, cell, tool, clock, body, parts: P, air, get dist() { return dist; }, get xray() { return xray; } }),
     resize: (w, h, m) => st.resize(w, h, m),
     render: () => st.render(),
     dispose: () => st.dispose(),
@@ -231,6 +329,7 @@ export async function create(canvas, { mobile }) {
     st.renderer.compile(st.scene, st.camera);
   } catch (e) { console.warn("[showcase] precompile skipped:", e); }
   hidden.forEach((o) => { o.visible = false; });
+  measureBounds();
   api.apply(api.layouts.hero);
   return api;
 }

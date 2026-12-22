@@ -13,7 +13,7 @@
 // Static by default: without WebGL, without JS or with reduced motion the
 // section shows a still of the three models and all its text.
 // ============================================================
-import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=01d2e457";
+import { lerpState, smooth, clamp, webglOK, reduce, placeLabels, VERSION } from "./story.js?v=76c4d50f";
 
 const MOVE = 0.7;                 // seconds for a chapter change
 const DWELL = [7, 12, 9, 9];      // seconds on each chapter before moving on
@@ -46,6 +46,7 @@ class Journey {
     this.useLayouts(this.scene.layouts);
     this.bind(); this.resize(); this.mark();
     this.el.classList.add("is-live");
+    this.measureSafe();               // the axis and the controls only have a size once live
     this.kick();
   }
 
@@ -127,7 +128,7 @@ class Journey {
     this.stage.addEventListener("pointerup", (e) => { if (x0 !== null && this.p > 4.5 && Math.abs(e.clientX - x0) > 40) this.step(e.clientX < x0 ? 1 : -1); x0 = null; });
     this.stage.addEventListener("pointercancel", () => { x0 = null; });
     addEventListener("resize", () => this.resize());
-    new ResizeObserver(() => this.measure()).observe(this.el);
+    new ResizeObserver(() => { this.measureSafe(); this.measure(); }).observe(this.el);
   }
 
   resize() {
@@ -139,7 +140,29 @@ class Journey {
       this.w = Math.round(r.width); this.h = Math.round(r.height);
       this.scene.resize(this.w, this.h, m);
     }
-    this.measure(); this.dirty = true; this.kick();
+    this.measureSafe(); this.measure(); this.dirty = true; this.kick();
+  }
+
+  // Where the models may be drawn, in canvas fractions: clear of the text column
+  // (desktop), the time axis while it shows (tl 0..1) and the stage's controls.
+  // Measured from the page, so it follows the layout at every width.
+  measureSafe() {
+    const st = this.stage.getBoundingClientRect(), w = st.width, h = st.height;
+    if (!w || !h) return;
+    const rel = (e) => { const r = e.getBoundingClientRect(); return { l: r.left - st.left, r: r.right - st.left, t: r.top - st.top, b: r.bottom - st.top }; };
+    const axis = rel(this.el.querySelector(".j-axis")), play = rel(this.btn), note = rel(this.el.querySelector(".j-note"));
+    if (!this.mobile) {
+      const col = rel(this.el.querySelector(".j-copy"));
+      this.zone = { l: (col.r + 48) / w, r: (w - 24) / w, t: (play.b + 12) / h, b: (h - 20) / h, bAxis: (axis.t - 16) / h, tAxis: null };
+    } else {
+      this.zone = { l: 12 / w, r: (w - 12) / w, t: 12 / h, b: (Math.min(play.t, note.t) - 8) / h, tAxis: (axis.b + 10) / h, bAxis: null };
+    }
+  }
+  safeAt(tl) {
+    const z = this.zone; if (!z) return null;
+    tl = Math.min(1, tl * 4);          // clear of the axis well before it is fully shown
+    const mix = (a, b) => (b === null ? a : a + (Math.max(a, b) - a) * tl);
+    return { l: z.l, r: z.r, t: z.tAxis === null ? z.t : mix(z.t, z.tAxis), b: z.bAxis === null ? z.b : z.b + (Math.min(z.b, z.bAxis) - z.b) * tl };
   }
 
   kick() {
@@ -180,11 +203,11 @@ class Journey {
   }
 
   draw(s) {
-    const p = this.p;
+    const p = this.p, tl = ramp(p, 0.55, 0.95) * (1 - ramp(p, 4.3, 4.7));
+    this.scene.setSafe(this.safeAt(tl));
     this.scene.apply(s); this.scene.render();
     // the hero panel opens to the full window, the time axis shows during the timeline
-    this.setVar("--k", 1 - smooth(clamp(p / 0.7)));
-    this.setVar("--tl", ramp(p, 0.55, 0.95) * (1 - ramp(p, 4.3, 4.7)));
+    this.setVar("--tl", tl);
     this.setVar("--sh", ramp(p, 4.4, 4.9));
     const a = p > 0.5 && p < 4.5 ? Math.round(p) : 0;
     if (a !== this.active) {

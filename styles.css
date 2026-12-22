@@ -965,19 +965,19 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
    models, then the timeline and the four chapters as plain text.
    .is-armed switches to the scrolling layout before the scene loads, so nothing
    moves when it arrives; .is-live swaps the still for the canvas.
-   JS sets --k (1 hero panel, 0 full window), --hx (hero text), --tl (time axis).
+   JS sets --tl (time axis) and gives the scene the region clear of the text.
    ============================================================ */
 .journey {
   --jh: calc(100vh - var(--nav-h)); --jh: calc(100svh - var(--nav-h));
   --copy-l: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
   --copy-w: min(440px, 34vw);
-  --k: 1; --hx: 1; --tl: 0;
+  --tl: 0;
   position: relative; display: flex; flex-direction: column; border-bottom: 1px solid var(--line-strong);
 }
 .j-hero, .j-line, .j-show { position: relative; z-index: 1; }
 .journey .j-hero { padding: 56px 0 64px; border: 0; }
 .j-copy { max-width: var(--copy-w); min-width: 0; }
-.journey .hero-copy { max-width: min(480px, 38vw); }
+.journey .hero-copy { max-width: var(--copy-w); }
 
 /* the stage */
 .j-stage { position: relative; overflow: hidden; background: var(--bg); }
@@ -1068,26 +1068,28 @@ main > .story[id] { scroll-margin-top: calc(var(--sub-h, 0px) - 1px); }
 .journey.is-armed .j-beat .beat-note { font-size: 12px; line-height: 18px; }
 
 @media (min-width: 1000px) {
-  /* the stage sits behind everything; in the hero it is a panel right of the text */
+  /* one graphite environment from the hero to the showcase: the stage sits behind
+     everything, the text keeps one column on the left and the models keep the
+     region right of it (journey.js measures that region for the scene) */
   .j-stage { order: -1; height: var(--jh); }
   .j-hero { margin-top: calc(var(--jh) * -1); min-height: var(--jh); display: flex; align-items: center; }
   .j-hero > .wrap { width: 100%; }
-  /* the panel runs to the window's right and bottom edges: the start of the dark section, not a box */
-  .j-stage { clip-path: inset(0 0 0 calc(var(--k) * (var(--copy-l) + min(480px, 38vw) + 56px))); background: var(--graphite); }
-  .journey:not(.is-live) .story-poster { position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--copy-l) + min(480px, 38vw) + 56px); width: auto; height: auto; }
+  .j-stage { background: var(--graphite); }
+  /* the still (no WebGL, reduced motion, loading) fills the same region the models use */
+  .journey:not(.is-live) .story-poster { position: absolute; top: 0; left: calc(var(--copy-l) + var(--copy-w) + 48px); width: calc(100% - var(--copy-l) - var(--copy-w) - 48px); height: 100%; object-fit: contain; }
 
   .journey.is-armed .j-stage { position: sticky; top: var(--nav-h); }
-  .journey.is-armed .j-hero .hero-copy { opacity: var(--hx); }
   .journey.is-armed .j-step, .journey.is-armed .j-show { min-height: var(--jh); display: flex; align-items: center; padding: 32px 0; pointer-events: none; }
   .journey.is-armed .j-show { height: var(--jh); padding: 24px 0; }
   .journey.is-armed .j-show h2 { font-size: 32px; }
   .journey.is-armed .j-step > .wrap, .journey.is-armed .j-show > .wrap { width: 100%; }
   .journey.is-armed .j-copy { pointer-events: auto; }
   /* text beside the stage takes the stage's graphite colours */
-  .journey.is-armed .j-line, .journey.is-armed .j-show {
-    color-scheme: dark; --text: #ecebe5; --text-2: #b3b8bc; --text-3: #8e969c; --card: #252a2f;
+  .journey .j-hero, .journey.is-armed .j-line, .journey.is-armed .j-show {
+    color-scheme: dark; --bg: #1b1f23; --text: #ecebe5; --text-2: #b3b8bc; --text-3: #8e969c; --card: #252a2f;
     --line: rgba(236, 235, 229, 0.1); --line-strong: rgba(236, 235, 229, 0.2); --accent-ink: #f26a45; color: var(--text);
   }
+  .journey .j-hero .btn-primary:hover { background: #ffffff; }
   .journey.is-armed .j-step .j-copy { opacity: 0.32; transition: opacity 320ms var(--ease); }
   .journey.is-armed .j-step.is-active .j-copy { opacity: 1; }
   .journey.is-live .j-axis { left: calc(var(--copy-l) + var(--copy-w) + 72px); right: calc(var(--pad) + 8px); bottom: 28px; }
